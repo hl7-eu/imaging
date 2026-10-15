@@ -36,7 +36,7 @@ Usage: #example
 Instance: HRObservation
 InstanceOf: Observation
 Title: "Observation: patient heart rate"
-Description: "Patient height in echo report history section"
+Description: "Patient heart rate in the echo report history section."
 Usage: #example
 * status = #final
 * effectiveDateTime = "2023-06-01"
@@ -75,5 +75,3 @@ Usage: #example
     * code = #mm[Hg]
     * system = "http://unitsofmeasure.org"
 * performer = Reference(PractitionerStructuredReportAuthor)
-
-

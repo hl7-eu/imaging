@@ -1,0 +1,5 @@
+This profile represents key-image content using the guide's ImagingSelection
+representation. It adds optional title and description extensions to identify the
+selected content. In R5, an optional performer can reference an EU PractitionerRole
+or an imaging device; the R4 version applies the title and description extensions
+to the cross-version ImagingSelection representation.

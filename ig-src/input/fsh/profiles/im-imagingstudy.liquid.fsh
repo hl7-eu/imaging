@@ -1,9 +1,7 @@
 Profile: ImagingStudyEuImaging
 Parent: ImagingStudy
 Title: "ImagingStudy: Reported Study"
-Description: """ 
-This profile represents an imaging study instance.
-"""
+Description: "Imaging study for a report, supporting Study Instance UID identification and series-level performer details."
 * insert SetFmmAndStatusRule( 1, draft )
 * obeys im-imagingstudy-01
 
@@ -67,14 +65,14 @@ The regions SHALL overlap with the bodysite references from `ImagingStudy.serie.
 
 Extension: ImagingStudyEuImagingInstanceDescription
 Title: "Extension: Instance Description"
-Description: "A description of the instance in an ImagingStudy."
+Description: "Text description of an instance in an ImagingStudy."
 Context: ImagingStudy.series.instance
 * insert SetFmmAndStatusRule( 1, draft )
 * value[x] only string
 
 Extension: NumberOfFrames
 Title: "Extension: Number of Frames"
-Description: "The number of frames in an ImagingStudy instance as required by Xt-EHR logical ImagingStudy logical model."
+Description: "Frame count for an instance in an ImagingStudy."
 Context: ImagingStudy.series.instance
 * insert SetFmmAndStatusRule( 1, draft )
 * value[x] only integer
@@ -83,4 +81,3 @@ Invariant: im-imagingstudy-01
 Description: "A DICOM instance UID must start with 'urn:oid:'"
 Severity: #warning
 Expression: "identifier.where(system='urn:dicom:uid').value.startsWith('urn:oid:')"
-

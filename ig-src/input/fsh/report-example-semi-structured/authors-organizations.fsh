@@ -11,7 +11,7 @@ Usage: #example
 Instance: PractitionerSemiStructuredReportAuthor
 InstanceOf: PractitionerEu
 Title: "Practitioner: semi-structured report."
-Description: "The author details"
+Description: "Practitioner details for the author of the semi-structured imaging report example."
 Usage: #example
 * name
   * use = #official

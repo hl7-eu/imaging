@@ -1,7 +1,7 @@
 Profile: StudyInstanceUidIdentifierEuImaging
 Parent: Identifier
 Title: "Identifier: Study Instance UID"
-Description: "This profile on Identifier represents the Study Instance UID (0020,000D) for the Imaging Order."
+Description: "Identifier for the DICOM Study Instance UID of an ImagingStudy."
 * insert SetFmmAndStatusRule( 1, draft )
 * system = "urn:dicom:uid"
 * value 1..1
@@ -16,4 +16,3 @@ RuleSet: ImagingStudyEuImagingReference( slicename )
 * basedOn[{slicename}] only Reference( ImagingStudyEuImaging )
   * identifier 1..1
   * identifier only StudyInstanceUidIdentifierEuImaging
-

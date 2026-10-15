@@ -1,5 +1,8 @@
-This profile represents a finding observed during an imaging procedure.
+This profile models a report finding as an Observation that can be referenced from
+a DiagnosticReport.
 
 ### Guidance on `identifier:observationUid`
 
-Observation UID (DICOM tag `0040,A171`) is the tag used in DICOM to identify observations. When present, it SHOULD be included in the corresponding observation using the `identifier:observationUid` slice.
+Observation UID (DICOM tag `0040,A171`) identifies an observation in DICOM. When
+available, it SHOULD be included in the corresponding FHIR Observation using the
+`identifier:observationUid` slice.

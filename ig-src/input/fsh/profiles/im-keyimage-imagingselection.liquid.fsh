@@ -3,7 +3,7 @@
 {{R5}}Profile: ImagingSelectionKeyImageEuImaging
 {{R5}}Parent: ImagingSelectionEuImaging
 {{R5}}Title: "ImagingSelection: Key Image"
-{{R5}}Description: "Key images represented as an ImagingSelection"
+{{R5}}Description: "Represents key-image content as an ImagingSelection, with optional title, description and performer information."
 {{R5}}* insert SetFmmAndStatusRule( 1, draft )
 {{R5}}
 {{R5}}* extension contains 
@@ -21,7 +21,7 @@
 {{R4}}Profile: ImagingSelectionKeyImageEuImaging
 {{R4}}Parent: ImagingSelectionEuImaging
 {{R4}}Title: "Key images represented as an ImagingSelection for R4"
-{{R4}}Description: "Key images represented as an ImagingSelection for R4"
+{{R4}}Description: "Represents key-image content as an ImagingSelection, with optional title and description."
 {{R4}}* insert SetFmmAndStatusRule( 1, draft )
 {{R4}}
 {{R4}}* extension contains 

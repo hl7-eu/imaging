@@ -32,7 +32,8 @@ Resources SHOULD conform to EU Core profiles where available.
 
 ### Providing resource access to FHIR documents
 
-When a imaging report is received as a FHIR document Bundle and the server makes the resources available the following guidelines SHOULD be taken into account:
+When an imaging report is received as a FHIR document Bundle and its resources are made
+available on the server, consider the following guidance:
 
 * Follow the guidance provided in [IHE-mXDE](https://profiles.ihe.net/ITI/mXDE/index.html), specifically related to the generation of Provenance resources; when the resources are added, a Provenance resource SHOULD be present providing information on the source of the information.
 * Retain the original DocumentReference and Bundle resource in the server.

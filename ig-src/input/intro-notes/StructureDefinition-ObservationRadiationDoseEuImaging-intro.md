@@ -6,8 +6,8 @@ This profile is defined based on the work published in the  [FHIR Radiation Dose
 The field `valueString` SHALL contain a human‑readable radiation dose summary for the imaging study or series, intended for display in clinical reports or patient records. The string:
 
 * SHALL be narrative text, suitable for direct inclusion in a diagnostic report.
-* SHALL be derived from detailed dose information, typically from a DICOM Radiation Dose Structured 
-Report (Radiation Dose Structure Report), when available.
+* SHALL be derived from detailed dose information, typically from a DICOM Radiation Dose Structured
+Report, when available.
 * SHALL summarise scanner output metrics, not patient‑absorbed dose or risk.
 * SHALL reflect local regulatory and reporting conventions (e.g. modality‑specific metrics and wording).
 * SHALL NOT be interpreted as a complete or quantitative dose analysis.
@@ -49,7 +49,7 @@ Dose area product (DAP) 45 Gy·cm²; fluoroscopy time 6.2 minutes.
 Chest radiography (PA and lateral). 
 Estimated dose indicators within typical range for this examination.
 Normative references (for the specification text)
-DICOM PS3.3 – Structured Reports: Radiation Dose Structured Report (Radiation Dose Structure Report)
+DICOM PS3.3 – Structured Reports: Radiation Dose Structured Report
 IHE Radiation Exposure Monitoring (REM) Profile
 FHIR Radiation Dose Summary Implementation Guide
 IHE Image Data Repository (IDR) Phase 2 (linking Procedure and dose summary Observation)

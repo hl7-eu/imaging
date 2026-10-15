@@ -224,14 +224,14 @@ Communications captures what communications have been made with other care provi
 Extension: HL7IDRComparisonStudiesExt
 Title: "Extension: HL7IDR DiagnosticReport Comparison Study"
 Id: HL7IDRComparisonStudy
-Description: "Studies used for comparison in part of diagnostic reporting"
+Description: "Imaging studies or selections used for comparison in a DiagnosticReport."
 Context: DiagnosticReport
 * value[x] only Reference(ImagingStudyEuImaging or ImagingSelectionEuImaging)
 
 Extension: HL7IDRPatientHistoryExt
 Title: "Extension: HL7IDR Patient History"
 Id: HL7IDRPatientHistory
-Description: "Patient history that are relevant for the report"
+Description: "Reference to patient-history information relevant to a DiagnosticReport."
 Context: DiagnosticReport
 * value[x] only Reference
 // * value[x] only Reference(HL7IDRPatientHistoryCondition or HL7IDRPatientHistoryObservation or HL7IDRPatientHistoryProcedure or HL7IDRPatientHistoryFamilyMemberHistory)
@@ -239,35 +239,35 @@ Context: DiagnosticReport
 Extension: HL7IDRImagingProcedureExt
 Title: "Extension: HL7IDR Imaging Procedure"
 Id: HL7IDRImagingProcedure
-Description: "Imaging procedure used for the imaging acquisition and procedure specific information."
+Description: "Procedure, adverse event or radiation-dose observation associated with the imaging procedure."
 Context: DiagnosticReport
 * value[x] only Reference(ProcedureEuImaging or AdverseEvent or ObservationRadiationDoseEuImaging)
 
 Extension: HL7IDRFindingExt
 Title: "Extension: HL7IDR KeyImage Finding"
 Id: HL7IDRFinding
-Description: "KeyImage in the imaging report"
+Description: "Finding or key-image content referenced by a DiagnosticReport."
 Context: DiagnosticReport
 * value[x] only Reference(ObservationFindingEuImaging or ImagingSelectionKeyImageEuImaging or DocumentReferenceKeyImageEuImaging or DocumentReference {% if isR4 %} or Media {% endif %}  )
 
 Extension: HL7IDRImpressionExt
 Title: "Extension: HL7IDR Impression"
 Id: HL7IDRImpression
-Description: "Impression in the imaging report"
+Description: "Impression content referenced by a DiagnosticReport."
 Context: DiagnosticReport
 * value[x] only Reference(ObservationFindingEuImaging or Condition or DocumentReferenceKeyImageEuImaging or ImagingSelectionKeyImageEuImaging )
 
 Extension: HL7IDRRecommendationExt
 Title: "Extension: HL7IDR Recommendation"
 Id: HL7IDRRecommendation
-Description: "Recommendations for any follow up actions"
+Description: "Follow-up care or service recommendations associated with a DiagnosticReport."
 Context: DiagnosticReport
 * value[x] only Reference($EuCarePlan or $EuServiceRequest )
 
 Extension: HL7IDRCommunicationExt
 Title: "Extension: HL7IDR Communication"
 Id: HL7IDRCommunication
-Description: "Communications captures what communications have been made with other care providers"
+Description: "Communication records associated with a DiagnosticReport."
 Context: DiagnosticReport
 * value[x] only Reference
 

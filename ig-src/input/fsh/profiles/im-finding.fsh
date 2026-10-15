@@ -1,7 +1,7 @@
 Profile: ObservationFindingEuImaging
 Parent: $EuObservation
 Title: "Observation: Imaging Finding"
-Description: "Finding during imaging procedure."
+Description: "Observation carrying an imaging-procedure finding that may be referenced from a DiagnosticReport."
 * insert SetFmmAndStatusRule( 1, draft )
 
 * identifier

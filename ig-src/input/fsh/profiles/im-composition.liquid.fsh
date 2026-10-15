@@ -1,7 +1,7 @@
 Profile: CompositionEuImaging
 Parent: Composition
 Title: "Composition: Imaging Report"
-Description: "FHIR Composition profile for an imaging report."
+Description: "Imaging report Composition organizing narrative sections and linking to structured content."
 * . ^short = "Imaging Report composition"
 * . ^definition = """
 Imaging Report composition.\n
@@ -261,7 +261,7 @@ The `text` field of each section SHALL contain a textual representation of all l
 
 Extension: DeviceAttesterExt
 Title: "Extension: Device Attester"
-Description: 	"Attester of type Device who validated the document"
+Description: "Device that attested to the imaging report Composition."
 * ^context[+].type = #element
 * ^context[=].expression = "Composition.attester.party"
 * value[x] only Reference(Device)
