@@ -1,3 +1,3 @@
-This value set identifies the imaging report content to which an annotation applies. It provides LOINC codes for Imaging Study, Order, History, Procedure, Comparison, Findings, Recommendation and Communication.
+This value set identifies the imaging report content to which an annotation applies. It uses LOINC (`http://loinc.org`) concepts to label report sections, including study, order, history, procedure, comparison, findings, recommendation and communication content.
 
-Use these codes to label an annotation according to the content it annotates.
+Use the codes from the ValueSet expansion to label an annotation according to the content it annotates.
