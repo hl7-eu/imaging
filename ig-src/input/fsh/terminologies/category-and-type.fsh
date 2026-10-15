@@ -1,6 +1,6 @@
 ValueSet: ImagingReportTypesEuVSEuImaging
 Title: "ValueSet: Radiology Report Types"
-Description: "The set of radiology types as defined by LOINC."
+Description: "LOINC codes for radiology report types."
 * insert SetFmmAndStatusRule( 1, draft )
 * insert LOINCCopyrightForVS
 * ^experimental = false

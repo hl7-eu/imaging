@@ -1,7 +1,7 @@
 CodeSystem: MissingDicomTerminology
 Id: codesystem-missing-dicom-terminology
 Title: "CodeSystem: Missing DICOM Terminology"
-Description: "Code system for codes that are defined in DICOM but for which no matching code system is available in FHIR."
+Description: "DICOM element codes used in this guide where no matching FHIR code system is available."
 * insert SetFmmAndStatusRule( 1, draft )
 * ^experimental = false
 * ^caseSensitive = true

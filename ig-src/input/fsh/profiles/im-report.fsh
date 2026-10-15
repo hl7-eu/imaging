@@ -1,7 +1,7 @@
 Profile: BundleReportEuImaging
 Parent: Bundle
 Title: "Bundle: Imaging Report"
-Description: "Document Bundle for Imaging Report"
+Description: "Document Bundle for an imaging report with its Composition, DiagnosticReport, and patient."
 * insert SetFmmAndStatusRule( 1, draft )
 
 * obeys dr-comp-author-org
@@ -82,7 +82,7 @@ Severity:    #error
 Profile: BundleReportMinimalMetadataEuImaging
 Parent: Bundle
 Title: "Bundle: Imaging Report Minimal Metadata"
-Description: "Collection Bundle with minimal metadata for imaging report exchange"
+Description: "Collection Bundle carrying minimal imaging-report metadata in a DiagnosticReport, with optional Patient and ImagingStudy entries."
 * insert SetFmmAndStatusRule( 1, draft )
 
 * type = #collection

@@ -1,0 +1,1 @@
+This code system defines codes for use in `DiagnosticReport.supportInfo` for imaging reports. Its current scope is the `imaging-procedure` code, which identifies the procedure in which the imaging study was performed.

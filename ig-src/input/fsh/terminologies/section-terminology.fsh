@@ -1,7 +1,7 @@
 ValueSet: Hl7EuImagingSectionValueSet
 Id: valueset-diagnosticreport-notes
 Title: "ValueSet: Section codes used to label annotations."
-Description: "These codes define what an annotation annotates."
+Description: "LOINC section codes identifying the imaging report content to which an annotation applies."
 * insert SetFmmAndStatusRule( 1, draft )
 * insert LOINCCopyrightForVS
 * ^experimental = false

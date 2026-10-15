@@ -2,9 +2,7 @@ Profile: ServiceRequestOrderEuImaging
 Parent: $EuServiceRequest
 Title: "ServiceRequest: Imaging Order"
 Description: """
-This profile on ServiceRequest represents the order for the Imaging Study and report. In DICOM this is referred
-to as the *Requested Procedure*. The `code` element represents the requested imaging procedure type which includes
-the requested modality.
+An imaging order for a requested imaging procedure.
 """
 
 * insert SetFmmAndStatusRule( 1, draft )

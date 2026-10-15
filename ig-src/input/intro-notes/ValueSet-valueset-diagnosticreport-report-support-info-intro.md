@@ -1,0 +1,1 @@
+This value set includes all codes from the Diagnostic Report Support Info Code System for use in `DiagnosticReport.supportInfo` for imaging reports. It currently includes `imaging-procedure`, identifying the procedure in which the imaging study was performed.

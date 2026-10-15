@@ -2,7 +2,7 @@
 Profile: DeviceEuImaging
 Parent: Device
 Title: "Device: Imaging Device"
-Description: """The device the made the image."""	
+Description: "Diagnostic imaging equipment identified in an EU Imaging Report."
 * insert SetFmmAndStatusRule( 1, draft )
 * status 1..1
 

@@ -1,3 +1,5 @@
-Most radiology reports still contain a significant amount of unstructured, narrative (dictated or free-text) content. This profile defines a dedicated, explicit home to encode the source of that narrative content in a FHIR resource, so that it can be referenced from the `DiagnosticReport` and rendered in `Composition` sections.
+Imaging reports commonly contain unstructured narrative content, such as dictated or free text, alongside discrete findings. `ObservationNarrativeReport` represents this source content in an Observation value and provides a referenceable resource for the `DiagnosticReportEuImaging.result` element. The corresponding report narrative is rendered in `CompositionEuImaging.section[].text`, using report-level text when the report has no sections.
+
+In R5, the value can be a `string` or an `Attachment`. In R4, the value is a `string`; an Attachment is conveyed using the cross-version `Observation.value` extension. For string values, XHTML and Markdown rendering extensions are available.
 
 To see how to reference this resource in the model please read [Representing unstructured text (narrative) in the report](imaging-report.html#representing-unstructured-narrative-text-in-the-report)

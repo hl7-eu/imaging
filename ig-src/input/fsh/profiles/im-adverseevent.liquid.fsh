@@ -1,7 +1,7 @@
 Profile: AdverseEventEuImaging
 Parent: AdverseEvent
 Title: "AdverseEvent: Imaging Adverse Event"
-Description: """Adverse Event that occurred during an imaging procedure."""
+Description: """Records adverse events occurring during or due to imaging procedures."""
 * insert SetFmmAndStatusRule( 1, draft )
 
 * suspectEntity

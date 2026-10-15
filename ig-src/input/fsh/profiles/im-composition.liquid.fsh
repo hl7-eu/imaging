@@ -1,7 +1,7 @@
 Profile: CompositionEuImaging
 Parent: Composition
 Title: "Composition: Imaging Report"
-Description: "Clinical document used to represent a Imaging Report for the scope of the HL7 Europe project."
+Description: "FHIR Composition profile for an imaging report."
 * . ^short = "Imaging Report composition"
 * . ^definition = """
 Imaging Report composition.\n

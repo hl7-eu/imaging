@@ -1,0 +1,5 @@
+This profile represents a key image associated with an imaging report. It uses a `DocumentReference` so that the image can be referenced from the report whether the image is stored in a DICOM archive or is non-DICOM content, such as a screenshot.
+
+The required `content` entry carries the image reference. For a DICOM image, `content.attachment.url` should be a WADO-URI. For a non-DICOM image, it should be a direct URL to the image. An optional thumbnail can also be identified in `content`.
+
+The resource is categorized as a key-image document using LOINC code `55113-5` (“Key images Document Radiology”). When the resource represents a DICOM instance, its `identifier` SHALL carry the SOP Instance UID. When it represents a DICOM series, its `identifier` SHALL carry the Series Instance UID.

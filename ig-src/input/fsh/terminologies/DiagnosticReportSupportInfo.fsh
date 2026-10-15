@@ -1,7 +1,7 @@
 CodeSystem: DiagnosticReportSupportingInfoCodeSystem
 Id: codesystem-diagnostic-report-support-info
 Title: "CodeSystem: Diagnostic Report Support Info Code System"
-Description: "Code system for codes to be used in `DiagnosticReport.supportInfo` for imaging reports."
+Description: "Defines codes identifying supporting information about the procedure associated with an imaging report."
 * insert SetFmmAndStatusRule( 1, draft )
 * ^experimental = false
 * ^caseSensitive = true
@@ -13,7 +13,7 @@ Description: "Code system for codes to be used in `DiagnosticReport.supportInfo`
 ValueSet: DiagnosticReportSupportingInfoVCodes
 Id: valueset-diagnosticreport-report-support-info
 Title: "ValueSet: DiagnosticReport supportInfo codes"
-Description: "Codes to be used in `DiagnosticReport.supportInfo` for imaging reports."
+Description: "Selects codes identifying supporting information about the procedure associated with an imaging report."
 * insert SetFmmAndStatusRule( 1, draft )
 * ^experimental = false
 * include codes from system DiagnosticReportSupportingInfoCodeSystem

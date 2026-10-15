@@ -1,0 +1,5 @@
+This profile defines a coded Observation for representing the patient's gestational age in the imaging context.
+
+The Observation code is fixed to SNOMED CT `598151000005105` (“Gestational age”). Its value SHALL be a `Quantity`. The value set `CommonUCUMCodesForAge` is bound extensibly, and the value's short description identifies it as the patient's age.
+
+For both R4 and R5, the profile also declares a maximum binding to the FHIR `all-time-units` value set. The profile does not specify how the gestational age is determined or its source.

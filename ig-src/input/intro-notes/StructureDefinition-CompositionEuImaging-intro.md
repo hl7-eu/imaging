@@ -1,0 +1,3 @@
+The `CompositionEuImaging` profile represents the rendered form of an imaging report as a FHIR document. The document Bundle contains the Composition as its first resource; the associated `DiagnosticReportEuImaging` carries structured report data.
+
+The Composition provides the report's document-level context and organizes its content into sections for the imaging study, order, history, procedure, comparison, findings, impression, recommendation, communication, or a full report. Section narratives are represented in `Composition.section.text`, and section entries reference related FHIR resources.

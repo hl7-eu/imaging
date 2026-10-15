@@ -10,7 +10,7 @@ Context: DiagnosticReport, ImagingStudy
 ValueSet:   ValueSetAnatomicalRegion
 Id:	        im-anatomical-region-valueset
 Title:	    "ValueSet: Anatomical Region"
-Description:   """A shortlist of anatomical regions that can be used for searching reports and manifests. When the MADO manifest is implemented, this ValueSet can be replaced with a reference to that ValueSet."""
+Description:   """A shortlist of anatomical regions for searching imaging reports and manifests."""
 
 * insert SNOMEDCopyrightForVS
 * ^experimental = false

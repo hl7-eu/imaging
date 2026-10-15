@@ -1,10 +1,7 @@
 Profile: ObservationRadiationDoseEuImaging
 Parent: $EuObservation
 Title: "Observation: Radiation Dose"
-Description: """
-A record for the radiation dose the subject has been exposed to during an imaging procedure.
-E.g. based on information from [DICOM part 16](https://dicom.nema.org/medical/dicom/current/output/html/part16.html) 
-"""
+Description: "Narrative radiation-dose summary for an imaging procedure."
 * insert SetFmmAndStatusRule( 1, draft )
 
 * basedOn

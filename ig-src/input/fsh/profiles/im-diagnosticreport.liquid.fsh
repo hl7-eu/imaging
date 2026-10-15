@@ -1,10 +1,7 @@
 Profile: DiagnosticReportEuImaging
 Parent: DiagnosticReport
 Title: "DiagnosticReport: Imaging Report"
-Description: """
-DiagnosticReport profile for Imaging Reports. This document represents the report of an imaging study. It is the anchor resource that refers to all structured data as well as the `Composition` resource that contains the narrative text of the report.   
-The structure of the modelled has been aligned with the DiagnosticResource as defined by [IHE-RAD-IDR](https://build.fhir.org/ig/IHE/RAD.IDR/StructureDefinition-imaging-diagnosticreport.html). As this specification has not been published yet, the relevant extensions have been included in this specification.
-"""
+Description: "Imaging report linking structured clinical content to a required narrative Composition."
 * insert SetFmmAndStatusRule( 1, draft )
 // * insert MandateLanguageAndSecurity
 
@@ -36,10 +33,7 @@ The structure of the modelled has been aligned with the DiagnosticResource as de
 Profile: DiagnosticReportEuImagingMinimalMetadata
 Parent: DiagnosticReport
 Title: "DiagnosticReport: Imaging Report Minimal Metadata"
-Description: """
-DiagnosticReport profile for minimal metadata imaging report exchange. 
-This profile shares all common imaging report modeling with DiagnosticReportEuImaging but does not require a matching Composition resource.
-"""
+Description: "Imaging report metadata with resource or identifier-only order and study links, without a required Composition."
 * insert SetFmmAndStatusRule( 1, draft )
 * insert DiagnosticReportEuImagingCommonRules
 

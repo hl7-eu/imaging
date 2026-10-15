@@ -1,7 +1,7 @@
 Profile: SopInstanceUidIdentifierEuImaging
 Parent: Identifier
 Title: "Identifier: SOP Instance UID"
-Description: "This profile on Identifier represents the SOP Instance UID	(0008,0018) for the Imaging Order."
+Description: "Identifier for the DICOM SOP Instance UID of a single SOP Instance."
 * insert SetFmmAndStatusRule( 1, draft )
 * system = "urn:dicom:uid"
 * value 1..1

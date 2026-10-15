@@ -1,0 +1,3 @@
+`DeviceEuImaging` represents diagnostic imaging equipment identified in an EU Imaging Report. It can identify equipment acting as an imaging-study series performer or as the device associated with a radiation-dose observation.
+
+The profile requires `Device.status` and classifies the device as SNOMED CT `314789007` (Diagnostic imaging equipment). In R4, this classification is represented by the backported `Device.category` extension; in R5, it is represented by the `Device.category` element. `Device.type` is bound extensibly to DICOM CID 29. The profile's DICOM mapping describes correspondences for device identifiers, software versions, modality/device class, station and model names, UDI, manufacturer, and serial number. These mappings do not make those fields mandatory.
