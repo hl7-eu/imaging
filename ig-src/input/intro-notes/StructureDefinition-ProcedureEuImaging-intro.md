@@ -7,3 +7,5 @@ These profile constraints identify the procedure and its performers; the broader
 #### Examples
 
 - [Performed CTPA](Procedure-CtWorkflowProcedure.html): the performed contrast-enhanced chest CT, showing both the healthcare-professional and the imaging-device performer.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

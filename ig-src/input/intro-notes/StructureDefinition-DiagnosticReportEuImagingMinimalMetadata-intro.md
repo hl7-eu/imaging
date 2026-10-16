@@ -7,3 +7,5 @@ Unlike DiagnosticReport: Imaging Report, this profile does not require a Composi
 #### Examples
 
 - [CTPA report metadata](DiagnosticReport-CtWorkflowMinimalMetadataReport.html): a metadata-only report in which the order and study are referenced both as resources and by accession number or Study Instance UID only.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

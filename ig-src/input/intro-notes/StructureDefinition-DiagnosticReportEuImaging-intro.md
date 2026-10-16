@@ -7,3 +7,5 @@ This profile follows the report-content organization described by [IHE Imaging D
 #### Examples
 
 - [CTPA report](DiagnosticReport-CtWorkflowDiagnosticReport.html): a complete report linking the order, study, prior comparison study, procedure, radiation dose, contrast reaction, findings, key images, impression and recommendation.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario and the [report succession](example-report-lifecycle-and-dose.html#report-succession) set for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

@@ -59,3 +59,5 @@ IHE Image Data Repository (IDR) Phase 2 (linking Procedure and dose summary Obse
 #### Examples
 
 - [CTPA radiation dose](Observation-CtWorkflowRadiationDose.html): a dose summary linked to the order, the performed procedure, the CT scanner and the source study.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario and the [radiation dose](example-report-lifecycle-and-dose.html#radiation-dose) set for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

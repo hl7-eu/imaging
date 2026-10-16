@@ -7,3 +7,5 @@ In R5, this profile specializes `ImagingSelectionEuImaging` and applies these co
 #### Examples
 
 - [Radiation dose SR]({% if isR5 %}ImagingSelection{% else %}Basic{% endif %}-CtWorkflowDoseSrSelection.html): a reference to the DICOM X-Ray Radiation Dose SR object produced by the CT scanner.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

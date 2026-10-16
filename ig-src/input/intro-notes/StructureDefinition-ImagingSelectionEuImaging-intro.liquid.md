@@ -7,3 +7,5 @@ In R4, this profile is based on the cross-version R5 ImagingSelection representa
 #### Examples
 
 - [Fetal biometry selection]({% if isR5 %}ImagingSelection{% else %}Basic{% endif %}-ObstetricUsBiometrySelection.html): a selection of the two fetal biometry images of an obstetric anomaly scan.
+
+See the [obstetric ultrasound](example-obstetric-ultrasound.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

@@ -7,3 +7,5 @@ to the cross-version ImagingSelection representation.
 #### Examples
 
 - [CTPA key image]({% if isR5 %}ImagingSelection{% else %}Basic{% endif %}-CtWorkflowKeyImageSelection.html): a key image, with title and description, showing a filling defect in the right lower lobe pulmonary artery.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

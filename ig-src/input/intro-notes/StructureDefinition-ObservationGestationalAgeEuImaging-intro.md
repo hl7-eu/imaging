@@ -7,3 +7,5 @@ For both R4 and R5, the profile also declares a maximum binding to the FHIR `all
 #### Examples
 
 - [Gestational age](Observation-ObstetricUsGestationalAge.html): a gestational age of 20 weeks at the time of an obstetric anomaly scan.
+
+See the [obstetric ultrasound](example-obstetric-ultrasound.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

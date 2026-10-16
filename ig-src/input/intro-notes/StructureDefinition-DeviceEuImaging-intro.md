@@ -5,3 +5,5 @@ The profile requires `Device.status` and classifies the device as SNOMED CT [`31
 #### Examples
 
 - [CT scanner](Device-CtWorkflowScanner.html): the multi-slice CT scanner that acquired the CT pulmonary angiography (CTPA) study; it is referenced as series performer, procedure device and radiation-dose device.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

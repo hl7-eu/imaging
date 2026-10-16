@@ -109,6 +109,12 @@ pages:
       title: Example semi structured report
     example-structured.md:
       title: Example structured report
+    example-ct-pulmonary-angiography.md:
+      title: Example CT pulmonary angiography
+    example-obstetric-ultrasound.md:
+      title: Example obstetric ultrasound
+    example-report-lifecycle-and-dose.md:
+      title: Example report lifecycle and radiation dose
   api.md: 
     title: EU Health Data API for Imaging Reports
   xtehr-mapping.md:
@@ -197,7 +203,7 @@ menu:
     Structural: artifacts-structural.html
     Obligations: artifacts-obligations.html
     All: artifacts.html
-    Examples: artifacts.html#example-example-instances
+    Examples: examples.html
 
 {% if isR4 %}
   R5: https://build.fhir.org/ig/hl7-eu/imaging-r5/

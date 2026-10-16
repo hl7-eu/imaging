@@ -10,3 +10,5 @@ available, it SHOULD be included in the corresponding FHIR Observation using the
 #### Examples
 
 - [Pulmonary embolism finding](Observation-CtWorkflowFinding.html): an acute pulmonary embolism finding identified by its DICOM Observation UID and linked to the order.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

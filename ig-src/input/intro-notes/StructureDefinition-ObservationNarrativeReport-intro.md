@@ -8,3 +8,5 @@ To see how to reference this resource in the model please read [Representing uns
 
 - [Narrative as text](Observation-CtWorkflowNarrative.html): report text with XHTML and Markdown renderings.
 - [Narrative as PDF](Observation-CtWorkflowNarrativeAttachment.html): the narrative conveyed as a PDF attachment; in R4 the attachment uses the cross-version extension on `valueString`.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

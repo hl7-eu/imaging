@@ -7,3 +7,5 @@ The resource is categorized as a key-image document using [LOINC `55113-5 | Key 
 #### Examples
 
 - [Rendered key image](DocumentReference-CtWorkflowKeyImageDocRef.html): a JPEG rendering of a CTPA key image, identified by its DICOM series and SOP instance UIDs and linked to the order through the accession number.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

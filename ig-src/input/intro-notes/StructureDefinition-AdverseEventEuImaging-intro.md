@@ -16,3 +16,5 @@ These paths reflect the different resource elements used in the two FHIR version
 #### Examples
 
 - [Contrast reaction](AdverseEvent-CtWorkflowContrastReaction.html): a mild urticarial reaction after contrast injection, with the CT procedure as suspect entity.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

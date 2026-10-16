@@ -5,3 +5,5 @@ The Composition provides the report's document-level context and organizes its c
 #### Examples
 
 - [CTPA report document](Composition-CtWorkflowComposition.html): the document view of the CTPA report with all report sections, a legal authenticator and a device result validator.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario and the [report succession](example-report-lifecycle-and-dose.html#report-succession) set for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

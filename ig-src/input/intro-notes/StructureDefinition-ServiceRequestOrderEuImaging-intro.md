@@ -8,3 +8,5 @@ The profile's DICOM mapping identifies the order with the *Requested Procedure* 
 
 - [CTPA order](ServiceRequest-CtWorkflowOrder.html): an order for a contrast-enhanced chest CT to rule out pulmonary embolism, carrying the accession number and the clinical reason.
 - [Obstetric ultrasound order](ServiceRequest-ObstetricUsOrder.html): an order for a second-trimester anomaly scan that carries the pregnancy status as supporting information.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario and the [obstetric ultrasound](example-obstetric-ultrasound.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.
