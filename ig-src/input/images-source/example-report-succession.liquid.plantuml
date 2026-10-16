@@ -1,0 +1,74 @@
+@startuml
+    skinparam linetype ortho
+    hide empty members
+    hide circle
+
+    package "Shared structured-report resources" {
+        class Patient <<Patient>> [[./Patient-PatientStructuredReport.html]]
+        class Hospital <<Organization>> [[./Organization-OrganizationStructuredReport.html]]
+        class ImagingStudy <<ImagingStudy>> [[./ImagingStudy-ImagingStudyStructuredReport.html]]
+{% if isR5 %}
+        class Narrative <<Observation>> [[./Observation-ObservationNarrative.html]]
+{% endif %}
+    }
+
+    package "Replacement" {
+        class ReplacementReport <<DiagnosticReport>> [[./DiagnosticReport-ImagingReportReplacementExample.html]] {
+            status: amended
+        }
+        class ReplacementComposition <<Composition>> [[./Composition-ImagingReportReplacementComposition.html]] {
+            status: final
+            section[imagingstudy]: ImagingStudy
+{% if isR5 %}
+            section[findings]: Narrative
+{% endif %}
+        }
+    }
+
+    package "Retraction" {
+        class RetractionReport <<DiagnosticReport>> [[./DiagnosticReport-ImagingReportRetractionExample.html]] {
+            status: entered-in-error
+        }
+        class RetractionComposition <<Composition>> [[./Composition-ImagingReportRetractionComposition.html]] {
+            status: entered-in-error
+            section[imagingstudy]: ImagingStudy
+{% if isR5 %}
+            section[findings]: Narrative
+{% endif %}
+        }
+    }
+
+    class PreviousReport <<document>> {
+        identifier: prior-document
+    }
+
+    note "All resources have Patient as subject." as SubjectNote
+    SubjectNote .. Patient
+
+{% if isR5 %}
+    ReplacementReport --> ImagingStudy: study
+    ReplacementReport --> ReplacementComposition: composition
+    ReplacementReport --> Narrative: result
+    RetractionReport --> ImagingStudy: study
+    RetractionReport --> RetractionComposition: composition
+    RetractionReport --> Narrative: result
+{% else %}
+    ReplacementReport --> ImagingStudy: imagingStudy
+    ReplacementReport --> ReplacementComposition: extension[composition]
+    RetractionReport --> ImagingStudy: imagingStudy
+    RetractionReport --> RetractionComposition: extension[composition]
+{% endif %}
+    ReplacementReport --> Hospital: performer
+    RetractionReport --> Hospital: performer
+
+    ReplacementComposition --> Hospital: author
+    RetractionComposition --> Hospital: author
+
+{% if isR5 %}
+    ReplacementComposition ..> PreviousReport: relatesTo[replaced_document].resourceReference.identifier
+    RetractionComposition ..> PreviousReport: relatesTo[replaced_document].resourceReference.identifier
+{% else %}
+    ReplacementComposition ..> PreviousReport: relatesTo[replaced_document].targetIdentifier
+    RetractionComposition ..> PreviousReport: relatesTo[replaced_document].targetIdentifier
+{% endif %}
+@enduml

@@ -18,6 +18,12 @@ An Imaging Report is never edited in place. When a report is corrected or withdr
 
 The previous report is identified by its document identifier, not by a resource reference, because it is normally exchanged as a separate document. {% if isR5 %}In R5, the identifier is carried in `relatesTo.resourceReference.identifier`.{% else %}In R4, the identifier is carried in `relatesTo.targetIdentifier`.{% endif %}
 
+The diagram shows the succession examples and the references between them. Each box links to the example. The dotted lines are identifier-based references to the previous report.
+
+<div>
+{% raw %}{% include example-report-succession.svg %}{% endraw %}
+</div>
+
 #### Radiation dose
 
 The radiation dose Observation summarises the dose that the patient received during an examination that uses ionising radiation. The examples below each give the summary for a different modality.
@@ -28,6 +34,12 @@ The radiation dose Observation summarises the dose that the patient received dur
 | [Fluoroscopy dose](Observation-ObservationRadiationDoseFluoroExample.html) | [Radiation dose](StructureDefinition-ObservationRadiationDoseEuImaging.html) | Dose summary for a fluoroscopy examination. |
 | [Plain radiography dose](Observation-ObservationRadiationDoseXrayExample.html) | [Radiation dose](StructureDefinition-ObservationRadiationDoseEuImaging.html) | Dose summary for a plain radiography examination. |
 {: .grid}
+
+The diagram shows the dose examples and their patients. Each box links to the example. The dotted lines are identifier-based references to the DICOM study from which the dose was derived.
+
+<div>
+{% raw %}{% include example-radiation-dose.svg %}{% endraw %}
+</div>
 
 The [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario shows a [radiation dose Observation](Observation-CtWorkflowRadiationDose.html) in the context of a complete report.
 

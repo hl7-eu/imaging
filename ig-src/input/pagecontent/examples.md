@@ -9,7 +9,7 @@ Read a scenario to understand how the profiles fit together. Read a focused set 
 
 Every profile in this guide has at least one example. The intro of each profile links to its examples and to the scenarios that use them.
 
-## Scenarios
+### Scenarios
 
 | Scenario | Description | Main profiles shown |
 |---|---|---|
@@ -20,7 +20,7 @@ Every profile in this guide has at least one example. The intro of each profile 
 | [Obstetric ultrasound](example-obstetric-ultrasound.html) | Second-trimester anomaly scan with the gestational age and a selection of fetal biometry images. | ServiceRequest, ImagingStudy, gestational age, ImagingSelection |
 {: .grid}
 
-## Focused sets
+### Focused sets
 
 | Set | Description | Main profiles shown |
 |---|---|---|

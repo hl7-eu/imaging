@@ -1,0 +1,34 @@
+@startuml
+    skinparam linetype ortho
+    hide empty members
+    hide circle
+
+    package "Shared patients" {
+        class PatientSemiStructured <<Patient>> [[./Patient-PatientSemiStructuredReport.html]]
+        class PatientStructured <<Patient>> [[./Patient-PatientStructuredReport.html]]
+    }
+
+    package "Radiation dose summaries" {
+        class CtDose <<Observation>> [[./Observation-ObservationRadiationDoseCtExample.html]] {
+            modality: CT
+        }
+        class FluoroDose <<Observation>> [[./Observation-ObservationRadiationDoseFluoroExample.html]] {
+            modality: fluoroscopy
+        }
+        class XrayDose <<Observation>> [[./Observation-ObservationRadiationDoseXrayExample.html]] {
+            modality: plain radiography
+        }
+    }
+
+    class DicomStudy <<DICOM study>> {
+        identifier: Study Instance UID
+    }
+
+    CtDose --> PatientSemiStructured: subject
+    FluoroDose --> PatientSemiStructured: subject
+    XrayDose --> PatientStructured: subject
+
+    CtDose ..> DicomStudy: derivedFrom[study].identifier
+    FluoroDose ..> DicomStudy: derivedFrom[study].identifier
+    XrayDose ..> DicomStudy: derivedFrom[study].identifier
+@enduml

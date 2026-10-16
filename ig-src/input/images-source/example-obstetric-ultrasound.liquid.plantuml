@@ -1,0 +1,47 @@
+@startuml
+{% if isR5 %}{% assign selType = "ImagingSelection" %}{% else %}{% assign selType = "Basic" %}{% endif %}
+    skinparam linetype ortho
+    hide empty members
+    hide circle
+
+    package "Patient and order" {
+        class Patient <<Patient>> [[./Patient-ObstetricUsPatient.html]]
+        class Order <<ServiceRequest>> [[./ServiceRequest-ObstetricUsOrder.html]] {
+            identifier: accession number
+{% if isR5 %}
+            reason.concept: pregnancy
+            supportingInfo[pregnancy].concept: pregnant
+{% else %}
+            reasonCode: pregnancy
+            supportingInfo: pregnant (extension)
+{% endif %}
+        }
+    }
+
+    package "Shared actors" {
+        class Radiologist <<PractitionerRole>> [[./PractitionerRole-PractitionerRoleStructuredReportAuthor.html]]
+    }
+
+    package "Acquisition and results" {
+        class ImagingStudy <<ImagingStudy>> [[./ImagingStudy-ObstetricUsImagingStudy.html]]
+        class GestationalAge <<Observation>> [[./Observation-ObstetricUsGestationalAge.html]] {
+            value: 20 weeks
+        }
+        class BiometrySelection <<{{selType}}>> [[./{{selType}}-ObstetricUsBiometrySelection.html]]
+    }
+
+    Order --> Patient: subject
+    Order --> Radiologist: requester
+
+    ImagingStudy --> Patient: subject
+    ImagingStudy --> Order: basedOn (accession number)
+
+    GestationalAge --> Patient: subject
+
+    BiometrySelection --> Patient: subject
+{% if isR5 %}
+    BiometrySelection --> ImagingStudy: derivedFrom[study]
+{% else %}
+    BiometrySelection --> ImagingStudy: extension[ImagingSelection].extension[derivedFrom]
+{% endif %}
+@enduml

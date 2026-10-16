@@ -9,6 +9,14 @@ A pregnant patient is referred for the routine second-trimester anomaly scan. Th
 
 The scenario stops before the report is written. The [CT pulmonary angiography](example-ct-pulmonary-angiography.html) and [structured report](example-structured.html) scenarios show how these resources are referenced from a report.
 
+#### Resource relationships
+
+The diagram shows the resources of the scenario and the references between them. Each box links to the example.
+
+<div>
+{% raw %}{% include example-obstetric-ultrasound.svg %}{% endraw %}
+</div>
+
 #### Patient and order
 
 | Example | Profile | Role in the scenario |

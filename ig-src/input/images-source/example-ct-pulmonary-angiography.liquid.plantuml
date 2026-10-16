@@ -1,0 +1,127 @@
+@startuml
+{% if isR5 %}{% assign selType = "ImagingSelection" %}{% else %}{% assign selType = "Basic" %}{% endif %}
+    skinparam linetype ortho
+    hide empty members
+    hide circle
+
+    package "Shared actors" {
+        class Patient <<Patient>> [[./Patient-PatientStructuredReport.html]]
+        class Radiologist <<PractitionerRole>> [[./PractitionerRole-PractitionerRoleStructuredReportAuthor.html]]
+        class RadiologistPerson <<Practitioner>> [[./Practitioner-PractitionerStructuredReportAuthor.html]]
+        class Hospital <<Organization>> [[./Organization-OrganizationStructuredReport.html]]
+    }
+
+    package "Order and context" {
+        class Dyspnoea <<Condition>> [[./Condition-CtWorkflowDyspnoea.html]]
+        class Order <<ServiceRequest>> [[./ServiceRequest-CtWorkflowOrder.html]] {
+            identifier: accession number
+        }
+        class ContrastAllergy <<AllergyIntolerance>> [[./AllergyIntolerance-CtWorkflowContrastAllergy.html]]
+    }
+
+    package "Acquisition" {
+        class Scanner <<Device>> [[./Device-CtWorkflowScanner.html]]
+        class Procedure <<Procedure>> [[./Procedure-CtWorkflowProcedure.html]]
+        class ImagingStudy <<ImagingStudy>> [[./ImagingStudy-CtWorkflowImagingStudy.html]]
+        class PriorStudy <<ImagingStudy>> [[./ImagingStudy-CtWorkflowPriorImagingStudy.html]]
+        class ContrastReaction <<AdverseEvent>> [[./AdverseEvent-CtWorkflowContrastReaction.html]]
+        class DoseSr <<{{selType}}>> [[./{{selType}}-CtWorkflowDoseSrSelection.html]]
+        class RadiationDose <<Observation>> [[./Observation-CtWorkflowRadiationDose.html]]
+    }
+
+    package "Findings and key images" {
+        class Finding <<Observation>> [[./Observation-CtWorkflowFinding.html]]
+        class KeyImage <<{{selType}}>> [[./{{selType}}-CtWorkflowKeyImageSelection.html]]
+        class KeyImageRendering <<DocumentReference>> [[./DocumentReference-CtWorkflowKeyImageDocRef.html]]
+        class Narrative <<Observation>> [[./Observation-CtWorkflowNarrative.html]]
+    }
+
+    package "Communication and follow-up" {
+        class CriticalResultCall <<Communication>> [[./Communication-CtWorkflowCriticalResultCall.html]]
+        class FollowUp <<ServiceRequest>> [[./ServiceRequest-CtWorkflowFollowUp.html]]
+    }
+
+    package "Report" {
+        class DiagnosticReport <<DiagnosticReport>> [[./DiagnosticReport-CtWorkflowDiagnosticReport.html]]
+        class Composition <<Composition>> [[./Composition-CtWorkflowComposition.html]] {
+            section[imagingstudy]: ImagingStudy
+            section[order]: Order
+            section[history]: Dyspnoea
+            section[procedure]: Procedure
+            section[comparison]: PriorStudy
+            section[findings]: Finding
+            section[impression]: Finding
+            section[recommendation]: FollowUp
+            section[report]: Narrative
+        }
+    }
+
+    note "All resources have Patient as subject.\nbasedOn references to the order carry\nthe accession number." as SubjectNote
+    SubjectNote .. Patient
+
+    Radiologist --> RadiologistPerson: practitioner
+    Radiologist --> Hospital: organization
+
+    Order --> Radiologist: requester
+
+    Procedure --> Radiologist: performer
+    Procedure --> Scanner: performer
+
+    ImagingStudy --> Order: basedOn
+    ImagingStudy --> Radiologist: series.performer
+    ImagingStudy --> Scanner: series.performer
+    ImagingStudy --> Hospital: series.performer
+
+    ContrastReaction --> Procedure: suspectEntity
+{% if isR5 %}
+    ContrastReaction --> ContrastAllergy: contributingFactor
+{% else %}
+    ContrastReaction --> ContrastAllergy: subjectMedicalHistory
+{% endif %}
+
+    DoseSr --> ImagingStudy: derivedFrom
+    RadiationDose --> Order: basedOn
+    RadiationDose --> Procedure: partOf
+    RadiationDose --> Scanner: device
+    RadiationDose --> ImagingStudy: derivedFrom
+
+    KeyImage --> ImagingStudy: derivedFrom
+    KeyImage --> Radiologist: performer
+{% if isR5 %}
+    Finding --> KeyImage: derivedFrom
+{% else %}
+    Finding --> ImagingStudy: derivedFrom
+{% endif %}
+    Finding --> Order: basedOn
+    Narrative --> Order: basedOn
+    KeyImageRendering --> Radiologist: author
+
+    DiagnosticReport --> Order: basedOn
+{% if isR5 %}
+    DiagnosticReport --> ImagingStudy: study
+    DiagnosticReport --> Composition: composition
+{% else %}
+    DiagnosticReport --> ImagingStudy: imagingStudy
+    DiagnosticReport --> Composition: extension[composition]
+{% endif %}
+    DiagnosticReport --> Radiologist: resultsInterpreter
+    DiagnosticReport --> Hospital: performer
+    DiagnosticReport --> Dyspnoea: extension[patientHistory]
+    DiagnosticReport --> ContrastAllergy: extension[patientHistory]
+    DiagnosticReport --> PriorStudy: extension[comparison]
+    DiagnosticReport --> Procedure: extension[procedure]
+    DiagnosticReport --> ContrastReaction: extension[procedure]
+    DiagnosticReport --> RadiationDose: extension[procedure]
+    DiagnosticReport --> KeyImage: extension[finding]
+    DiagnosticReport --> KeyImageRendering: extension[finding]
+    DiagnosticReport --> Finding: result, extension[finding], extension[impression]
+    DiagnosticReport --> Narrative: result
+    DiagnosticReport --> FollowUp: extension[recommendation]
+    DiagnosticReport --> CriticalResultCall: extension[communication]
+
+    Composition --> DiagnosticReport: extension[diagnosticreport-reference]
+    Composition --> Radiologist: author
+    Composition --> Hospital: author, custodian
+    Composition --> RadiologistPerson: attester[legalAuthenticator]
+    Composition --> Scanner: attester[resultValidator] (deviceAttester)
+@enduml

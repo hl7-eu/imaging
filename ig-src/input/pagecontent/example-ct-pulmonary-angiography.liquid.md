@@ -9,6 +9,14 @@ A patient arrives at the emergency department with acute dyspnoea. The emergency
 
 The scenario reuses the patient, author and organization of the [structured report example](example-structured.html).
 
+#### Resource relationships
+
+The diagram shows the resources of the scenario and the references between them. Each box links to the example. For readability, the reference from each resource to the patient is not drawn. The minimal metadata report and the narrative report attachment are not shown; they reuse the same order, study and findings.
+
+<div>
+{% raw %}{% include example-ct-pulmonary-angiography.svg %}{% endraw %}
+</div>
+
 #### Order and context
 
 | Example | Profile | Role in the scenario |
