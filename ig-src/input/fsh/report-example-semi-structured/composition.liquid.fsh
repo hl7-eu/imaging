@@ -1,7 +1,7 @@
 Instance: CompositionSemiStructured
 InstanceOf: CompositionEuImaging
 Title: "Composition: semi-structured"
-Description: "Example of a CompositionEuImaging showing the report for the left/right foot study"
+Description: "Example CompositionEuImaging for a study of the left or right foot."
 Usage: #example
 * status = #final
 * subject = Reference(PatientSemiStructuredReport)

@@ -51,7 +51,7 @@ The following table lists the elements that should be included in the narrative 
 | CompositionEuImaging | extension[informationRecipient] |  | [EHDSImagingReport](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSImagingReport.html).header.intendedRecipient[x] |
 | DiagnosticReportEuImaging | extension[informationRecipient] |  | [EHDSImagingReport](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSImagingReport.html).header.intendedRecipient[x] |
 
-### Imaging Study
+### Imaging Study — LOINC [18726-0 | Radiology studies (set) |](https://loinc.org/18726-0)
 
 The following table lists the elements that should be included in the narrative of the Imaging Study section.
 
@@ -67,7 +67,7 @@ The following table lists the elements that should be included in the narrative 
 | ImagingStudyEuImaging | started |  | [EHDSImagingStudy](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSImagingStudy.html).started |
 | ImagingStudyEuImaging | description |  | [EHDSImagingStudy](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSImagingStudy.html).description |
 
-### Order
+### Order — LOINC [55115-0 | Requested imaging studies information Document |](https://loinc.org/55115-0)
 
 The following table lists the elements that should be included in the narrative of the Order section.
 
@@ -82,7 +82,7 @@ The following table lists the elements that should be included in the narrative 
 | ServiceRequestOrderEuImaging | reason.concept |  | [EHDSImagingReport](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSImagingReport.html).body.orderInformation.clinicalQuestion | Order reason and clinical question map to the same element by design choice |
 | ServiceRequestOrderEuImaging | code |  | . |  |
 
-### History
+### History — LOINC [11329-0 | History general Narrative - Reported |](https://loinc.org/11329-0)
 
 The following table lists the elements that should be included in the narrative of the History section.
 
@@ -101,7 +101,7 @@ The following table lists the elements that should be included in the narrative 
 | DiagnosticReportEuImaging | extension[patientHistory] |  | [EHDSImagingReport](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSImagingReport.html).body.supportingInformation.pregnancyStatus |
 | EuPatient | extension[sex-for-clinical-use] |  | [EHDSImagingReport](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSImagingReport.html).body.supportingInformation.sexForClinicalUse |
 
-### Procedure
+### Procedure — LOINC [55111-9 | Current imaging procedure descriptions Document |](https://loinc.org/55111-9)
 
 The following table lists the elements that should be included in the narrative of the Procedure section.
 
@@ -121,7 +121,7 @@ The following table lists the elements that should be included in the narrative 
 | EuMedicationAdministration | reason |  | [EHDSMedicationAdministration](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSMedicationAdministration.html).reason[x] |  |
 | EuMedicationAdministration | note |  | [EHDSMedicationAdministration](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSMedicationAdministration.html).note |  |
 
-### Comparison
+### Comparison — LOINC [18834-2 | Radiology Comparison study (narrative) |](https://loinc.org/18834-2)
 
 The following table lists the elements that should be included in the narrative of the Comparison section.
 
@@ -130,7 +130,7 @@ The following table lists the elements that should be included in the narrative 
 | -------- | ------- | -------------- | --------------------- |
 | CompositionEuImaging | section[comparison].entry[comparedstudy] | ImagingStudyEuImaging | [EHDSImagingReport](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSImagingReport.html).body.comparisonStudy |
 
-### Findings
+### Findings — LOINC [59776-5 | Procedure findings Narrative |](https://loinc.org/59776-5)
 
 The following table lists the elements that should be included in the narrative of the Findings section.
 
@@ -142,7 +142,7 @@ The following table lists the elements that should be included in the narrative 
 | CompositionEuImaging | section[findings].entry[finding] |  | [EHDSImagingReport](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSImagingReport.html).body.examinationReport.results[x] |
 | DiagnosticReportEuImaging | result |  | [EHDSImagingReport](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSImagingReport.html).body.examinationReport.results[x] |
 
-### Impression
+### Impression — LOINC [19005-8 | Radiology Imaging study \[Impression\] (narrative) |](https://loinc.org/19005-8)
 
 The following table lists the elements that should be included in the narrative of the Impression section.
 
@@ -155,7 +155,7 @@ The following table lists the elements that should be included in the narrative 
 | CompositionEuImaging | section[impression].entry[impressions] | Condition | [EHDSImagingReport](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSImagingReport.html).body.examinationReport.conclusion.conditionOrFinding[x] |
 | CompositionEuImaging | section[impression].entry[impressions] | ObservationFindingEuImaging | [EHDSImagingReport](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-EHDSImagingReport.html).body.examinationReport.conclusion.conditionOrFinding[x] |
 
-### Recommendation
+### Recommendation — LOINC [18783-1 | Radiology Study recommendation (narrative) |](https://loinc.org/18783-1)
 
 The following table lists the elements that should be included in the narrative of the Recommendation section.
 
@@ -177,4 +177,3 @@ The following table lists the elements that should be included in the narrative 
 | First order resource | Element | Referenced resource | Logical model resource.field | Comments |
 | -------- | ------- | -------------- | --------------------- | -------- |
 | R5 Mapped Resource | R5 Mapped Field |  | [Xt-EHR resource](https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-Xt-EHR resource.html).Xt-EHR field | R5 Comments |
-

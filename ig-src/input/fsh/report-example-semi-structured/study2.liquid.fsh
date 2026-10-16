@@ -1,7 +1,7 @@
 Instance: ImagingStudySemiStructuredReport2
 InstanceOf: ImagingStudyEuImaging
 Title: "ImagingStudy: semi-structured report 2"
-Description: "Example ImagingStudy showing an MRI for the right foot"
+Description: "Example ImagingStudy showing an MRI of the right foot."
 Usage: #example
 * identifier[studyInstanceUid]
   * type = http://dicom.nema.org/resources/ontology/DCM#110180 "Study Instance UID"

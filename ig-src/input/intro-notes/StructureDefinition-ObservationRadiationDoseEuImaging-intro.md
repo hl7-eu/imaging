@@ -3,6 +3,8 @@ This profile is defined based on the work published in the  [FHIR Radiation Dose
 
 ### Guidance on `Observation.value`
 
+The Observation uses LOINC [73569-6 | Radiation exposure and protection information \[Description\] Document Diagnostic imaging |](https://loinc.org/73569-6) (`http://loinc.org`) as its code.
+
 The field `valueString` SHALL contain a human‑readable radiation dose summary for the imaging study or series, intended for display in clinical reports or patient records. The string:
 
 * SHALL be narrative text, suitable for direct inclusion in a diagnostic report.

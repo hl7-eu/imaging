@@ -1,7 +1,7 @@
 Instance: DiagnosticReportSemiStructured
 InstanceOf: DiagnosticReportEuImaging
 Title: "DiagnosticReport: semi-structured report"
-Description: "Example of a DiagnosticReportEuImaging showing the report for the left/right foot study"
+Description: "Example DiagnosticReportEuImaging for a study of the left or right foot."
 Usage: #example
 // * extension[artifactVersion].valueString = "1.0.0" // invented - not there in the report
 * identifier

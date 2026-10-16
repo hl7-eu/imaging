@@ -1,7 +1,7 @@
 Profile: ObservationGestationalAgeEuImaging
 Parent: $EuObservation
 Title: "Observation: Gestational Age"
-Description: "Patient's gestational age."
+Description: "An observation of the patient's gestational age."
 * insert SetFmmAndStatusRule( 1, draft )
 
 * code 1..1
