@@ -90,6 +90,9 @@ Usage: #example
 * started = "2025-03-10T09:05:00+01:00"
 {{R4}}* procedureCode = $sct#75385009 "Computed tomography of thorax with contrast"
 {{R5}}* procedure.concept = $sct#75385009 "Computed tomography of thorax with contrast"
+// WORKAROUND https://github.com/hapifhir/org.hl7.fhir.core/issues/2748 : IG Publisher 3.0.0 (R5) throws a NullPointerException in ImagingStudy.copy()
+// when procedure has only a concept. The procedure.reference.display line below avoids it; remove that line once the issue is resolved.
+{{R5}}* procedure.reference.display = "Computed tomography of thorax with contrast"
 * numberOfSeries = 1
 * numberOfInstances = 1
 * series[+]
@@ -133,6 +136,9 @@ Usage: #example
 * started = "2024-02-14T10:30:00+01:00"
 {{R4}}* procedureCode = $sct#169069000 "Computed tomography of chest"
 {{R5}}* procedure.concept = $sct#169069000 "Computed tomography of chest"
+// WORKAROUND https://github.com/hapifhir/org.hl7.fhir.core/issues/2748 : IG Publisher 3.0.0 (R5) throws a NullPointerException in ImagingStudy.copy()
+// when procedure has only a concept. The procedure.reference.display line below avoids it; remove that line once the issue is resolved.
+{{R5}}* procedure.reference.display = "Computed tomography of chest"
 
 Instance: CtWorkflowKeyImageSelection
 InstanceOf: ImagingSelectionKeyImageEuImaging

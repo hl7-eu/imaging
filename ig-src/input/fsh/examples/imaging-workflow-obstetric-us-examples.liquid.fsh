@@ -67,6 +67,9 @@ Usage: #example
 * started = "2025-05-09T10:00:00+02:00"
 {{R4}}* procedureCode = $sct#268445003 "Ultrasound scan - obstetric"
 {{R5}}* procedure.concept = $sct#268445003 "Ultrasound scan - obstetric"
+// WORKAROUND https://github.com/hapifhir/org.hl7.fhir.core/issues/2748 : IG Publisher 3.0.0 (R5) throws a NullPointerException in ImagingStudy.copy()
+// when procedure has only a concept. The procedure.reference.display line below avoids it; remove that line once the issue is resolved.
+{{R5}}* procedure.reference.display = "Ultrasound scan - obstetric"
 * numberOfSeries = 1
 * numberOfInstances = 2
 * series[+]
