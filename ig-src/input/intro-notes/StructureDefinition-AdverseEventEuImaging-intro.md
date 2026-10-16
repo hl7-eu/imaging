@@ -12,3 +12,7 @@ When relevant, the profile also supports linking an `AllergyIntolerance`:
 * In R5, the allergy is represented by `contributingFactor[allergy].itemReference`.
 
 These paths reflect the different resource elements used in the two FHIR versions.
+
+#### Examples
+
+- [Contrast reaction](AdverseEvent-CtWorkflowContrastReaction.html): a mild urticarial reaction after contrast injection, with the CT procedure as suspect entity.

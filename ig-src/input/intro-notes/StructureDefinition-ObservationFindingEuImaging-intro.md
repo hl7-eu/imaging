@@ -6,3 +6,7 @@ a DiagnosticReport.
 Observation UID (DICOM tag `0040,A171`) identifies an observation in DICOM. When
 available, it SHOULD be included in the corresponding FHIR Observation using the
 `identifier:observationUid` slice.
+
+#### Examples
+
+- [Pulmonary embolism finding](Observation-CtWorkflowFinding.html): an acute pulmonary embolism finding identified by its DICOM Observation UID and linked to the order.

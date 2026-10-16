@@ -55,3 +55,7 @@ DICOM PS3.3 – Structured Reports: Radiation Dose Structured Report
 IHE Radiation Exposure Monitoring (REM) Profile
 FHIR Radiation Dose Summary Implementation Guide
 IHE Image Data Repository (IDR) Phase 2 (linking Procedure and dose summary Observation)
+
+#### Examples
+
+- [CTPA radiation dose](Observation-CtWorkflowRadiationDose.html): a dose summary linked to the order, the performed procedure, the CT scanner and the source study.

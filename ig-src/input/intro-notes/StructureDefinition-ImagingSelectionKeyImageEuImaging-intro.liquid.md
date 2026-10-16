@@ -3,3 +3,7 @@ representation. It adds optional title and description extensions to identify th
 selected content. In R5, an optional performer can reference an EU PractitionerRole
 or an imaging device; the R4 version applies the title and description extensions
 to the cross-version ImagingSelection representation.
+
+#### Examples
+
+- [CTPA key image]({% if isR5 %}ImagingSelection{% else %}Basic{% endif %}-CtWorkflowKeyImageSelection.html): a key image, with title and description, showing a filling defect in the right lower lobe pulmonary artery.

@@ -3,3 +3,7 @@ This profile represents the report of an imaging study. It serves as the anchor 
 The profile requires report identifiers and a patient subject. It supports references to imaging studies and imaging orders, including the order carrying the accession number. Its status rules relate the report status to replacement and retraction information in the referenced Composition.
 
 This profile follows the report-content organization described by [IHE Imaging Diagnostic Report (IDR)](https://build.fhir.org/ig/IHE/RAD.IDR/StructureDefinition-imaging-diagnosticreport.html). This guide defines its own extensions for comparison studies, patient history, imaging procedures, findings, impressions, recommendations and communications; it does not derive from the IHE IDR profile.
+
+#### Examples
+
+- [CTPA report](DiagnosticReport-CtWorkflowDiagnosticReport.html): a complete report linking the order, study, prior comparison study, procedure, radiation dose, contrast reaction, findings, key images, impression and recommendation.

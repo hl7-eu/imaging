@@ -3,3 +3,8 @@
 The optional `accessionNumber` identifier represents the order/request-level identifier. Its `system` identifies the namespace for the issuing authority; the identifier value alone should not be treated as globally unique. This accession number supports linking an order with related imaging studies and reports. Because accession numbers may not be globally unique, the guide recommends using patient identifiers as additional context when resolving report-to-manifest links.
 
 The profile's DICOM mapping identifies the order with the *Requested Procedure* concept. Related `ImagingStudyEuImaging` and `DiagnosticReportEuImagingMinimalMetadata` resources can carry a reference to the order or its accession-number identifier.
+
+#### Examples
+
+- [CTPA order](ServiceRequest-CtWorkflowOrder.html): an order for a contrast-enhanced chest CT to rule out pulmonary embolism, carrying the accession number and the clinical reason.
+- [Obstetric ultrasound order](ServiceRequest-ObstetricUsOrder.html): an order for a second-trimester anomaly scan that carries the pregnancy status as supporting information.
