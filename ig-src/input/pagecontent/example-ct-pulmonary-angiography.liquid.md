@@ -11,13 +11,19 @@ The scenario reuses the patient, author and organization of the [structured repo
 
 #### Resource relationships
 
-The diagram shows the resources of the scenario and the references between them. Each box links to the example. For readability, the reference from each resource to the patient is not drawn. The minimal metadata report and the narrative report attachment are not shown; they reuse the same order, study and findings.
+The diagram shows the resources of the scenario and the references between them. Each box links to the example. For readability, the reference from each resource to the patient is not drawn. The minimal metadata report and the narrative report attachment are not shown in this overview; they reuse the same order, study and findings, and appear in the section diagrams below.
 
-<div>
+<div class="diagram">
 {% raw %}{% include example-ct-pulmonary-angiography.svg %}{% endraw %}
 </div>
 
+Each section below repeats the report and the patient, and shows only the resources and references of that section.
+
 #### Order and context
+
+<div class="diagram">
+{% raw %}{% include example-ct-pulmonary-angiography-order-context.svg %}{% endraw %}
+</div>
 
 | Example | Profile | Role in the scenario |
 |---|---|---|
@@ -27,6 +33,10 @@ The diagram shows the resources of the scenario and the references between them.
 {: .grid}
 
 #### Acquisition
+
+<div class="diagram">
+{% raw %}{% include example-ct-pulmonary-angiography-acquisition.svg %}{% endraw %}
+</div>
 
 | Example | Profile | Role in the scenario |
 |---|---|---|
@@ -41,6 +51,10 @@ The diagram shows the resources of the scenario and the references between them.
 
 #### Findings and key images
 
+<div class="diagram">
+{% raw %}{% include example-ct-pulmonary-angiography-findings.svg %}{% endraw %}
+</div>
+
 | Example | Profile | Role in the scenario |
 |---|---|---|
 | [Pulmonary embolism finding](Observation-CtWorkflowFinding.html) | [Finding](StructureDefinition-ObservationFindingEuImaging.html) | Finding identified by its DICOM Observation UID. |
@@ -52,6 +66,10 @@ The diagram shows the resources of the scenario and the references between them.
 
 #### Communication and follow-up
 
+<div class="diagram">
+{% raw %}{% include example-ct-pulmonary-angiography-communication.svg %}{% endraw %}
+</div>
+
 | Example | Profile | Role in the scenario |
 |---|---|---|
 | [Critical result call](Communication-CtWorkflowCriticalResultCall.html) | Communication | Phone notification of the pulmonary embolism to the referring physician. |
@@ -59,6 +77,10 @@ The diagram shows the resources of the scenario and the references between them.
 {: .grid}
 
 #### Report
+
+<div class="diagram">
+{% raw %}{% include example-ct-pulmonary-angiography-report.svg %}{% endraw %}
+</div>
 
 | Example | Profile | Role in the scenario |
 |---|---|---|

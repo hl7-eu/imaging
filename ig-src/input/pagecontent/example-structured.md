@@ -16,7 +16,7 @@ The set of resources related to this example is much larger than the previous on
 
 The figure below shows the main structure of the report.
 
-<figure>
+<figure class="diagram">
   {% include example-structured-base.svg %}
   <figcaption><b>Figure 4: FHIR objects in the Semi-Structured Report</b></figcaption>
   <p></p>
@@ -26,7 +26,7 @@ As in the previous example, the report is wrapped by a `DocumentReference` that 
 
 This report contains structured data in the patient history section. It points to height, weight, heart rate and blood pressure observations for the patient.
 
-<figure>
+<figure class="diagram">
   {% include example-structured-history.svg %}
   <figcaption><b>Figure 5: History</b></figcaption>
   <p></p>
@@ -34,7 +34,7 @@ This report contains structured data in the patient history section. It points t
 
 The finding sections hold the notes indicated in the report and references to observations of the different wall motion index scores of the different segments indicated in the graph on page three of the report. These observation include a reference to a [[[DocumentReference]]] resource which holds the image itself.
 
-<figure>
+<figure class="diagram">
   {% include example-structured-findings.svg %}
   <figcaption><b>Figure 6: Findings</b></figcaption>
   <p></p>
@@ -44,7 +44,7 @@ The document contains two key images. These are included as [[[DocumentReference
 
 The figure below illustrates the way the conclusion is represented.
 
-<figure>
+<figure class="diagram">
   {% include example-structured-conclusion.svg %}
   <figcaption><b>Figure 7: Conclusion and Recommendations</b></figcaption>
   <p></p>

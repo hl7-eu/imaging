@@ -1,0 +1,44 @@
+@startuml
+{% if isR5 %}{% assign selType = "ImagingSelection" %}{% else %}{% assign selType = "Basic" %}{% endif %}
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
+    skinparam nodesep 90
+    skinparam ranksep 90
+    hide empty members
+    hide circle
+
+    package "Report" {
+        class DiagnosticReport <<DiagnosticReport>> [[./DiagnosticReport-CtWorkflowDiagnosticReport.html]]
+        class Composition <<Composition>> [[./Composition-CtWorkflowComposition.html]]
+    }
+
+    class Patient <<Patient>> [[./Patient-PatientStructuredReport.html]]
+
+    package "Findings and key images" {
+        class Finding <<Observation>> [[./Observation-CtWorkflowFinding.html]]
+        class KeyImage <<{{selType}}>> [[./{{selType}}-CtWorkflowKeyImageSelection.html]]
+        class KeyImageRendering <<DocumentReference>> [[./DocumentReference-CtWorkflowKeyImageDocRef.html]]
+        class Narrative <<Observation>> [[./Observation-CtWorkflowNarrative.html]]
+        class NarrativeAttachment <<Observation>> [[./Observation-CtWorkflowNarrativeAttachment.html]]
+    }
+
+    note "All resources have Patient as subject." as SubjectNote
+    SubjectNote .. Patient
+
+{% if isR5 %}
+    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticreport-reference]
+{% else %}
+    DiagnosticReport <-right-> Composition: extension[composition] /\nextension[diagnosticreport-reference]
+{% endif %}
+    DiagnosticReport -down-> Finding: result, extension[finding],\nextension[impression]
+    DiagnosticReport -down-> KeyImage: extension[finding]
+    DiagnosticReport -down-> KeyImageRendering: extension[finding]
+    DiagnosticReport -down-> Narrative: result
+    Composition -down-> Finding: section[findings],\nsection[impression]
+    Composition -down-> Narrative: section[report]
+{% if isR5 %}
+    Finding --> KeyImage: derivedFrom
+{% endif %}
+    note "The PDF narrative is an alternative\nrendering of the narrative report.\nThe report does not reference it." as SecNote
+    NarrativeAttachment .. SecNote
+@enduml

@@ -13,7 +13,7 @@ The scenario stops before the report is written. The [CT pulmonary angiography](
 
 The diagram shows the resources of the scenario and the references between them. Each box links to the example.
 
-<div>
+<div class="diagram">
 {% raw %}{% include example-obstetric-ultrasound.svg %}{% endraw %}
 </div>
 

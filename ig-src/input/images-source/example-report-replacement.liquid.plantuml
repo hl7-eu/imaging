@@ -1,4 +1,6 @@
 @startuml
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
     skinparam linetype ortho
     hide empty members
     hide circle
@@ -25,19 +27,6 @@
         }
     }
 
-    package "Retraction" {
-        class RetractionReport <<DiagnosticReport>> [[./DiagnosticReport-ImagingReportRetractionExample.html]] {
-            status: entered-in-error
-        }
-        class RetractionComposition <<Composition>> [[./Composition-ImagingReportRetractionComposition.html]] {
-            status: entered-in-error
-            section[imagingstudy]: ImagingStudy
-{% if isR5 %}
-            section[findings]: Narrative
-{% endif %}
-        }
-    }
-
     class PreviousReport <<document>> {
         identifier: prior-document
     }
@@ -49,26 +38,16 @@
     ReplacementReport --> ImagingStudy: study
     ReplacementReport --> ReplacementComposition: composition
     ReplacementReport --> Narrative: result
-    RetractionReport --> ImagingStudy: study
-    RetractionReport --> RetractionComposition: composition
-    RetractionReport --> Narrative: result
 {% else %}
     ReplacementReport --> ImagingStudy: imagingStudy
     ReplacementReport --> ReplacementComposition: extension[composition]
-    RetractionReport --> ImagingStudy: imagingStudy
-    RetractionReport --> RetractionComposition: extension[composition]
 {% endif %}
     ReplacementReport --> Hospital: performer
-    RetractionReport --> Hospital: performer
-
     ReplacementComposition --> Hospital: author
-    RetractionComposition --> Hospital: author
 
 {% if isR5 %}
-    ReplacementComposition ..> PreviousReport: relatesTo[replaced_document].resourceReference.identifier
-    RetractionComposition ..> PreviousReport: relatesTo[replaced_document].resourceReference.identifier
+    ReplacementComposition ..> PreviousReport: relatesTo[replaced_document].\nresourceReference.identifier
 {% else %}
-    ReplacementComposition ..> PreviousReport: relatesTo[replaced_document].targetIdentifier
-    RetractionComposition ..> PreviousReport: relatesTo[replaced_document].targetIdentifier
+    ReplacementComposition ..> PreviousReport: relatesTo[replaced_document].\ntargetIdentifier
 {% endif %}
 @enduml

@@ -1,0 +1,35 @@
+@startuml
+{% if isR5 %}{% assign selType = "ImagingSelection" %}{% else %}{% assign selType = "Basic" %}{% endif %}
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
+    skinparam nodesep 90
+    skinparam ranksep 90
+    hide empty members
+    hide circle
+
+    package "Report" {
+        class DiagnosticReport <<DiagnosticReport>> [[./DiagnosticReport-CtWorkflowDiagnosticReport.html]]
+        class Composition <<Composition>> [[./Composition-CtWorkflowComposition.html]]
+    }
+
+    class Patient <<Patient>> [[./Patient-PatientStructuredReport.html]]
+
+    package "Communication and follow-up" {
+        class CriticalResultCall <<Communication>> [[./Communication-CtWorkflowCriticalResultCall.html]]
+        class FollowUp <<ServiceRequest>> [[./ServiceRequest-CtWorkflowFollowUp.html]]
+    }
+
+    note "All resources have Patient as subject." as SubjectNote
+    SubjectNote .. Patient
+
+{% if isR5 %}
+    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticreport-reference]
+{% else %}
+    DiagnosticReport <-right-> Composition: extension[composition] /\nextension[diagnosticreport-reference]
+{% endif %}
+    DiagnosticReport -down-> CriticalResultCall: extension[communication]
+    DiagnosticReport -down-> FollowUp: extension[recommendation]
+    Composition -down-> FollowUp: section[recommendation]
+    note "section[communication] has no entry:\nemptyReason = nilknown and\nnarrative text only." as SecNote
+    Composition .. SecNote
+@enduml

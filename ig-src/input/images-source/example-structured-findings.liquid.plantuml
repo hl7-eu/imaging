@@ -1,4 +1,6 @@
 @startuml
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
 
     package Findings {
         class WmsiRest01 <<Observation>> [[./Observation-RestWmsi01.html]]

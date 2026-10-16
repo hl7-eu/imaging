@@ -1,0 +1,36 @@
+@startuml
+{% if isR5 %}{% assign selType = "ImagingSelection" %}{% else %}{% assign selType = "Basic" %}{% endif %}
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
+    skinparam nodesep 90
+    skinparam ranksep 90
+    hide empty members
+    hide circle
+
+    package "Report" {
+        class DiagnosticReport <<DiagnosticReport>> [[./DiagnosticReport-CtWorkflowDiagnosticReport.html]]
+        class Composition <<Composition>> [[./Composition-CtWorkflowComposition.html]]
+    }
+
+    class Patient <<Patient>> [[./Patient-PatientStructuredReport.html]]
+
+    package "Order and context" {
+        class Dyspnoea <<Condition>> [[./Condition-CtWorkflowDyspnoea.html]]
+        class Order <<ServiceRequest>> [[./ServiceRequest-CtWorkflowOrder.html]]
+        class ContrastAllergy <<AllergyIntolerance>> [[./AllergyIntolerance-CtWorkflowContrastAllergy.html]]
+    }
+
+    note "All resources have Patient as subject." as SubjectNote
+    SubjectNote .. Patient
+
+{% if isR5 %}
+    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticreport-reference]
+{% else %}
+    DiagnosticReport <-right-> Composition: extension[composition] /\nextension[diagnosticreport-reference]
+{% endif %}
+    DiagnosticReport -down-> Order: basedOn
+    DiagnosticReport -down-> Dyspnoea: extension[patientHistory]
+    DiagnosticReport -down-> ContrastAllergy: extension[patientHistory]
+    Composition -down-> Order: section[order]
+    Composition -down-> Dyspnoea: section[history]
+@enduml

@@ -13,7 +13,7 @@ The European imaging specifications consist of the imaging manifest and the imag
 
 The sequence diagram presented below presents a typical use case in which both specifications are used. It corresponds to the report-driven retrieval use case published in {{iheMADO}} Volume 1.
 
-<figure>
+<figure class="diagram">
   {% include mado-volume1-eu2-report-driven-retrieval.svg %}
   <figcaption>Figure 1: Use case describing report and manifest use</figcaption>
 </figure>

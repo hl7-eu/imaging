@@ -1,0 +1,53 @@
+@startuml
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
+    skinparam linetype ortho
+    hide empty members
+    hide circle
+
+    package "Shared structured-report resources" {
+        class Patient <<Patient>> [[./Patient-PatientStructuredReport.html]]
+        class Hospital <<Organization>> [[./Organization-OrganizationStructuredReport.html]]
+        class ImagingStudy <<ImagingStudy>> [[./ImagingStudy-ImagingStudyStructuredReport.html]]
+{% if isR5 %}
+        class Narrative <<Observation>> [[./Observation-ObservationNarrative.html]]
+{% endif %}
+    }
+
+    package "Retraction" {
+        class RetractionReport <<DiagnosticReport>> [[./DiagnosticReport-ImagingReportRetractionExample.html]] {
+            status: entered-in-error
+        }
+        class RetractionComposition <<Composition>> [[./Composition-ImagingReportRetractionComposition.html]] {
+            status: entered-in-error
+            section[imagingstudy]: ImagingStudy
+{% if isR5 %}
+            section[findings]: Narrative
+{% endif %}
+        }
+    }
+
+    class PreviousReport <<document>> {
+        identifier: prior-document
+    }
+
+    note "All resources have Patient as subject." as SubjectNote
+    SubjectNote .. Patient
+
+{% if isR5 %}
+    RetractionReport --> ImagingStudy: study
+    RetractionReport --> RetractionComposition: composition
+    RetractionReport --> Narrative: result
+{% else %}
+    RetractionReport --> ImagingStudy: imagingStudy
+    RetractionReport --> RetractionComposition: extension[composition]
+{% endif %}
+    RetractionReport --> Hospital: performer
+    RetractionComposition --> Hospital: author
+
+{% if isR5 %}
+    RetractionComposition ..> PreviousReport: relatesTo[replaced_document].\nresourceReference.identifier
+{% else %}
+    RetractionComposition ..> PreviousReport: relatesTo[replaced_document].\ntargetIdentifier
+{% endif %}
+@enduml

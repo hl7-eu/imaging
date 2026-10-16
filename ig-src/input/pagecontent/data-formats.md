@@ -12,7 +12,7 @@ This level of structure allows for a human-readable report (the PDF) that can fu
 
 An example of this type of report format can be found [here](example-unstructured.html).
 
-<figure>
+<figure class="diagram">
   {% include data-format-basic-metadata.svg %}
   <figcaption>Figure 1: Renderable format with basic metadata</figcaption>
 </figure>
@@ -30,7 +30,7 @@ This level of structure allows the PROCESSOR actor to interpret the structured d
 
 An example of this type of report format can be found [here](example-structured.html).
 
-<figure>
+<figure class="diagram">
   {% include data-format-section-structured.svg %}
   <figcaption>Figure 2: Section-structured report with processable narrative</figcaption>
 </figure>

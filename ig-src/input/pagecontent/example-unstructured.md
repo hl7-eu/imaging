@@ -6,7 +6,7 @@ This example addresses representing a imaging report that has the minimal amount
 
 The structure of this report is illustrated in the figure below.
 
-<figure>
+<figure class="diagram">
 	{% include example-unstructured.svg %}
 	<figcaption>Figure 1: Renderable format with minimal metadata resource structure</figcaption>
 </figure>

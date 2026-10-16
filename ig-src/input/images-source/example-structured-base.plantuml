@@ -1,4 +1,6 @@
 @startuml
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
     DocumentReferenceStructuredReport --> BundleReportStructured: content.attachment.url
     DocumentReferenceStructuredReport --> Patient: subject
     DocumentReferenceStructuredReport --> UltrasoundCentrum: custodian

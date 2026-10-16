@@ -1,0 +1,45 @@
+@startuml
+{% if isR5 %}{% assign selType = "ImagingSelection" %}{% else %}{% assign selType = "Basic" %}{% endif %}
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
+    skinparam nodesep 90
+    skinparam ranksep 90
+    hide empty members
+    hide circle
+
+    package "Report" {
+        class DiagnosticReport <<DiagnosticReport>> [[./DiagnosticReport-CtWorkflowDiagnosticReport.html]]
+        class Composition <<Composition>> [[./Composition-CtWorkflowComposition.html]]
+        class MinimalMetadata <<DiagnosticReport>> [[./DiagnosticReport-CtWorkflowMinimalMetadataReport.html]]
+    }
+
+    class Patient <<Patient>> [[./Patient-PatientStructuredReport.html]]
+
+    package "Authoring and attestation" {
+        class Radiologist <<PractitionerRole>> [[./PractitionerRole-PractitionerRoleStructuredReportAuthor.html]]
+        class RadiologistPerson <<Practitioner>> [[./Practitioner-PractitionerStructuredReportAuthor.html]]
+        class Hospital <<Organization>> [[./Organization-OrganizationStructuredReport.html]]
+        class Scanner <<Device>> [[./Device-CtWorkflowScanner.html]]
+    }
+
+    note "All resources have Patient as subject." as SubjectNote
+    SubjectNote .. Patient
+
+{% if isR5 %}
+    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticreport-reference]
+{% else %}
+    DiagnosticReport <-right-> Composition: extension[composition] /\nextension[diagnosticreport-reference]
+{% endif %}
+    DiagnosticReport -down-> Radiologist: resultsInterpreter
+    DiagnosticReport -down-> Hospital: performer
+    Composition -down-> Radiologist: author
+    Composition -down-> Hospital: author, custodian
+    Composition -down-> RadiologistPerson: attester[legalAuthenticator]
+    Composition -down-> Scanner: attester[resultValidator]\n(deviceAttester)
+    Radiologist --> RadiologistPerson: practitioner
+    Radiologist --> Hospital: organization
+    MinimalMetadata --> Radiologist: resultsInterpreter
+    MinimalMetadata --> Hospital: performer
+    note "The metadata-only report reuses the order,\nstudy, procedure, comparison and impression\nof the complete report." as SecNote
+    MinimalMetadata .. SecNote
+@enduml

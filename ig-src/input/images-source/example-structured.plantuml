@@ -1,4 +1,6 @@
 @startuml
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
 
     package PatientHistory {
         class HeightObservation <<Observation>>

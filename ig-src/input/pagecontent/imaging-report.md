@@ -125,7 +125,7 @@ The unstructured (narrative) text present in most imaging reports SHALL be encod
 
 The source data of that text SHALL be represented in an [`ObservationNarrativeReport`](StructureDefinition-ObservationNarrativeReport.html) profile, using its `valueString` or `valueAttachment` (in R4 a cross-version extension enables this type) element. That resource SHALL be referenced from [`DiagnosticReportEuImaging.result`](StructureDefinition-DiagnosticReportEuImaging-definitions.html#DiagnosticReport.result).
 
-<figure>
+<figure class="diagram">
  {% include narrative-report-diagram.svg %}
  <figcaption><b>Figure: Unstructured Narrative Representation in Imaging Report</b></figcaption>
  <p></p>

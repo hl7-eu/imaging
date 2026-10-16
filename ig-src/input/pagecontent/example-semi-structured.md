@@ -10,7 +10,7 @@ The figure below shows the pdf of the report.
 
 The image shows what part of the report link to different elements in the report structure as defined in this specification. The structure of a imaging report as defined in this specification is illustrated in the figure below.
 
-<figure>
+<figure class="diagram">
   {% include example-semi-structured.svg %}
   <figcaption><b>Figure 2: FHIR objects in the Semi-Structured Report</b></figcaption>
   <p></p>

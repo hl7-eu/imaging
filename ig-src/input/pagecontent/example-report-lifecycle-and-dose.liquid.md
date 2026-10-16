@@ -18,10 +18,18 @@ An Imaging Report is never edited in place. When a report is corrected or withdr
 
 The previous report is identified by its document identifier, not by a resource reference, because it is normally exchanged as a separate document. {% if isR5 %}In R5, the identifier is carried in `relatesTo.resourceReference.identifier`.{% else %}In R4, the identifier is carried in `relatesTo.targetIdentifier`.{% endif %}
 
-The diagram shows the succession examples and the references between them. Each box links to the example. The dotted lines are identifier-based references to the previous report.
+The diagrams below show the succession examples and the references between them, one for replacement and one for retraction. Each box links to the example. The dotted lines are identifier-based references to the previous report.
 
-<div>
-{% raw %}{% include example-report-succession.svg %}{% endraw %}
+The following shows a report that replaces a previous report (replacement).
+
+<div class="diagram">
+{% raw %}{% include example-report-replacement.svg %}{% endraw %}
+</div>
+
+An example of a report that is retracted is shown below.
+
+<div class="diagram">
+{% raw %}{% include example-report-retraction.svg %}{% endraw %}
 </div>
 
 #### Radiation dose
@@ -37,7 +45,7 @@ The radiation dose Observation summarises the dose that the patient received dur
 
 The diagram shows the dose examples and their patients. Each box links to the example. The dotted lines are identifier-based references to the DICOM study from which the dose was derived.
 
-<div>
+<div class="diagram">
 {% raw %}{% include example-radiation-dose.svg %}{% endraw %}
 </div>
 

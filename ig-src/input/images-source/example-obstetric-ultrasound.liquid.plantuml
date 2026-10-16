@@ -1,6 +1,9 @@
 @startuml
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
 {% if isR5 %}{% assign selType = "ImagingSelection" %}{% else %}{% assign selType = "Basic" %}{% endif %}
-    skinparam linetype ortho
+    skinparam nodesep 60
+    skinparam ranksep 80
     hide empty members
     hide circle
 
@@ -42,6 +45,6 @@
 {% if isR5 %}
     BiometrySelection --> ImagingStudy: derivedFrom[study]
 {% else %}
-    BiometrySelection --> ImagingStudy: extension[ImagingSelection].extension[derivedFrom]
+    BiometrySelection --> ImagingStudy: extension[ImagingSelection].\nextension[derivedFrom]
 {% endif %}
 @enduml
