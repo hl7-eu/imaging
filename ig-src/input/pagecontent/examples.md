@@ -30,4 +30,6 @@ Every profile in this guide has at least one example. The intro of each profile 
 
 The [Artifacts](artifacts.html) page lists all example instances.
 
+Each example's Narrative Content tab includes notes linking to its scenario or focused set. For shared resources, the notes also list the scenarios and sets that reuse the resource, including through references from other examples. These notes describe example membership; they do not form part of the resource's FHIR narrative.
+
 Please note that these examples illustrate the way this IG can be used to create imaging reports. No claim or guarantee is made about the clinical validity of the choices.

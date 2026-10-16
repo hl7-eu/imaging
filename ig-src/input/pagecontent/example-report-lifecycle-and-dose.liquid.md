@@ -2,7 +2,7 @@
 
 ### Report lifecycle and radiation dose
 
-The examples on this page are focused sets rather than complete scenarios. Each one shows a single feature of this guide. All of them reuse resources from the [structured report](example-structured.html) scenario.
+The examples on this page are focused sets rather than complete scenarios. Each one shows a single feature of this guide. They reuse supporting resources from the [structured report](example-structured.html) and [semi-structured report](example-semi-structured.html) scenarios; the notes on each example identify its memberships.
 
 #### Report succession
 
