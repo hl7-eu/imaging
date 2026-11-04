@@ -119,17 +119,15 @@ Usage: #example
   * sopClass = urn:ietf:rfc:3986#urn:oid:1.2.840.10008.5.1.4.1.1.6.1 "Ultrasound Image Storage"
 {% else %}
 * code = http://hl7.org/fhir/fhir-types#ImagingSelection
-* extension[ImagingSelection]
-  * extension[status].valueCode = #available
-  * extension[derivedFrom].valueReference = Reference(ObstetricUsImagingStudy)
-  * extension[studyUid].valueId = "2.25.417401839215623719184627394017777"
-  * extension[seriesUid].valueId = "2.25.417401839215623719184627394017777.1"
-  * extension[instance][+]
-    * extension[uid].valueId = "2.25.417401839215623719184627394017777.1.1"
-    * extension[number].valueUnsignedInt = 1
-    * extension[sopClass].valueCoding = urn:ietf:rfc:3986#urn:oid:1.2.840.10008.5.1.4.1.1.6.1 "Ultrasound Image Storage"
-  * extension[instance][+]
-    * extension[uid].valueId = "2.25.417401839215623719184627394017777.1.2"
-    * extension[number].valueUnsignedInt = 2
-    * extension[sopClass].valueCoding = urn:ietf:rfc:3986#urn:oid:1.2.840.10008.5.1.4.1.1.6.1 "Ultrasound Image Storage"
+* modifierExtension[status].valueCode = #available
+* extension[code].valueCodeableConcept = http://dicom.nema.org/resources/ontology/DCM#113000 "Of Interest"
+* extension[derivedFrom][study].valueReference = Reference(ObstetricUsImagingStudy)
+* extension[studyUid].valueId = "2.25.417401839215623719184627394017777"
+* extension[seriesUid].valueId = "2.25.417401839215623719184627394017777.1"
+* extension[instance][+].extension[uid].valueId = "2.25.417401839215623719184627394017777.1.1"
+* extension[instance][=].extension[number].valueUnsignedInt = 1
+* extension[instance][=].extension[sopClass].valueCoding = urn:ietf:rfc:3986#urn:oid:1.2.840.10008.5.1.4.1.1.6.1 "Ultrasound Image Storage"
+* extension[instance][+].extension[uid].valueId = "2.25.417401839215623719184627394017777.1.2"
+* extension[instance][=].extension[number].valueUnsignedInt = 2
+* extension[instance][=].extension[sopClass].valueCoding = urn:ietf:rfc:3986#urn:oid:1.2.840.10008.5.1.4.1.1.6.1 "Ultrasound Image Storage"
 {% endif %}

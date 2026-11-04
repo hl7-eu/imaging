@@ -9,7 +9,7 @@ Usage: #example
 * code = $sct#66862007 "Radiologist"
 
 Instance: PractitionerSemiStructuredReportAuthor
-InstanceOf: PractitionerEu
+InstanceOf: $EuPractitioner
 Title: "Practitioner: semi-structured report."
 Description: "Practitioner details for the author of the semi-structured imaging report example."
 Usage: #example

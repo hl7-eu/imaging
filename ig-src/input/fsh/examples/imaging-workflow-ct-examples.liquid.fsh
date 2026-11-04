@@ -67,10 +67,10 @@ Usage: #example
 {{R4}}* performedDateTime = "2025-03-10T09:05:00+01:00"
 {{R5}}* occurrenceDateTime = "2025-03-10T09:05:00+01:00"
 * performer[performer]
-  * function.coding[healthcare-professional] = $sct#223366009 "Healthcare professional"
+  * function = $sct#223366009 "Healthcare professional"
   * actor = Reference(PractitionerRoleStructuredReportAuthor)
 * performer[imaging-device]
-  * function.coding[imaging-equipment] = $sct#314789007 "Diagnostic imaging equipment"
+  * function = $sct#314789007 "Diagnostic imaging equipment"
   * actor = Reference(CtWorkflowScanner)
 
 Instance: CtWorkflowImagingStudy
@@ -152,22 +152,21 @@ Usage: #example
 * derivedFrom[study] = Reference(CtWorkflowImagingStudy)
 * studyUid = "2.25.317401839215623719184627394017203"
 * seriesUid = "2.25.317401839215623719184627394017203.1"
-* performer[performer].actor = Reference(PractitionerRoleStructuredReportAuthor)
+* performer[pracRole].actor = Reference(PractitionerRoleStructuredReportAuthor)
 * instance[+]
   * uid = "2.25.317401839215623719184627394017203.1.1"
   * number = 1
   * sopClass = urn:ietf:rfc:3986#urn:oid:1.2.840.10008.5.1.4.1.1.2 "CT Image Storage"
 {% else %}
 * code = http://hl7.org/fhir/fhir-types#ImagingSelection
-* extension[ImagingSelection]
-  * extension[status].valueCode = #available
-  * extension[derivedFrom].valueReference = Reference(CtWorkflowImagingStudy)
-  * extension[studyUid].valueId = "2.25.317401839215623719184627394017203"
-  * extension[seriesUid].valueId = "2.25.317401839215623719184627394017203.1"
-  * extension[instance]
-    * extension[uid].valueId = "2.25.317401839215623719184627394017203.1.1"
-    * extension[number].valueUnsignedInt = 1
-    * extension[sopClass].valueCoding = urn:ietf:rfc:3986#urn:oid:1.2.840.10008.5.1.4.1.1.2 "CT Image Storage"
+* modifierExtension[status].valueCode = #available
+* extension[code].valueCodeableConcept = http://dicom.nema.org/resources/ontology/DCM#113000 "Of Interest"
+* extension[derivedFrom][study].valueReference = Reference(CtWorkflowImagingStudy)
+* extension[studyUid].valueId = "2.25.317401839215623719184627394017203"
+* extension[seriesUid].valueId = "2.25.317401839215623719184627394017203.1"
+* extension[instance].extension[uid].valueId = "2.25.317401839215623719184627394017203.1.1"
+* extension[instance].extension[number].valueUnsignedInt = 1
+* extension[instance].extension[sopClass].valueCoding = urn:ietf:rfc:3986#urn:oid:1.2.840.10008.5.1.4.1.1.2 "CT Image Storage"
 {% endif %}
 
 Instance: CtWorkflowDoseSrSelection
@@ -191,14 +190,13 @@ Usage: #example
   * sopClass = urn:ietf:rfc:3986#urn:oid:1.2.840.10008.5.1.4.1.1.88.67 "X-Ray Radiation Dose SR Storage"
 {% else %}
 * code = http://hl7.org/fhir/fhir-types#ImagingSelection
-* extension[ImagingSelection]
-  * extension[status].valueCode = #available
-  * extension[derivedFrom].valueReference = Reference(CtWorkflowImagingStudy)
-  * extension[studyUid].valueId = "2.25.317401839215623719184627394017203"
-  * extension[seriesUid].valueId = "2.25.317401839215623719184627394017203.99"
-  * extension[instance]
-    * extension[uid].valueId = "2.25.317401839215623719184627394017203.99.1"
-    * extension[sopClass].valueCoding = urn:ietf:rfc:3986#urn:oid:1.2.840.10008.5.1.4.1.1.88.67 "X-Ray Radiation Dose SR Storage"
+* modifierExtension[status].valueCode = #available
+* extension[code].valueCodeableConcept = http://dicom.nema.org/resources/ontology/DCM#113000 "Of Interest"
+* extension[derivedFrom][study].valueReference = Reference(CtWorkflowImagingStudy)
+* extension[studyUid].valueId = "2.25.317401839215623719184627394017203"
+* extension[seriesUid].valueId = "2.25.317401839215623719184627394017203.99"
+* extension[instance].extension[uid].valueId = "2.25.317401839215623719184627394017203.99.1"
+* extension[instance].extension[sopClass].valueCoding = urn:ietf:rfc:3986#urn:oid:1.2.840.10008.5.1.4.1.1.88.67 "X-Ray Radiation Dose SR Storage"
 {% endif %}
 
 Instance: CtWorkflowRadiationDose
@@ -280,10 +278,29 @@ Usage: #example
 {% endif %}
 
 Instance: CtWorkflowKeyImageDocRef
-InstanceOf: DocumentReferenceKeyImageEuImaging
+{{R4}}InstanceOf: MediaKeyImageEuImaging
+{{R5}}InstanceOf: DocumentReferenceKeyImageEuImaging
 Title: "DocumentReference: CTPA key image rendering"
 Description: "Rendered JPEG of the CTPA key image, identified by its DICOM series and SOP instance UIDs and linked to the order through the accession number."
 Usage: #example
+{% if isR4 %}
+* status = #completed
+* type = http://terminology.hl7.org/CodeSystem/media-type#image "Image"
+* subject = Reference(PatientStructuredReport)
+* identifier[seriesInstanceUid]
+  * type = http://dicom.nema.org/resources/ontology/DCM#112002 "Series Instance UID"
+  * system = "urn:ietf:rfc:3986"
+  * value = "urn:oid:2.25.317401839215623719184627394017203.1"
+* identifier[sopClassInstanceUid]
+  * type = MissingDicomTerminology#00080018
+  * system = "urn:ietf:rfc:3986"
+  * value = "urn:oid:2.25.317401839215623719184627394017203.1.1"
+* modality = http://dicom.nema.org/resources/ontology/DCM#CT "Computed Tomography"
+* content
+  * contentType = #image/jpeg
+  * url = "http://example.org/wado/studies/2.25.317401839215623719184627394017203/series/2.25.317401839215623719184627394017203.1/instances/2.25.317401839215623719184627394017203.1.1/rendered"
+* insert CtWorkflowAccession
+{% else %}
 * status = #current
 * subject = Reference(PatientStructuredReport)
 * identifier[seriesInstanceUid]
@@ -294,20 +311,10 @@ Usage: #example
   * type = MissingDicomTerminology#00080018
   * system = "urn:ietf:rfc:3986"
   * value = "urn:oid:2.25.317401839215623719184627394017203.1.1"
-{{R4}}* extension[modality].valueCodeableConcept = http://dicom.nema.org/resources/ontology/DCM#CT "Computed Tomography"
 {{R5}}* modality = http://dicom.nema.org/resources/ontology/DCM#CT "Computed Tomography"
-{% if isR5 %}
 * insert CtWorkflowAccession
-{% else %}
-* extension[basedOn][ServiceRequestOrderEuImagingaccession].valueReference
-  * reference = "ServiceRequest/CtWorkflowOrder"
-  * identifier
-    * type
-      * coding[v2-0203-coding] = $v2-0203#ACSN
-      * coding[+] = http://dicom.nema.org/resources/ontology/DCM#121022 "Accession Number"
-    * system = $ct-accession-system
-    * value = "CT-2025-000123"
 {% endif %}
+{% if isR5 %}
 * category[imkeyimages]
   * coding[keyimagecode] = $loinc#55113-5 "Key images Document Radiology"
 * author[performer] = Reference(PractitionerRoleStructuredReportAuthor)
@@ -318,6 +325,7 @@ Usage: #example
   * extension[thumbnail]
     * url = $document-reference-thumbnail-url
     * valueBoolean = false
+{% endif %}
 
 Instance: CtWorkflowNarrativeAttachment
 InstanceOf: ObservationNarrativeReport
@@ -400,7 +408,7 @@ Usage: #example
 {{R5}}* study[+] = Reference(CtWorkflowImagingStudy)
 * performer[organization] = Reference(OrganizationStructuredReport)
 * resultsInterpreter[author] = Reference(PractitionerRoleStructuredReportAuthor)
-{{R4}}* extension[composition].valueReference = Reference(CtWorkflowComposition)
+{{R4}}* extension[DiagnosticReportCompositionR5].valueReference = Reference(CtWorkflowComposition)
 {{R5}}* composition = Reference(CtWorkflowComposition)
 * extension[patientHistory][+].valueReference = Reference(CtWorkflowDyspnoea)
 * extension[patientHistory][+].valueReference = Reference(CtWorkflowContrastAllergy)
@@ -408,9 +416,6 @@ Usage: #example
 * extension[procedure][+].valueReference = Reference(CtWorkflowProcedure)
 * extension[procedure][+].valueReference = Reference(CtWorkflowContrastReaction)
 * extension[procedure][+].valueReference = Reference(CtWorkflowRadiationDose)
-* extension[finding][+].valueReference = Reference(CtWorkflowFinding)
-* extension[finding][+].valueReference = Reference(CtWorkflowKeyImageSelection)
-* extension[finding][+].valueReference = Reference(CtWorkflowKeyImageDocRef)
 * extension[impression][+].valueReference = Reference(CtWorkflowFinding)
 * extension[recommendation][+].valueReference = Reference(CtWorkflowFollowUp)
 * extension[communication][+].valueReference = Reference(CtWorkflowCriticalResultCall)
@@ -442,7 +447,7 @@ Usage: #example
         * coding[+] = http://dicom.nema.org/resources/ontology/DCM#121022 "Accession Number"
       * system = $ct-accession-system
       * value = "CT-2025-000123"
-* extension[diagnosticreport-reference].valueReference = Reference(CtWorkflowDiagnosticReport)
+* extension[diagnosticReport].valueReference = Reference(CtWorkflowDiagnosticReport)
 {{R4}}* extension[version].valueString = "1"
 {{R5}}* version = "1"
 * status = #final
@@ -461,7 +466,7 @@ Usage: #example
   * mode = http://hl7.org/fhir/composition-attestation-mode#legal
   * time = "2025-03-10T10:15:00+01:00"
   * party = Reference(PractitionerStructuredReportAuthor)
-* attester[resultValidator]
+* attester[validator]
   * mode = http://hl7.org/fhir/composition-attestation-mode#professional
   * time = "2025-03-10T09:30:00+01:00"
   * party.extension[deviceAttester].valueReference = Reference(CtWorkflowScanner)
@@ -543,7 +548,6 @@ Usage: #example
   * entry[+] = Reference(CtWorkflowCriticalResultCall)
 * section[report]
   * title = "Report"
-  * code = $loinc#LP173421-1 "Report"
   // narrative:generated:begin section[report] (composition-narrative-check v1)
   * text.status = #generated
   * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><p>Filling defect in the <b>right lower lobe</b> segmental pulmonary artery, consistent with acute pulmonary embolism.</p><p>No right heart strain. Compared with the CT of 14 February 2024.</p></div>"

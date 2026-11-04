@@ -17,5 +17,5 @@ Description: "Identifier for an Imaging Order's accession number, scoped by its 
 
 RuleSet: BasedOnServiceRequestOrderEuImagingReference( slicename )
 * basedOn[{slicename}] only Reference( ServiceRequestOrderEuImaging )
-  * identifier 1..1
+  * identifier 0..1
   * identifier only AccessionNumberIdentifierEuImaging

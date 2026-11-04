@@ -21,7 +21,6 @@
         class DvdJochemsen <<Practitioner>>
     }
 
-        class DocumentReferenceStructuredReport <<DocumentReference>> [[./DocumentReference-DocumentReferenceStructuredReport.html]]
         class BundleReportStructured <<Bundle>> [[./Bundle-bundle-report-structured.html]] {
             +type : #document
         }
