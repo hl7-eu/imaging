@@ -165,7 +165,7 @@ The `text` field of each section SHALL contain a textual representation of all l
   * ^definition = "This section holds information related to the (performed) procedure(s) the generated the imaging study."
   * code = $loinc#55111-9 // "Current imaging procedure descriptions Document"
   * entry 
-    * insert SliceElement( #profile, $this )
+    * insert SliceElement( #profile, [[resolve()]] )
   * entry contains 
       procedure 0..* and adverse-event 0..* and radiation-dose 0..*
   * entry[procedure] only Reference(ProcedureEuImaging)
@@ -216,7 +216,7 @@ The `text` field of each section SHALL contain a textual representation of all l
   * ^short = "Impressions"
   * code = $loinc#19005-8 // "Radiology Imaging study [Impression] (narrative)"
   * entry
-    * insert SliceElement( #profile, $this )
+    * insert SliceElement( #profile, [[resolve()]] )
   * entry contains 
       impressions 0..* and
       keyimage 0..*
