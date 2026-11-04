@@ -13,9 +13,11 @@ An imaging order for a requested imaging procedure.
 * category[imaging] = $sct#363679005 // "Imaging"
 
 * identifier
-  * insert SliceElement( #value, type )
-* identifier contains accessionNumber 0..1
+  * insert SliceElement( #profile, $this )
+* identifier contains accessionNumber 0..*
 * identifier[accessionNumber] only AccessionNumberIdentifierEuImaging
+// Enforce accession conformance even when an identifier fails profile-based slice matching.
+* obeys eu-imaging-order-accession
 
 * code
   * ^short = "Requested procedure"
@@ -59,6 +61,11 @@ An imaging order for a requested imaging procedure.
 //   * ^definition = "The reason for the order. Can be coded, textual or a reference to a structured element."
 
 
+
+Invariant: eu-imaging-order-accession
+Description: "Every identifier coded as ACSN SHALL conform to the Accession Number Identifier profile."
+Severity: #error
+Expression: "identifier.where(type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'ACSN').exists()).all(conformsTo('http://hl7.eu/fhir/{% if isR4 %}imaging{% else %}imaging-r5{% endif %}/StructureDefinition/AccessionNumberIdentifierEuImaging'))"
 
 Mapping: DicomToServiceRequestOrderEuImaging
 Source: ServiceRequestOrderEuImaging
