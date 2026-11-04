@@ -465,54 +465,89 @@ Usage: #example
   * mode = http://hl7.org/fhir/composition-attestation-mode#professional
   * time = "2025-03-10T09:30:00+01:00"
   * party.extension[deviceAttester].valueReference = Reference(CtWorkflowScanner)
-* text
-  * status = #generated
-  * div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><p><b>CT pulmonary angiography</b> &#8212; final report, accession CT-2025-000123.</p><p>Acute pulmonary embolism in the right lower lobe segmental artery. No right heart strain.</p></div>"
+// narrative:generated:begin text (composition-narrative-check v1)
+* text.status = #generated
+* text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><p><b>CT pulmonary angiography</b> &#8212; final report.</p><table class=\"grid\"><tr><th>Patient</th><td>3D TEE 2D (born 1976-04-29)</td></tr><tr><th>Author</th><td>Ph.D. Philips van de JOCHEMSEN, Prof. (Cardiology)</td></tr><tr><th>Organisation</th><td>Ultrasound centrum</td></tr><tr><th>Date</th><td>2025-03-10 10:15</td></tr><tr><th>Report identifier</th><td>RPT-CT-2025-000123</td></tr><tr><th>Accession number</th><td>CT-2025-000123</td></tr></table></div>"
+// narrative:generated:end text
 * section[imagingstudy]
   * title = "Imaging Study"
   * code = $loinc#18726-0 "Radiology studies (set)"
+  // narrative:generated:begin section[imagingstudy] (composition-narrative-check v1)
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><table class=\"grid\"><tr><th>Modality</th><th>Procedure</th><th>Body site</th><th>Started</th><th>Series / instances</th><th>Study Instance UID</th></tr><tr><td>CT</td><td>Computed tomography of thorax with contrast</td><td>Thoracic structure</td><td>2025-03-10 09:05</td><td>1 / 1</td><td>2.25.317401839215623719184627394017203</td></tr></table></div>"
+  // narrative:generated:end section[imagingstudy]
   * entry[imagingstudy][+] = Reference(CtWorkflowImagingStudy)
 * section[order]
   * title = "Order"
   * code = $loinc#55115-0 "Requested imaging studies information Document"
+  // narrative:generated:begin section[order] (composition-narrative-check v1)
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><table class=\"grid\"><tr><th>Requested procedure</th><td>Computed tomography of thorax with contrast</td></tr><tr><th>Accession number</th><td>CT-2025-000123</td></tr><tr><th>Requester</th><td>Ph.D. Philips van de JOCHEMSEN, Prof.</td></tr><tr><th>Reason</th><td>Dyspnea</td></tr><tr><th>Requested</th><td>2025-03-10 08:15</td></tr></table></div>"
+  // narrative:generated:end section[order]
   * entry[order][+] = Reference(CtWorkflowOrder)
 * section[history]
   * title = "History"
   * code = $loinc#11329-0 "History general Narrative - Reported"
-  * text
-    * status = #generated
-    * div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\">Acute dyspnoea since yesterday. Known allergy to iodinated contrast media.</div>"
+  // narrative:generated:begin section[history] (composition-narrative-check v1)
+  * text.status = #additional
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><ul><li>Dyspnea (active, onset 2025-03-09)</li><li>Known allergy to contrast media (active, confirmed)</li></ul></div>"
+  // narrative:generated:end section[history]
   * entry[problemlist][+] = Reference(CtWorkflowDyspnoea)
 * section[procedure]
   * title = "Procedure"
   * code = $loinc#55111-9 "Current imaging procedure descriptions Document"
+  // narrative:generated:begin section[procedure] (composition-narrative-check v1)
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><table class=\"grid\"><tr><th>Procedure</th><td>Computed tomography of thorax with contrast, 2025-03-10 09:05</td></tr><tr><th>Performed by</th><td>Ph.D. Philips van de JOCHEMSEN, Prof.; CT scanner CT-ROOM-2 (Example Medical Systems)</td></tr><tr><th>Radiation dose</th><td>CTDIvol 6.2 mGy; DLP 215 mGy&#183;cm (1 irradiation event).</td></tr><tr><th>Adverse event</th><td>Urticaria at 2025-03-10 09:10 (contrast reaction)</td></tr></table></div>"
+  // narrative:generated:end section[procedure]
   * entry[procedure][+] = Reference(CtWorkflowProcedure)
 * section[comparison]
   * title = "Comparison"
   * code = $loinc#18834-2 "Radiology Comparison study (narrative)"
+  // narrative:generated:begin section[comparison] (composition-narrative-check v1)
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><ul><li>CT &#8212; Computed tomography of chest, 2024-02-14 10:30</li></ul></div>"
+  // narrative:generated:end section[comparison]
   * entry[comparedstudy][+] = Reference(CtWorkflowPriorImagingStudy)
 * section[findings]
   * title = "Findings"
   * code = $loinc#59776-5 "Procedure findings Narrative"
+  // narrative:generated:begin section[findings] (composition-narrative-check v1)
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><ul><li><b>Pulmonary embolism</b>: present &#8212; structure of lower lobe of right lung.</li></ul></div>"
+  // narrative:generated:end section[findings]
   * entry[finding][+] = Reference(CtWorkflowFinding)
 * section[impression]
   * title = "Impression"
   * code = $loinc#19005-8 "Radiology Imaging study [Impression] (narrative)"
+  // narrative:generated:begin section[impression] (composition-narrative-check v1)
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><p>Pulmonary embolism in the lower lobe of the right lung.</p></div>"
+  // narrative:generated:end section[impression]
   * entry[impressions][+] = Reference(CtWorkflowFinding)
 * section[recommendation]
   * title = "Recommendation"
   * code = $loinc#18783-1 "Radiology Study recommendation (narrative)"
+  // narrative:generated:begin section[recommendation] (composition-narrative-check v1)
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><ul><li>Thrombosis clinic follow-up (proposed)</li></ul></div>"
+  // narrative:generated:end section[recommendation]
   * entry[suggestion][+] = Reference(CtWorkflowFollowUp)
 * section[communication]
   * title = "Communication"
   * code = $loinc#73568-8 "Communication of critical results [Description] Document"
-  * emptyReason = http://terminology.hl7.org/CodeSystem/list-empty-reason#nilknown "Nil Known"
-  * text
-    * status = #generated
-    * div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\">Result communicated by phone to the referring emergency physician at 10:05.</div>"
+  // narrative:generated:begin section[communication] (composition-narrative-check v1)
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><p>Critical result communicated by telephone on 2025-03-10 at 10:05: Acute right lower lobe pulmonary embolism.</p></div>"
+  // narrative:generated:end section[communication]
+  * entry[+] = Reference(CtWorkflowCriticalResultCall)
 * section[report]
   * title = "Report"
   * code = $loinc#LP173421-1 "Report"
+  // narrative:generated:begin section[report] (composition-narrative-check v1)
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><p>Filling defect in the <b>right lower lobe</b> segmental pulmonary artery, consistent with acute pulmonary embolism.</p><p>No right heart strain. Compared with the CT of 14 February 2024.</p></div>"
+  // narrative:generated:end section[report]
   * entry[narrative-report][+] = Reference(CtWorkflowNarrative)
 
 Instance: CtWorkflowMinimalMetadataReport
