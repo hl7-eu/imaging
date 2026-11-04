@@ -4,7 +4,7 @@ The Procedure section of an Imaging Report can describe the procedure type, anat
 
 These profile constraints identify the procedure and its performers; the broader Procedure-section context does not make every possible examination detail mandatory.
 
-#### Examples
+### Examples
 
 - [Performed CTPA](Procedure-CtWorkflowProcedure.html): the performed contrast-enhanced chest CT, showing both the healthcare-professional and the imaging-device performer.
 

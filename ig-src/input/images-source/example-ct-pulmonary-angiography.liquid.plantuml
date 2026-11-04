@@ -2,6 +2,7 @@
     skinparam packageBackgroundColor #FFFFFF
     skinparam classBackgroundColor #EEEEEE
 {% if isR5 %}{% assign selType = "ImagingSelection" %}{% else %}{% assign selType = "Basic" %}{% endif %}
+{% if isR5 %}{% assign imageType = "DocumentReference" %}{% else %}{% assign imageType = "Media" %}{% endif %}
     skinparam linetype ortho
     skinparam package<<Layout>> {
         borderColor transparent
@@ -41,7 +42,7 @@
     package "Findings and key images" {
         class Finding <<Observation>> [[./Observation-CtWorkflowFinding.html]]
         class KeyImage <<{{selType}}>> [[./{{selType}}-CtWorkflowKeyImageSelection.html]]
-        class KeyImageRendering <<DocumentReference>> [[./DocumentReference-CtWorkflowKeyImageDocRef.html]]
+        class KeyImageRendering <<{{imageType}}>> [[./{{imageType}}-CtWorkflowKeyImageDocRef.html]]
         class Narrative <<Observation>> [[./Observation-CtWorkflowNarrative.html]]
     }
 
@@ -82,22 +83,29 @@
     ContrastReaction --> ContrastAllergy: subjectMedicalHistory
 {% endif %}
 
-    DoseSr --> ImagingStudy: derivedFrom
+{% if isR5 %}
+    DoseSr --> ImagingStudy: derivedFrom[study]
+{% else %}
+    DoseSr --> ImagingStudy: extension[derivedFrom][study]
+{% endif %}
     RadiationDose --> Order: basedOn
     RadiationDose --> Procedure: partOf
     RadiationDose --> Scanner: device
     RadiationDose --> ImagingStudy: derivedFrom
 
-    KeyImage --> ImagingStudy: derivedFrom
-    KeyImage --> Radiologist: performer
 {% if isR5 %}
+    KeyImage --> ImagingStudy: derivedFrom[study]
+    KeyImage --> Radiologist: performer[pracRole].actor
     Finding --> KeyImage: derivedFrom
 {% else %}
+    KeyImage --> ImagingStudy: extension[derivedFrom][study]
     Finding --> ImagingStudy: derivedFrom
 {% endif %}
     Finding --> Order: basedOn
     Narrative --> Order: basedOn
-    KeyImageRendering --> Radiologist: author
+{% if isR5 %}
+    KeyImageRendering --> Radiologist: author[performer]
+{% endif %}
 
     DiagnosticReport --> Order: basedOn
 {% if isR5 %}
@@ -105,7 +113,7 @@
     DiagnosticReport --> Composition: composition
 {% else %}
     DiagnosticReport --> ImagingStudy: imagingStudy
-    DiagnosticReport --> Composition: extension[composition]
+    DiagnosticReport --> Composition: extension[DiagnosticReportCompositionR5]
 {% endif %}
     DiagnosticReport --> Radiologist: resultsInterpreter
     DiagnosticReport --> Hospital: performer
@@ -115,24 +123,25 @@
     DiagnosticReport --> Procedure: extension[procedure]
     DiagnosticReport --> ContrastReaction: extension[procedure]
     DiagnosticReport --> RadiationDose: extension[procedure]
-    DiagnosticReport --> KeyImage: extension[finding]
-    DiagnosticReport --> KeyImageRendering: extension[finding]
-    DiagnosticReport --> Finding: result, extension[finding],\nextension[impression]
+    DiagnosticReport --> Finding: result, extension[impression]
     DiagnosticReport --> Narrative: result
     DiagnosticReport -down-> FollowUp: extension[recommendation]
     DiagnosticReport -down-> CriticalResultCall: extension[communication]
 
-    Composition --> DiagnosticReport: extension[diagnosticreport-reference]
+    Composition --> DiagnosticReport: extension[diagnosticReport]
     Composition --> ImagingStudy: section[imagingstudy]
     Composition --> Order: section[order]
     Composition --> Dyspnoea: section[history]
     Composition --> Procedure: section[procedure]
     Composition --> PriorStudy: section[comparison]
     Composition --> Finding: section[findings],\nsection[impression]
+    Composition --> KeyImage: section[findings].entry[image]
+    Composition --> KeyImageRendering: section[findings].entry[image]
+    Composition -down-> CriticalResultCall: section[communication].entry
     Composition -down-> FollowUp: section[recommendation]
     Composition --> Narrative: section[report]
     Composition --> Radiologist: author
     Composition --> Hospital: author, custodian
     Composition --> RadiologistPerson: attester[legalAuthenticator]
-    Composition --> Scanner: attester[resultValidator]\n(deviceAttester)
+    Composition --> Scanner: attester[validator]\n(deviceAttester)
 @enduml

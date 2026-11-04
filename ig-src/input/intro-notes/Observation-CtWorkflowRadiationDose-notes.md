@@ -1,1 +1,3 @@
 This example is part of the scenario [CT pulmonary angiography](example-ct-pulmonary-angiography.html).
+
+The study and the Radiation Dose SR are referenced through `derivedFrom[study]` and `derivedFrom[dicomSrInstance]`, each carrying the DICOM UID as identifier (Study Instance UID and SOP Instance UID). In the R5 version the SR slice also references the ImagingSelection `CtWorkflowDoseSrSelection`; in the R4 version that link is conveyed with the cross-version extension `extension-Observation.derivedFrom` on that `derivedFrom` element, because R4 `Observation.derivedFrom` cannot reference the `Basic`-based ImagingSelection.

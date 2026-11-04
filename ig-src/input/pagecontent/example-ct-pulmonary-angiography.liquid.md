@@ -1,5 +1,6 @@
 {% raw %}{% include variable-definitions.md %}{% endraw %}
 {% if isR5 %}{% assign selType = "ImagingSelection" %}{% else %}{% assign selType = "Basic" %}{% endif %}
+{% if isR5 %}{% assign imageType = "DocumentReference" %}{% else %}{% assign imageType = "Media" %}{% endif %}
 
 ### CT pulmonary angiography
 
@@ -59,10 +60,12 @@ Each section below repeats the report and the patient, and shows only the resour
 |---|---|---|
 | [Pulmonary embolism finding](Observation-CtWorkflowFinding.html) | [Finding](StructureDefinition-ObservationFindingEuImaging.html) | Finding identified by its DICOM Observation UID. |
 | [Key image]({{selType}}-CtWorkflowKeyImageSelection.html) | [Key image selection](StructureDefinition-ImagingSelectionKeyImageEuImaging.html) | Key image showing the filling defect. |
-| [Key image rendering](DocumentReference-CtWorkflowKeyImageDocRef.html) | [Key image DocumentReference](StructureDefinition-DocumentReferenceKeyImageEuImaging.html) | Rendered JPEG of the key image. |
+| [Key image rendering]({{imageType}}-CtWorkflowKeyImageDocRef.html) | [Key image {{imageType}}](StructureDefinition-{{imageType}}KeyImageEuImaging.html) | Rendered JPEG of the key image. |
 | [Narrative report](Observation-CtWorkflowNarrative.html) | [Narrative report](StructureDefinition-ObservationNarrativeReport.html) | Report text with XHTML and Markdown renderings. |
 | [Narrative report as PDF](Observation-CtWorkflowNarrativeAttachment.html) | [Narrative report](StructureDefinition-ObservationNarrativeReport.html) | The same narrative conveyed as a PDF attachment. |
 {: .grid}
+
+The report links to both the selected DICOM image and its JPEG rendering through `Composition.section[findings].entry[image]`. These references complement the finding in `DiagnosticReport.result`; images are not results in that element.
 
 #### Communication and follow-up
 
@@ -92,9 +95,9 @@ Each section below repeats the report and the patient, and shows only the resour
 #### R4 and R5 differences
 
 {% if isR5 %}
-In this R5 version, the key image and the dose SR instance are `ImagingSelection` resources. The narrative PDF is carried in `Observation.valueAttachment`.
+In this R5 version, the key image and the dose SR instance are `ImagingSelection` resources, and the JPEG rendering is a `DocumentReference`. The narrative PDF is carried in `Observation.valueAttachment`.
 {% else %}
-FHIR R4 has no `ImagingSelection` resource. In this R4 version, the key image and the dose SR instance are `Basic` resources that carry the R5 `ImagingSelection` content in cross-version extensions. The narrative PDF is carried in an extension on `Observation.valueString`. The report links to the order through the accession number, using an extension on `DiagnosticReport.basedOn`.
+FHIR R4 has no `ImagingSelection` resource. In this R4 version, the key image and the dose SR instance are `Basic` resources that carry the R5 `ImagingSelection` content in cross-version extensions. The JPEG rendering is a `Media` resource. The narrative PDF is carried in an extension on `Observation.valueString`. The report links to the order through the accession number, using an extension on `DiagnosticReport.basedOn`.
 {% endif %}
 
 The [cross-version analysis](cross-version-analysis.html) describes all differences between the R4 and R5 versions of this guide.

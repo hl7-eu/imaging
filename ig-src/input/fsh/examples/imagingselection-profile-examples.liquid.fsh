@@ -121,6 +121,8 @@
 {{R4}}* subject = Reference(PatientStructuredReport)
 {{R4}}* modifierExtension[status].valueCode = #available
 {{R4}}* extension[code].valueCodeableConcept = http://dicom.nema.org/resources/ontology/DCM#113000 "Of Interest"
+{{R4}}* extension[title].valueString = "Representative ultrasound key image"
+{{R4}}* extension[description].valueMarkdown = "Frame selected by the reporting radiologist for follow-up comparison."
 {{R4}}* extension[derivedFrom][study].valueReference = Reference(ImagingStudyStructuredReport)
 {{R4}} // pracRole
 {{R4}}* extension[performer][+].extension[actor].valueReference = Reference(PractitionerRoleStructuredReportAuthor)
@@ -140,6 +142,8 @@
 {{R5}}* status = #available
 {{R5}}* subject = Reference(PatientStructuredReport)
 {{R5}}* code = http://dicom.nema.org/resources/ontology/DCM#113000 "Of Interest"
+{{R5}}* extension[title].valueString = "Representative ultrasound key image"
+{{R5}}* extension[description].valueMarkdown = "Frame selected by the reporting radiologist for follow-up comparison."
 {{R5}}* derivedFrom[study] = Reference(ImagingStudyStructuredReport)
 {{R5}}* performer[pracRole].actor = Reference(PractitionerRoleStructuredReportAuthor)
 {{R5}}* performer[pracRole].function = http://terminology.hl7.org/CodeSystem/v3-ParticipationType#PRF "Performer"

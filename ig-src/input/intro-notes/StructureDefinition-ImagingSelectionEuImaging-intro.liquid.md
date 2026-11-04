@@ -8,7 +8,7 @@ In R5, `subject` is constrained to a patient reference. The profile requires a `
 In R4, this profile is based on the cross-version R5 ImagingSelection representation carried by `Basic`. It constrains `subject` to a patient reference while retaining that cross-version representation.
 
 {% if isR4 %}
-## Required Imaging Study Reference
+### Required Imaging Study Reference
 
 The profile SHALL contain the `derivedFrom[study]` slice exactly once. The slice SHALL reference the `ImagingStudyEuImaging` profile:
 
@@ -19,7 +19,7 @@ The `subject` element SHALL reference the applicable EU Patient profile. The stu
 {% raw %}{% include imaging-selection-cross-version-worknote.md %}{% endraw %}
 {% endif %}
 
-#### Examples
+### Examples
 
 - [Fetal biometry selection]({% if isR5 %}ImagingSelection{% else %}Basic{% endif %}-ObstetricUsBiometrySelection.html): a selection of the two fetal biometry images of an obstetric anomaly scan.
 

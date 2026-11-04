@@ -28,10 +28,10 @@
     SubjectNote .. Patient
 
 {% if isR5 %}
-    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticreport-reference]
+    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticReport]
     DiagnosticReport -down-> ImagingStudy: study
 {% else %}
-    DiagnosticReport <-right-> Composition: extension[composition] /\nextension[diagnosticreport-reference]
+    DiagnosticReport <-right-> Composition: extension[DiagnosticReportCompositionR5] /\nextension[diagnosticReport]
     DiagnosticReport -down-> ImagingStudy: imagingStudy
 {% endif %}
     DiagnosticReport -down-> PriorStudy: extension[comparison]
@@ -44,7 +44,11 @@
     Procedure --> Scanner: performer
     ImagingStudy --> Scanner: series.performer
     ContrastReaction --> Procedure: suspectEntity
-    DoseSr --> ImagingStudy: derivedFrom
+{% if isR5 %}
+    DoseSr --> ImagingStudy: derivedFrom[study]
+{% else %}
+    DoseSr --> ImagingStudy: extension[derivedFrom][study]
+{% endif %}
     RadiationDose --> Procedure: partOf
     RadiationDose --> Scanner: device
     RadiationDose --> ImagingStudy: derivedFrom

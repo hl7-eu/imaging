@@ -92,7 +92,7 @@ Title: "Observation: gestational age at anomaly scan"
 Description: "Gestational age of 20 weeks at the time of the obstetric anomaly scan."
 Usage: #example
 * status = #final
-* code = $sct#598151000005105 "Gestational age"
+* code = $loinc#11884-4 "Gestational age Estimated"
 * subject = Reference(ObstetricUsPatient)
 * effectiveDateTime = "2025-05-09T10:00:00+02:00"
 * valueQuantity = 20 'wk' "week"

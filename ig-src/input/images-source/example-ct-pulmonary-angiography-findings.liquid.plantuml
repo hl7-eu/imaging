@@ -1,5 +1,6 @@
 @startuml
 {% if isR5 %}{% assign selType = "ImagingSelection" %}{% else %}{% assign selType = "Basic" %}{% endif %}
+{% if isR5 %}{% assign imageType = "DocumentReference" %}{% else %}{% assign imageType = "Media" %}{% endif %}
     skinparam packageBackgroundColor #FFFFFF
     skinparam classBackgroundColor #EEEEEE
     skinparam nodesep 90
@@ -17,7 +18,7 @@
     package "Findings and key images" {
         class Finding <<Observation>> [[./Observation-CtWorkflowFinding.html]]
         class KeyImage <<{{selType}}>> [[./{{selType}}-CtWorkflowKeyImageSelection.html]]
-        class KeyImageRendering <<DocumentReference>> [[./DocumentReference-CtWorkflowKeyImageDocRef.html]]
+        class KeyImageRendering <<{{imageType}}>> [[./{{imageType}}-CtWorkflowKeyImageDocRef.html]]
         class Narrative <<Observation>> [[./Observation-CtWorkflowNarrative.html]]
         class NarrativeAttachment <<Observation>> [[./Observation-CtWorkflowNarrativeAttachment.html]]
     }
@@ -26,15 +27,15 @@
     SubjectNote .. Patient
 
 {% if isR5 %}
-    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticreport-reference]
+    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticReport]
 {% else %}
-    DiagnosticReport <-right-> Composition: extension[composition] /\nextension[diagnosticreport-reference]
+    DiagnosticReport <-right-> Composition: extension[DiagnosticReportCompositionR5] /\nextension[diagnosticReport]
 {% endif %}
-    DiagnosticReport -down-> Finding: result, extension[finding],\nextension[impression]
-    DiagnosticReport -down-> KeyImage: extension[finding]
-    DiagnosticReport -down-> KeyImageRendering: extension[finding]
+    DiagnosticReport -down-> Finding: result, extension[impression]
     DiagnosticReport -down-> Narrative: result
     Composition -down-> Finding: section[findings],\nsection[impression]
+    Composition -down-> KeyImage: section[findings].entry[image]
+    Composition -down-> KeyImageRendering: section[findings].entry[image]
     Composition -down-> Narrative: section[report]
 {% if isR5 %}
     Finding --> KeyImage: derivedFrom

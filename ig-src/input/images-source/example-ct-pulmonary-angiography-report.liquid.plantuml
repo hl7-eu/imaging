@@ -26,16 +26,16 @@
     SubjectNote .. Patient
 
 {% if isR5 %}
-    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticreport-reference]
+    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticReport]
 {% else %}
-    DiagnosticReport <-right-> Composition: extension[composition] /\nextension[diagnosticreport-reference]
+    DiagnosticReport <-right-> Composition: extension[DiagnosticReportCompositionR5] /\nextension[diagnosticReport]
 {% endif %}
     DiagnosticReport -down-> Radiologist: resultsInterpreter
     DiagnosticReport -down-> Hospital: performer
     Composition -down-> Radiologist: author
     Composition -down-> Hospital: author, custodian
     Composition -down-> RadiologistPerson: attester[legalAuthenticator]
-    Composition -down-> Scanner: attester[resultValidator]\n(deviceAttester)
+    Composition -down-> Scanner: attester[validator]\n(deviceAttester)
     Radiologist --> RadiologistPerson: practitioner
     Radiologist --> Hospital: organization
     MinimalMetadata --> Radiologist: resultsInterpreter

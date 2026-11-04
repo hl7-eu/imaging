@@ -45,6 +45,6 @@
 {% if isR5 %}
     BiometrySelection --> ImagingStudy: derivedFrom[study]
 {% else %}
-    BiometrySelection --> ImagingStudy: extension[ImagingSelection].\nextension[derivedFrom]
+    BiometrySelection --> ImagingStudy: extension[derivedFrom][study]
 {% endif %}
 @enduml

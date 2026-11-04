@@ -2,9 +2,11 @@ This profile represents the report of an imaging study. It serves as the anchor 
 
 The profile requires report identifiers and a patient subject. It supports references to imaging studies and imaging orders, including the order carrying the accession number. Its status rules relate the report status to replacement and retraction information in the referenced Composition.
 
-This profile follows the report-content organization described by [IHE Imaging Diagnostic Report (IDR)](https://build.fhir.org/ig/IHE/RAD.IDR/StructureDefinition-imaging-diagnosticreport.html). This guide defines its own extensions for comparison studies, patient history, imaging procedures, findings, impressions, recommendations and communications; it does not derive from the IHE IDR profile.
+The healthcare professional who interprets the results is identified by `resultsInterpreter[author]`. The Composition author should identify a healthcare professional; its authoring Device may identify the system used to generate the report. Device or Organization as the only Composition author SHOULD only be used when a practitioner was not involved in the imaging acquisition or the practitioner is not known.
 
-#### Examples
+This profile follows the report-content organization described by [IHE Imaging Diagnostic Report (IDR)](https://build.fhir.org/ig/IHE/RAD.IDR/StructureDefinition-imaging-diagnosticreport.html). This guide defines its own extensions for comparison studies, patient history, imaging procedures, impressions, recommendations and communications; it does not derive from the IHE IDR profile. Findings use `DiagnosticReport.result`. Key images are referenced from the associated Composition's findings or impression section, not from a DiagnosticReport finding extension.
+
+### Examples
 
 - [CTPA report](DiagnosticReport-CtWorkflowDiagnosticReport.html): a complete report linking the order, study, prior comparison study, procedure, radiation dose, contrast reaction, findings, key images, impression and recommendation.
 

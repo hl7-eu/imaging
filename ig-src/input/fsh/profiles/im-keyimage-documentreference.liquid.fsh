@@ -1,10 +1,7 @@
 {{R5}}Profile: DocumentReferenceKeyImageEuImaging
 {{R5}}Parent: $EuDocumentReference
 {{R5}}Title: "DocumentReference: Key Image"
-{{R5}}Description: """Represents a key image associated with a patient and imaging report as image content in a `DocumentReference`. Use this profile to include or directly link the image (DICOM or non-DICOM); use `ImagingSelectionKeyImageEuImaging` when the key image is identified using DICOM selection data.\n
-{{R5}}When referring to a DICOM image, the `DocumentReference.content.attachment.url` should be a WADO-URI. When referring to a non-DICOM image, the `DocumentReference.content.attachment.url` should be a direct URL to the image.\n
-{{R5}}When the resource represents a DICOM artifact it SHALL contain the applicable DICOM identifier in the identifier element: the SOP Instance UID for a DICOM instance, the Series Instance UID for a DICOM series, and/or the Study Instance UID for a DICOM study. Such a resource MAY also reference an `ImagingSelectionKeyImageEuImaging` to indicate the DICOM source.
-{{R5}}"""
+{{R5}}Description: "Key image associated with a patient and imaging report, represented as included or directly linked DICOM or non-DICOM image content."
 {{R5}}* insert SetFmmAndStatusRule( 1, draft )
 
 {{R5}}* identifier

@@ -40,7 +40,7 @@
     RetractionReport --> Narrative: result
 {% else %}
     RetractionReport --> ImagingStudy: imagingStudy
-    RetractionReport --> RetractionComposition: extension[composition]
+    RetractionReport --> RetractionComposition: extension[DiagnosticReportCompositionR5]
 {% endif %}
     RetractionReport --> Hospital: performer
     RetractionComposition --> Hospital: author

@@ -35,7 +35,7 @@ Resources SHOULD conform to EU Core profiles where available.
 ### Providing resource access to FHIR documents
 
 When an imaging report is received as a FHIR document Bundle and its resources are made
-available on the server, consider the following guidance:
+available on the server, the following guidelines SHOULD be taken into account:
 
 * Follow the guidance provided in {{ IHEmXDE }}, specifically related to the generation of Provenance resources; when the resources are added, a Provenance resource SHOULD be present providing information on the source of the information.
 * When resources are extracted from the FHIR document Bundle and made available as individual resources, follow the {{ IHEmXDE }} guidance for generating Provenance resources. A Provenance resource SHOULD identify the extracted resources and their source document.

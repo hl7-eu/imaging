@@ -4,7 +4,7 @@ The optional `accessionNumber` identifier represents the order/request-level ide
 
 The profile's DICOM mapping identifies the order with the *Requested Procedure* concept. Related `ImagingStudyEuImaging` and `DiagnosticReportEuImagingMinimalMetadata` resources can carry a reference to the order or its accession-number identifier.
 
-#### Examples
+### Examples
 
 - [CTPA order](ServiceRequest-CtWorkflowOrder.html): an order for a contrast-enhanced chest CT to rule out pulmonary embolism, carrying the accession number and the clinical reason.
 - [Obstetric ultrasound order](ServiceRequest-ObstetricUsOrder.html): an order for a second-trimester anomaly scan that carries the pregnancy status as supporting information.

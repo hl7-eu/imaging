@@ -24,9 +24,9 @@
     SubjectNote .. Patient
 
 {% if isR5 %}
-    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticreport-reference]
+    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticReport]
 {% else %}
-    DiagnosticReport <-right-> Composition: extension[composition] /\nextension[diagnosticreport-reference]
+    DiagnosticReport <-right-> Composition: extension[DiagnosticReportCompositionR5] /\nextension[diagnosticReport]
 {% endif %}
     DiagnosticReport -down-> Order: basedOn
     DiagnosticReport -down-> Dyspnoea: extension[patientHistory]

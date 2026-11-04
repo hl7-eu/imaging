@@ -23,13 +23,12 @@
     SubjectNote .. Patient
 
 {% if isR5 %}
-    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticreport-reference]
+    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticReport]
 {% else %}
-    DiagnosticReport <-right-> Composition: extension[composition] /\nextension[diagnosticreport-reference]
+    DiagnosticReport <-right-> Composition: extension[DiagnosticReportCompositionR5] /\nextension[diagnosticReport]
 {% endif %}
     DiagnosticReport -down-> CriticalResultCall: extension[communication]
     DiagnosticReport -down-> FollowUp: extension[recommendation]
     Composition -down-> FollowUp: section[recommendation]
-    note "section[communication] has no entry:\nemptyReason = nilknown and\nnarrative text only." as SecNote
-    Composition .. SecNote
+    Composition -down-> CriticalResultCall: section[communication].entry
 @enduml

@@ -2,7 +2,7 @@ This profile represents an imaging study associated with an imaging report. The 
 
 The anatomical-region extension can describe the body regions covered by the study; when present, these regions must overlap with the body-site references on the study's series.
 
-#### Examples
+### Examples
 
 - [CTPA study](ImagingStudy-CtWorkflowImagingStudy.html): a CT study with a series that shows all performer roles and instance-level description and frame count.
 - [Prior chest CT](ImagingStudy-CtWorkflowPriorImagingStudy.html): an earlier study of the same patient, used as comparison for the current examination.

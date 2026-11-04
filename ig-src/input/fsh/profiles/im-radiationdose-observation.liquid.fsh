@@ -19,23 +19,22 @@ Description: "Narrative radiation-dose summary for an imaging procedure."
 * partOf 0..* 
 * partOf only Reference(  ProcedureEuImaging )
 
-//TBD use CV extension snapshot 3 as the version 2 throws errors.
-// {{R4}}* extension contains http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.derivedFrom named derivedFrom 1..*
-// {{R4}}* extension[derivedFrom] contains srImagingSelection 1..* 
-// {{R4}}* extension[derivedFrom][srImagingSelection].value[x] only Reference( SrInstanceImagingSelectionEuImaging )
-
-{{R4}}* derivedFrom 0..*
-{{R4}}  * insert SliceElement( #profile, $this )
-{{R4}}* derivedFrom contains study 1..1 
-{{R4}}* derivedFrom[study] only Reference( ImagingStudyEuImaging )
-{{R4}}  * ^short = "The study the radiation information relates to."
-{{R5}}* derivedFrom 0..*
-{{R5}}  * insert SliceElement( #profile, $this )
-{{R5}}* derivedFrom contains study 1..1 and dicomSrInstance 0..* 
+// derivedFrom is sliced on the identifier type, so logical (identifier-only) references are supported and
+// no reference has to be resolved. Other references are allowed (open slicing) and match no slice.
+// In R4, derivedFrom cannot target the Basic-based SrInstanceImagingSelectionEuImaging: dicomSrInstance
+// carries the SOP Instance UID only. A resolvable link to the R4 selection may be conveyed with the
+// cross-version extension-Observation.derivedFrom (see example CtWorkflowRadiationDose); it is not profiled.
+* derivedFrom 0..*
+  * insert SliceElement( #value, identifier.type )
+* derivedFrom contains study 0..1 and dicomSrInstance 0..*
+* insert ImagingStudyEuImagingReference( derivedFrom[study] )
+* derivedFrom[study] ^short = "The study the radiation information relates to."
+* derivedFrom[study] ^definition = "The imaging study the radiation information relates to, identified by its DICOM Study Instance UID. A literal reference to the ImagingStudy is optional."
+* insert ImagingInstanceEuImagingReference( derivedFrom[dicomSrInstance] )
 {{R5}}* derivedFrom[dicomSrInstance] only Reference( SrInstanceImagingSelectionEuImaging )
-{{R5}}  * ^short = "The DICOM SR Structured Report that is the source of the information in this Observation."
-{{R5}}* derivedFrom[study] only Reference( ImagingStudyEuImaging )
-{{R5}}  * ^short = "The study the radiation information relates to."
+* derivedFrom[dicomSrInstance] ^short = "The DICOM SR document that is the source of the information in this Observation."
+{{R5}}* derivedFrom[dicomSrInstance] ^definition = "The DICOM Structured Report (e.g. a Radiation Dose SR) that is the source of the information in this Observation, identified by its DICOM SOP Instance UID. A literal reference to an ImagingSelection selecting the SR instance is optional."
+{{R4}}* derivedFrom[dicomSrInstance] ^definition = "The DICOM Structured Report (e.g. a Radiation Dose SR) that is the source of the information in this Observation, identified by its DICOM SOP Instance UID. In R4 only the identifier is conveyed; a link to the selection may be added with the cross-version derivedFrom extension."
 
 * code from ImEUValueSetAllSnomedLoinc (preferred)
   * insert SliceCodeableConceptWithRequiredCode( radiation-dose, $loinc, #73569-6 )

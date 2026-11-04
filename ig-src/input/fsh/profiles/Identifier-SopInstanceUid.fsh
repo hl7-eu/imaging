@@ -8,7 +8,11 @@ Description: "Identifier for the DICOM SOP Instance UID of a single SOP Instance
 * type 1..1
 * type = MissingDicomTerminology#00080018 // "SOP Instance UID"
 
-RuleSet: ImagingInstanceEuImagingReference( slicename )
-* basedOn[{slicename}] only Reference( SrInstanceImagingSelectionEuImaging )
+// Logical (identifier-based) reference to a DICOM SOP Instance: the SOP Instance UID identifier is required.
+// The reference target is left to the caller, as the R4 and R5 targets differ.
+// The explicit identifier.type pattern allows value-based slicing on identifier.type without resolving the reference.
+RuleSet: ImagingInstanceEuImagingReference( path )
+* {path}
   * identifier 1..1
-  * identifier only StudyInstanceUidIdentifierEuImaging
+  * identifier only SopInstanceUidIdentifierEuImaging
+  * identifier.type = MissingDicomTerminology#00080018 "SOP Instance UID"

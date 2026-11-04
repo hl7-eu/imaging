@@ -40,7 +40,7 @@
     ReplacementReport --> Narrative: result
 {% else %}
     ReplacementReport --> ImagingStudy: imagingStudy
-    ReplacementReport --> ReplacementComposition: extension[composition]
+    ReplacementReport --> ReplacementComposition: extension[DiagnosticReportCompositionR5]
 {% endif %}
     ReplacementReport --> Hospital: performer
     ReplacementComposition --> Hospital: author

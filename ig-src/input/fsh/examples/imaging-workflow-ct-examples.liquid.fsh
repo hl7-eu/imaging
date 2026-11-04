@@ -202,7 +202,7 @@ Usage: #example
 Instance: CtWorkflowRadiationDose
 InstanceOf: ObservationRadiationDoseEuImaging
 Title: "Observation: CTPA radiation dose summary"
-Description: "Radiation dose summary linked to the order, the performed procedure, the CT scanner and the source study."
+Description: "Radiation dose summary linked to the order, the performed procedure, the CT scanner, the source study and the Radiation Dose SR instance."
 Usage: #example
 * status = #final
 * code = $loinc#73569-6 "Radiation exposure and protection information [Description] Document Diagnostic imaging"
@@ -212,6 +212,23 @@ Usage: #example
 * partOf = Reference(CtWorkflowProcedure)
 * device = Reference(CtWorkflowScanner)
 * derivedFrom[study] = Reference(CtWorkflowImagingStudy)
+* derivedFrom[study]
+  * identifier
+    * type = $dcm#110180 "Study Instance UID"
+    * system = "urn:dicom:uid"
+    * value = "urn:oid:2.25.317401839215623719184627394017203"
+* derivedFrom[dicomSrInstance]
+  * identifier
+    * type = MissingDicomTerminology#00080018 "SOP Instance UID"
+    * system = "urn:dicom:uid"
+    * value = "urn:oid:2.25.317401839215623719184627394017203.99.1"
+{% if isR5 %}
+* derivedFrom[dicomSrInstance] = Reference(CtWorkflowDoseSrSelection)
+{% else %}
+// R4: Observation.derivedFrom cannot target the Basic-based ImagingSelection; the link is conveyed with the cross-version extension on the derivedFrom element.
+* derivedFrom[dicomSrInstance].extension[+].url = "http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.derivedFrom"
+* derivedFrom[dicomSrInstance].extension[=].valueReference = Reference(CtWorkflowDoseSrSelection)
+{% endif %}
 * valueString = "CTDIvol 6.2 mGy; DLP 215 mGy·cm (1 irradiation event)."
 
 Instance: CtWorkflowFinding
@@ -280,7 +297,8 @@ Usage: #example
 Instance: CtWorkflowKeyImageDocRef
 {{R4}}InstanceOf: MediaKeyImageEuImaging
 {{R5}}InstanceOf: DocumentReferenceKeyImageEuImaging
-Title: "DocumentReference: CTPA key image rendering"
+{{R4}}Title: "Media: CTPA key image rendering"
+{{R5}}Title: "DocumentReference: CTPA key image rendering"
 Description: "Rendered JPEG of the CTPA key image, identified by its DICOM series and SOP instance UIDs and linked to the order through the accession number."
 Usage: #example
 {% if isR4 %}
@@ -519,9 +537,11 @@ Usage: #example
   * code = $loinc#59776-5 "Procedure findings Narrative"
   // narrative:generated:begin section[findings] (composition-narrative-check v1)
   * text.status = #generated
-  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><ul><li><b>Pulmonary embolism</b>: present &#8212; structure of lower lobe of right lung.</li></ul></div>"
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\"><ul><li><b>Pulmonary embolism</b>: present &#8212; structure of lower lobe of right lung.</li><li><a href=\"{% if isR5 %}ImagingSelection{% else %}Basic{% endif %}-CtWorkflowKeyImageSelection.html\">CTPA key image</a>: filling defect in the right lower lobe pulmonary artery.</li><li><a href=\"{% if isR5 %}DocumentReference{% else %}Media{% endif %}-CtWorkflowKeyImageDocRef.html\">Rendered CTPA key image</a> (image/jpeg).</li></ul></div>"
   // narrative:generated:end section[findings]
   * entry[finding][+] = Reference(CtWorkflowFinding)
+  * entry[image][+] = Reference(CtWorkflowKeyImageSelection)
+  * entry[image][+] = Reference(CtWorkflowKeyImageDocRef)
 * section[impression]
   * title = "Impression"
   * code = $loinc#19005-8 "Radiology Imaging study [Impression] (narrative)"
