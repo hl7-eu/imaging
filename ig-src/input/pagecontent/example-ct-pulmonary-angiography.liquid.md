@@ -97,7 +97,7 @@ The report links to both the selected DICOM image and its JPEG rendering through
 {% if isR5 %}
 In this R5 version, the key image and the dose SR instance are `ImagingSelection` resources, and the JPEG rendering is a `DocumentReference`. The narrative PDF is carried in `Observation.valueAttachment`.
 {% else %}
-FHIR R4 has no `ImagingSelection` resource. In this R4 version, the key image and the dose SR instance are `Basic` resources that carry the R5 `ImagingSelection` content in cross-version extensions. The JPEG rendering is a `Media` resource. The narrative PDF is carried in an extension on `Observation.valueString`. The report links to the order through the accession number, using an extension on `DiagnosticReport.basedOn`.
+FHIR R4 has no `ImagingSelection` resource. In this R4 version, the key image and the dose SR instance are `Basic` resources that carry the R5 `ImagingSelection` content in cross-version extensions. The JPEG rendering is a `Media` resource. The narrative PDF is carried by the R5 `Observation.value` cross-version extension on `Observation`. The report links to the order through the accession number, using an extension on `DiagnosticReport.basedOn`.
 {% endif %}
 
 The [cross-version analysis](cross-version-analysis.html) describes all differences between the R4 and R5 versions of this guide.

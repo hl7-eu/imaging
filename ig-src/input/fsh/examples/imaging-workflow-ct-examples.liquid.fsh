@@ -348,7 +348,7 @@ Usage: #example
 Instance: CtWorkflowNarrativeAttachment
 InstanceOf: ObservationNarrativeReport
 Title: "Observation: CTPA narrative report as PDF"
-Description: "Narrative report conveyed as a PDF attachment instead of plain text. In R4 the attachment is carried by the cross-version extension on valueString."
+Description: "Narrative report conveyed as a PDF attachment instead of plain text. In R4 the attachment is carried by the Observation.value cross-version extension."
 Usage: #example
 * status = #final
 * code = $loinc#18782-3 "Radiology Study observation (narrative)"
@@ -362,8 +362,7 @@ Usage: #example
   * url = "http://example.org/reports/CT-2025-000123.pdf"
   * title = "CTPA report"
 {% else %}
-* valueString = "See attached PDF report."
-* valueString.extension[valueAttachment].valueAttachment
+* extension[valueAttachment].valueAttachment
   * contentType = #application/pdf
   * language = #en-GB
   * url = "http://example.org/reports/CT-2025-000123.pdf"
