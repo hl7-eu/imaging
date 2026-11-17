@@ -1,0 +1,60 @@
+{
+  "resourceType": "ServiceRequest",
+  "id": "service-request-accession-invalid",
+  "status": "active",
+  "intent": "order",
+  "contained": [
+    {
+      "resourceType": "Patient",
+      "id": "patient"
+    }
+  ],
+  "subject": {
+    "reference": "#patient"
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "363679005",
+          "display": "Imaging"
+        }
+      ]
+    }
+  ],
+  "code": {
+{% if isR4 %}
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "75385009",
+        "display": "Computed tomography of thorax with contrast"
+      }
+    ]
+{% else %}
+    "concept": {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "75385009",
+          "display": "Computed tomography of thorax with contrast"
+        }
+      ]
+    }
+{% endif %}
+  },
+  "identifier": [
+    {
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "ACSN"
+          }
+        ]
+      },
+      "value": "CT-NEGATIVE-0001"
+    }
+  ]
+}

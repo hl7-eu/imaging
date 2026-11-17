@@ -134,6 +134,7 @@ pages:
 parameters:
 #   excludettl: true
 #   validation: [allow-any-extensions, no-broken-links]
+  profile-test-cases: input/tests/profiles/profile-test-cases.json
   apply-contact: false
   default-contact: true
   default-copyright: true

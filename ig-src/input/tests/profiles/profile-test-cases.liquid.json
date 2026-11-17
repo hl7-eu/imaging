@@ -1,0 +1,29 @@
+{
+  "profiles": [
+    {
+      "url": "{% if isR4 %}http://hl7.eu/fhir/imaging/StructureDefinition/ServiceRequestOrderEuImaging{% else %}http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestOrderEuImaging{% endif %}",
+      "tests": [
+        {
+          "source": "service-request-accession-invalid.json",
+          "description": "An ACSN accession identifier without its required Identifier.system is rejected by the accession invariant.",
+          "valid": false,
+          "outcome": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "invariant",
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                    "valueCode": "{% if isR4 %}http://hl7.eu/fhir/imaging/StructureDefinition/ServiceRequestOrderEuImaging{% else %}http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestOrderEuImaging{% endif %}#eu-imaging-order-accession"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
