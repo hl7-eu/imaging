@@ -20,7 +20,20 @@ As described by {{iheIDR}}, all radiology reports contain similar information. T
 
 General information on the report. Most of the information elements in this part of the report overlap with other clinical reports. The document header includes information on the patient, source organization, author, attester and custodian of the report.
 
-The author should identify a healthcare professional. A Device may also be used to indicate the system used to generate the report. Device or Organization as the only author SHOULD only be used when a practitioner was not involved in the imaging acquisition or the practitioner is not known.
+`Composition.author` identifies those responsible for the report content. An Imaging Report can have multiple authors, for example when radiologists from different specialties collaborate or when a resident and an attending radiologist both contribute to a report. The author should identify a healthcare professional. A Device may also identify the system used to generate the report. Device or Organization as the only author SHOULD only be used when a practitioner was not involved in the imaging acquisition or the practitioner is not known.
+
+`Composition.attester[validator]` identifies a party that validates report results, while `Composition.attester[legalAuthenticator]` identifies a party taking legal responsibility for the document. These roles are distinct from authorship and should only be represented when they are known in the workflow. `Composition.custodian` identifies the organization responsible for maintaining the document.
+
+| Composition element | Related DiagnosticReport element | Relationship |
+|---|---|---|
+| `author` (healthcare professional) | `resultsInterpreter[author]` | Identifies the primary interpreter; it does not necessarily represent every Composition author or contributor. |
+| `authoringDevice` | None specified in this guide | Identifies the system used to generate the Composition. |
+| `author` (Organization) | `performer[organization]` | Identifies the organization producing the report; this is not necessarily the Composition custodian. |
+| `attester[validator]` | None specified in this guide | Records validation of results when that role is represented in the workflow. |
+| `attester[legalAuthenticator]` | None specified in this guide | Records legal authentication when that role is represented in the workflow. |
+| `custodian` | None specified in this guide | Identifies the organization maintaining the Composition document. |
+
+Compositions may be assembled by a system at query time, including when source systems store only a `DiagnosticReport`. In these cases, do not assume that an attester or legal authenticator is present, and do not infer one from DiagnosticReport fields. Use the DiagnosticReport fields for the participant information they actually represent. For more information about document participants and dynamics, see {{fhirClinicalDocuments}}.
 
 #### Document sections
 
@@ -124,7 +137,7 @@ Typically a [[[Communication]]] resource is used to represent such an event.
 
 ##### Report
 
-When the report is represented as one complete narrative rather than separate document sections, `Composition.section[report]` carries the full report content. This section is distinct from `Composition.extension[diagnosticreport-reference]`, which points to the corresponding `DiagnosticReport` resource; the extension references the resource and does not carry the report content.
+When the report is represented as one complete narrative rather than separate document sections, `Composition.section[report]` carries the full report content.
 
 ### Representing unstructured (narrative) text in the report
 
