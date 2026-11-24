@@ -79,6 +79,25 @@ Usage: #example
     * text = "MR scanner that acquired the images"
   * actor = Reference(MrScannerExample)
 
+Instance: ProcedureCtChestCountryCodingExample
+InstanceOf: ProcedureEuImaging
+Title: "Procedure: CT chest without contrast with a French national code"
+Description: """
+Example CT of the chest without contrast, including a French CCAM procedure code,
+a LOINC radiology code and two SNOMED CT procedure codes of differing specificity.
+The relationship between CCAM and LOINC is illustrative, not an official mapping.
+"""
+Usage: #example
+* status = #completed
+* code.coding[snomed][0] = $sct#169069000 "CT of chest"
+* code.coding[snomed][1] = $sct#395081000119108 "CT of chest without contrast"
+* code.coding[loinc] = $loinc#29252-4 "CT Chest WO contrast"
+* code.coding[+] = https://smt.esante.gouv.fr/terminologie-ccam#ZBQK001 "Scanographie du thorax, sans injection intraveineuse de produit de contraste"
+* code.text = "CT chest without contrast"
+* subject = Reference(PatientSemiStructuredReport)
+{{R4}}* performedDateTime = "2025-04-29T09:15:00+02:00"
+{{R5}}* occurrenceDateTime = "2025-04-29T09:15:00+02:00"
+
 
 Instance: AllergyGadoliniumExample
 InstanceOf: $EuAllergyIntolerance
