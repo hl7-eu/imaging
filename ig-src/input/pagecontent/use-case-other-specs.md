@@ -7,9 +7,61 @@ The {{iheIDR}} is a technical framework developed by the IHE Radiology Technical
 
 The intent of this specification is to align with {{iheIDR}} so that an instance that conforms to this specification also conforms to the {{iheIDR}} specification. But as both specifications are still under development, slight non-conformities are inevitable. In order to mitigate these, the team working on the HL7eu Imaging Report is in regular contact with IHE-RAD to resolve any incompatibilities.
 
+This guide adopts the suggested Composition section division from IHE-IDR. A consistent structure helps healthcare professionals locate report information and avoids tying the Composition structure to a rendered form that may be difficult for importing systems to represent.
+
 #### Imaging Manifest ({{iheMADO}})
  
-The European imaging specifications consist of the imaging manifest and the imaging report. The report represents the report as is written by the clinician. The manifest ({{iheMADO}}) provides a summary of the data available in the DICOM study. It is represented as a FHIR Bundle simultaneously to the imaging report. This allows it to be distributed in the same ({{iheMHD}}) infrastructure as is defined by {{euridiceAPI}}.
+The European imaging specifications consist of the imaging manifest and the imaging report. The report represents the report as written by the clinician. The manifest ({{iheMADO}}) provides a summary of the data available in the DICOM study. It is represented as a FHIR Bundle simultaneously to the imaging report. This allows it to be distributed in the same ({{iheMHD}}) infrastructure as is defined by {{euridiceAPI}}.
+
+Structured imaging reports are accessed through their `DiagnosticReport`; the `Composition` provides the document representation and is linked from the `DiagnosticReport` through its native `composition` element in R5 or the `DiagnosticReportCompositionR5` extension in R4. The `DiagnosticReport` also references an `ImagingStudy` when study information is known. These resources are entrypoints for report and study information, while the manifest separately describes available DICOM study data and its retrieval endpoints.
+
+{% if isR5 %}
+```mermaid
+classDiagram
+ class ImagingStudyEuImaging{
+ <<ImagingStudy>>
+ identifier: studyInstanceUid
+ }
+ class DiagnosticReportEuImaging{
+ <<DiagnosticReport>>
+ identifier
+ }
+ class CompositionEuImaging{ <<Composition>>}
+
+ DiagnosticReportEuImaging --> ImagingStudyEuImaging: study
+ DiagnosticReportEuImaging --> CompositionEuImaging: composition
+ CompositionEuImaging --> DiagnosticReportEuImaging: extension[diagnosticReport-reference]
+
+ note for DiagnosticReportEuImaging "entry point for structured report"
+ note for ImagingStudyEuImaging "entry point for study"
+```
+{% endif %}
+
+{% if isR4 %}
+```mermaid
+classDiagram
+ class ImagingStudyEuImaging{
+ <<ImagingStudy>>
+ identifier: studyInstanceUid
+ }
+ class DiagnosticReportEuImaging{
+ <<DiagnosticReport>>
+ identifier
+ }
+ class CompositionEuImaging{ <<Composition>>}
+
+ DiagnosticReportEuImaging --> ImagingStudyEuImaging: imagingStudy
+ DiagnosticReportEuImaging --> CompositionEuImaging: extension[DiagnosticReportCompositionR5]
+ CompositionEuImaging --> DiagnosticReportEuImaging: extension[diagnosticReport-reference]
+
+ note for DiagnosticReportEuImaging "entry point for structured report"
+ note for ImagingStudyEuImaging "entry point for study"
+```
+{% endif %}
+
+Any Composition-to-DiagnosticReport reference shown above is optional and discouraged.
+
+The report and manifest have distinct roles: the clinical report is typically held in the RIS or EHR, while the manifest represents study information held in the PACS. Keep changing image-location endpoints in the manifest rather than the report so storage-location updates do not make a signed report stale. Stable identifiers support traceability and bidirectional lookup between the report and manifest.
 
 The sequence diagram presented below presents a typical use case in which both specifications are used. It corresponds to the report-driven retrieval use case published in {{iheMADO}} Volume 1.
 

@@ -6,17 +6,11 @@ The sections in this chapter elaborate on the design considerations and decision
 
 {% include design-considerations-document-bundle-rules.md %}
 
-{% include design-consideration-data-entrypoints.md %}
-
 {% include design-consideration-imaging-study-usecases.md %}
 
 {% include design-consideration-healthcareprofessional.md %}
 
-{% include design-consideration-actors-obligations.md %}
-
-{% include design-considerations-report-and-manifest.md %}
-
-{% include design-consideration-composition-structure.md %}
+For the current actor requirements and obligations, see [Use Cases - Obligations](use-cases.html#obligations).
 
 {% include design-consideration-linking-to-bodysites.md %}
 
