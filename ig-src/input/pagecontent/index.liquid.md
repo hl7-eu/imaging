@@ -40,6 +40,10 @@
  </p>
  <p> This STU-ballot specification will be reviewed and updated, where needed, when the European Commission publishes and finalizes the revised EHDS implementing-act requirements, including relevant Art. 15 details.
  </p>
+ <p>Ballot feedback is requested on the R5 DiagnosticReport constraint tracked by <a href="https://jira.hl7.org/browse/FHIR-56038">FHIR-56038</a>. It requires Observations referenced from a Composition to be included in <code>DiagnosticReport.result</code> (or through <code>Observation.hasMember</code>), which can include non-result observations such as patient-history observations. This specification rule is unchanged in this ballot.
+ </p>
+ <p>A separate publisher/validator issue reports a <code>dgr-1</code> validation error even when the Composition and DiagnosticReport have no Observation references; see <a href="https://github.com/HL7/fhir-ig-publisher/issues/1267">HL7/fhir-ig-publisher#1267</a>. Please provide ballot feedback on both the specification concern and this validation behavior.
+ </p>
  </blockquote>
 </div>
 
