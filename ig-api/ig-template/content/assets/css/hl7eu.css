@@ -1,3 +1,8 @@
+#hl7-europe-logo, #ihe-europe-logo, #euridice-logo {
+  float: left;
+  margin-left: 3px;
+}
+
 /* Define colors here */
 
 :root {
