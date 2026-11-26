@@ -79,6 +79,8 @@ Any deficiencies of the study may also be described here, such as whether the im
 
 While the actual instructions given to the patient are not typically listed in the report, some mention the fact that instructions were given, and perhaps that risks were discussed, and consent was obtained. Procedure notes from the technologist are typically captured elsewhere, but significant details such as adverse patient reactions, or things that may affect the quality of the study, may be included here.
 
+Complications that occur during the procedure should be documented in this section. Examples include an adverse reaction to medication, a patient falling from the examination table, claustrophobia requiring multiple imaging attempts, post-biopsy bleeding, contrast extravasation due to IV misplacement, and artifact caused by an aneurysm clip. When a complication is represented as a structured adverse event, use the [[[AdverseEventEuImaging]]] profile and reference it from the Procedure section's adverse-event entry. Free-text descriptions may be included in `Composition.section[procedure].text`; when there is a large amount of information, subsections may be used to organize it.
+
 Procedure details that may be required for billing are sometimes included here as well.
 
 In this specification, this information is represented by the [[[ProcedureEuImaging]]] profile.

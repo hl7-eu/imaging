@@ -1,0 +1,3 @@
+Complications during an imaging procedure can include medication reactions, falls from the examination table, claustrophobia requiring repeated attempts, post-biopsy bleeding, contrast extravasation after IV misplacement, or artifacts such as those caused by an aneurysm clip. The `AdverseEventEuImaging` profile provides a structured representation when a complication is recorded as an adverse event and supports relating it to the imaging Procedure.
+
+Structured adverse events are referenced from the Procedure section's adverse-event entry. Free-text descriptions may also be included in the section narrative; see the [Imaging Report Procedure section](imaging-report.html) for documentation guidance.

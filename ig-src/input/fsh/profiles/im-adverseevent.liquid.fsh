@@ -1,7 +1,7 @@
 Profile: AdverseEventEuImaging
 Parent: AdverseEvent
 Title: "AdverseEvent: Imaging Adverse Event"
-Description: """Adverse Event that occurred during an imaging procedure."""
+Description: """This profile represents an adverse event occurring during an imaging procedure. Examples include medication reactions, falls from the examination table, claustrophobia requiring repeated attempts, post-biopsy bleeding, contrast leakage into soft tissue after IV misplacement, and artifacts such as those caused by an aneurysm clip."""
 * insert SetFmmAndStatusRule( 1, draft )
 
 * suspectEntity
