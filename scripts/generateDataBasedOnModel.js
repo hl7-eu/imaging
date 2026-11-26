@@ -1144,7 +1144,12 @@ function generateObligationFiles(parsedData) {
                 );
                 const documentation = documentationSet.size > 0 ? Array.from(documentationSet).join(', ') : '-';
 
-                writable.write(`* ${obligation}\n`);
+                const targetConstraint = liquidCondition === 'isR4' &&
+                    resourceName === 'EuMedicationAdministration' &&
+                    obligation === 'partOf'
+                    ? ' only Reference(Procedure)'
+                    : '';
+                writable.write(`* ${obligation}${targetConstraint}\n`);
                 writeTargetElementRequirements(writable, liquidCondition, resourceName, obligation);
                 const codeMap = data.obligationMap.get(obligation);
                 Array.from(codeMap.keys()).forEach(code => {
