@@ -1,11 +1,11 @@
 {% include profile-references.md %}
 {% include variable-definitions.md %}
 
-This page illustrates the imaging report specific limitations and extensions required to include imaging reports in the {{EuridiceHealthDataAPI}}.
+This page describes the imaging report-specific requirements for document and resource access through the European Health Access API. For how this guide relates to the Imaging Report guide and the upstream EU Health Data API, see [Related Specifications](https://build.fhir.org/ig/hl7-eu/imaging-r4/en/related-specifications.html).
 
 ### Document access
 
-This specification builds on the actors defined in {{EuridiceHealthDataAPI}}. For the main actors, imaging report specific versions are defined.
+Imaging report-specific versions of the main document access actors are defined in this guide.
 
 {% include img.html img="eu-health-data-api-document-actors.drawio.png" caption="Figure 1: Document Actors" %}
 
@@ -20,8 +20,6 @@ In this model each imaging report is represented by a [[[DocumentReferenceImagin
 {% include img.html img="api-documentreference-bundle.drawio.png" caption="Figure 3: DocumentReference and Bundle" %}
 
 ### Resource Access
-
-This specification builds on the actors defined in {{EuridiceHealthDataAPI}}.
 
 {% include img.html img="eu-health-data-api-resource-actors.drawio.png" caption="Figure 4: Resource Actors" %}
 

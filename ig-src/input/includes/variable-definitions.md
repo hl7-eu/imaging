@@ -32,6 +32,7 @@
 {% assign hl7EuEps          = "[HL7 Europe Patient Summary](https://hl7.eu/fhir/eps/1.0.0-ballot/)" %}
 
 {% assign EuridiceHealthDataAPI = "[EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/)" %}
+{% assign imagingApiR4 = "[EU Health Access API for Imaging Reports](https://build.fhir.org/ig/hl7-eu/imaging-api/en/api.html)" %}
 
 {% assign ArgImg            = "[Argonaut Imaging](https://github.com/sync-for-science/imaging)" %}
 

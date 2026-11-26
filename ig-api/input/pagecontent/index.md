@@ -6,8 +6,8 @@ The guide includes imaging-report-specific API artifacts, including the MHD Docu
 
 ### Relationship to the Imaging Report Guide
 
-The [EU Imaging Study Report R4 guide](https://build.fhir.org/ig/hl7-eu/imaging-r4/en/) defines the report content and clinical resources. This guide defines how those reports are exposed and accessed through the Health Access API. It complements the report-content guide and does not define a separate R5 API implementation.
+For how this API guide relates to the Imaging Report guide and other specifications, see [Related Specifications](https://build.fhir.org/ig/hl7-eu/imaging-r4/en/related-specifications.html).
 
 ### Health Access API
 
-The API builds on the actors and exchange patterns defined by {{EuridiceHealthDataAPI}}. The [Health Access API for Imaging Reports](api.html) page describes document access, resource access, and the associated capability statements.
+The [Health Access API for Imaging Reports](api.html) page describes document access, resource access, and the associated capability statements.

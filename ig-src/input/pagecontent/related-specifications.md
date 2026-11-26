@@ -1,5 +1,9 @@
 {% include variable-definitions.md %}
-### Imaging report and related specifications
+### Related specifications
+
+#### EU Health Access API for Imaging Reports (R4)
+
+The {{imagingApiR4}} guide specifies FHIR R4 document-based and resource-based access for imaging reports through the European Health Access API. It builds on actors and exchange patterns defined by {{EuridiceHealthDataAPI}}. This Imaging Report guide defines the report content and clinical resources; the API guide defines how those reports are exposed and accessed.
 
 #### IHE Imaging Diagnostic Report ({{iheIDR}})
 
