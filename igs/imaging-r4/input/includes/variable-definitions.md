@@ -21,7 +21,7 @@
 {% assign iheMHD-R4         = "[IHE-MHD](https://profiles.ihe.net/ITI/MHD/index.html)" %}
 {% assign iheMHD-R5         = "[IHE-MHD](https://profiles.ihe.net/ITI/MHD/index.html)" %}
 {% if isR5 %}{% assign iheMHD = iheMHD-R5 %}{% else %}{% assign iheMHD = iheMHD-R4 %}{% endif %}
-{% assign iheXcWado         = "[IHE-XC-WADO](https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD-Suppl_XC-WADO.pdf) %}
+{% assign iheXcWado         = "[IHE-XC-WADO](https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD-Suppl_XC-WADO.pdf)" %}
 
 {% assign hl7EuBaseR4       = "[HL7 EU Base](https://hl7.eu/fhir/base/2.0.1/)" %}
 {% assign hl7EuBaseR5       = "[HL7 EU Base](https://hl7.eu/fhir/base-r5/2.0.1/)" %}
@@ -45,4 +45,5 @@
 {% assign manifest          = "[Imaging Manifest](https://hl7.eu/fhir/imaging-manifest/1.0.0-ballot/)" %}
 
 {% assign euridiceAPI       = "[EU Health Data API](https://build.fhir.org/ig/euridice-org/jwg-api/branches/main/en/)" %}
+{% assign imagingApiIgName  = "[HL7 Europe Imaging API](https://build.fhir.org/ig/hl7-eu/imaging-api/en/)" %}
 {% assign fhirClinicalDocuments = "[FHIR Clinical Documents](https://build.fhir.org/ig/HL7/fhir-clinical-document/index.html)" %}
