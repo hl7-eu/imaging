@@ -7,16 +7,25 @@ cd "$repo_dir"
 targets=(r4 r5)
 [[ ! -f ig-api/sushi-config.yaml ]] || targets+=(api)
 push_changes=true
+target_mode=""
 for argument in "$@"; do
   case "$argument" in
-    --api-only) targets=(api) ;;
+    --api-only|--imaging-only)
+      if [[ -n "$target_mode" && "$target_mode" != "$argument" ]]; then
+        echo "ERROR: --api-only and --imaging-only are mutually exclusive." >&2
+        exit 2
+      fi
+      target_mode="$argument"
+      if [[ "$argument" == --api-only ]]; then targets=(api)
+      else targets=(r4 r5); fi
+      ;;
     --no-push) push_changes=false ;;
-    *) echo "Usage: $0 [--api-only] [--no-push]" >&2; exit 2 ;;
+    *) echo "Usage: $0 [--api-only | --imaging-only] [--no-push]" >&2; exit 2 ;;
   esac
 done
 
 fail() { echo "ERROR: $*" >&2; exit 1; }
-for command in git rsync sha256sum; do
+for command in git rsync date find sed; do
   command -v "$command" >/dev/null || fail "Required command not found: $command"
 done
 
@@ -41,21 +50,34 @@ source_for() {
 }
 
 check_build() {
-  local target="$1" source="$2" file evidence
+  local target="$1" source="$2" evidence build_date stale_path
+  local -a source_paths=()
   for evidence in output/qa.json output/package.tgz; do
     [[ -s "$source/$evidence" ]] || fail "Missing build evidence: $source/$evidence. Rebuild $target first."
   done
+  build_date="$(sed -nE 's/^[[:space:]]*"dateISO8601"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p' "$source/output/qa.json")"
+  [[ -n "$build_date" ]] || fail "Missing build timestamp in $source/output/qa.json. Rebuild $target first."
+  date -d "$build_date" +%s >/dev/null 2>&1 ||
+    fail "Invalid build timestamp in $source/output/qa.json: $build_date"
   if [[ "$target" == api ]]; then
-    [[ -f "$source/.build-source.sha256" ]] || fail "Missing API source fingerprint; run ig-api/_genonce.sh."
-    [[ "$(bash "$source/_source-state.sh")" == "$(cat "$source/.build-source.sha256")" ]] ||
-      fail "API sources changed since the successful build; run ig-api/_genonce.sh."
+    for evidence in input ig-template; do
+      [[ -d "$source/$evidence" ]] || fail "Missing API source directory: $source/$evidence."
+      source_paths+=("$source/$evidence")
+    done
+    for evidence in .gitignore LICENSE ig.ini sushi-config.yaml; do
+      [[ ! -f "$source/$evidence" ]] || source_paths+=("$source/$evidence")
+    done
   else
     [[ -d ig-src ]] || fail "Missing ig-src."
-    while IFS= read -r -d '' file; do
-      [[ ! "$file" -nt "$source/output/qa.json" && ! "$file" -nt "$source/output/package.tgz" ]] ||
-        fail "Imaging $target build is older than $file. Rebuild first."
-    done < <(find ig-src -type f -print0)
+    source_paths+=("$repo_dir/ig-src")
   fi
+  # syncOidsIni.sh rewrites ig-src/oids.liquid.ini after the build with that build's assignments.
+  stale_path="$(find "${source_paths[@]}" \
+    \( -type d -o \( -type f ! -name '*.db' ! -name '*index.json' \
+      ! -path "$repo_dir/ig-src/oids.liquid.ini" \) \) \
+    -newermt "$build_date" -print -quit)"
+  [[ -z "$stale_path" ]] ||
+    fail "Build for $target is older than source $stale_path. Rebuild first."
 }
 
 check_origin() {
