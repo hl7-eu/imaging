@@ -12,7 +12,8 @@ This document explains how to configure the automatic validation and deployment 
 The source repository's `_commitToMainRepos.sh` additionally synchronizes the
 standalone R4 API project from `ig-api/` to `hl7-eu/imaging-api`, alongside
 Imaging R4/R5. It uses matching branches, excludes generated/cache files, and
-supports `--api-only` and `--no-push`. See the root [README](../../README.md)
+supports `--imaging-only` (R4/R5 without API), `--api-only`, and `--no-push`.
+See the root [README](../../README.md)
 for build prerequisites and safeguards.
 
 The GitHub Actions jobs described below are separate from this script and do

@@ -50,7 +50,8 @@ block_content() {
 	fi
 }
 
-tmp="$(mktemp "${target}.XXXXXX")"
+# Keep the scratch file outside ig-src so an unchanged sync leaves ig-src untouched.
+tmp="$(mktemp)"
 trap 'rm -f "$tmp"' EXIT
 {
 	echo "{% if isR4 %}"

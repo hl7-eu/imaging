@@ -57,18 +57,34 @@ repository. Build it with `bash ig-api/_build-and-fingerprint.sh` (provision the
 Publisher with `bash ig-api/_updatePublisher.sh -y` if needed). This project-owned
 wrapper calls the Publisher-managed `_genonce.sh`, validates fresh build outputs,
 and records an ignored source fingerprint. Publisher updates may replace
-`_genonce.sh`, but do not replace the wrapper. Any authoring change or deletion
-requires rebuilding before synchronization. Existing unrelated QA issues do not
-prevent a completed Publisher build from being synchronized.
+`_genonce.sh`, but do not replace the wrapper.
+
+Before synchronization, `_commitToMainRepos.sh` checks each target's Publisher
+`dateISO8601` timestamp in `output/qa.json` against authoring file and directory
+modification times (`ig-src/` for R4/R5; `ig-api/input/`, `ig-api/ig-template/`
+and relevant API root configuration for API). Any authoring change or deletion
+after the build started requires rebuilding. `ig-src/oids.liquid.ini` is
+excluded because `scripts/syncOidsIni.sh` rewrites it after each build with that
+build's OID assignments. This check relies on filesystem
+modification times; preserving old times while replacing source files can hide
+a change. Existing unrelated QA issues do not prevent a completed Publisher
+build from being synchronized.
 
 Useful modes:
 
 ```sh
+# Commit and push only Imaging R4/R5; do not check or synchronize API.
+bash ./_commitToMainRepos.sh --imaging-only
+# Prepare Imaging R4/R5 local commits without pushing.
+bash ./_commitToMainRepos.sh --imaging-only --no-push
 # Prepare API-only local commits for review; do not push any child.
 bash ./_commitToMainRepos.sh --api-only --no-push
 # Commit and push only API content after reviewing its destination/branch.
 bash ./_commitToMainRepos.sh --api-only
 ```
+
+`--imaging-only` and `--api-only` are mutually exclusive. Without either option,
+all available targets are synchronized.
 
 Child repositories must be clean, have the expected GitHub origin and
 non-diverged branches. New branches start from the destination's default-branch
