@@ -12,6 +12,11 @@ The FHIR resources use illustrative `http://example.org/ids/` identifier systems
 
 [Download original message](hl7v2-narrative.hl7) · [FHIR document Bundle](Bundle-V2Bundle001.html)
 
+<figure class="diagram">
+  {% include hl7v2-bundle-001.svg %}
+  <figcaption>Resources in document Bundle V2Bundle001. Arrows show references; element names that differ between R4 and R5 are identified.</figcaption>
+</figure>
+
 The complete narrative is retained in `ObservationNarrativeReport` and the Composition report section. No discrete findings are inferred.
 
 ```text
@@ -27,6 +32,11 @@ OBX|1|TX|REPORT^Imaging report narrative^L|1|Findings: No bowel obstruction or f
 #### Separate findings and impression
 
 [Download original message](hl7v2-sectioned.hl7) · [FHIR document Bundle](Bundle-V2Bundle002.html)
+
+<figure class="diagram">
+  {% include hl7v2-bundle-002.svg %}
+  <figcaption>Resources in document Bundle V2Bundle002. Arrows show references; element names that differ between R4 and R5 are identified.</figcaption>
+</figure>
 
 The local `FIND` observation maps to a narrative finding; `IMP` maps to `DiagnosticReport.conclusion` and the Composition impression narrative.
 
@@ -44,6 +54,11 @@ OBX|2|TX|IMP^Impression^L|1|No acute cardiopulmonary abnormality.||||||F
 #### Numeric findings
 
 [Download original message](hl7v2-structured.hl7) · [FHIR document Bundle](Bundle-V2Bundle003.html)
+
+<figure class="diagram">
+  {% include hl7v2-bundle-003.svg %}
+  <figcaption>Resources in document Bundle V2Bundle003. Arrows show references; element names that differ between R4 and R5 are identified.</figcaption>
+</figure>
 
 The local `LVEDD` and `LVEF` observations map to two imaging findings with UCUM units `mm` and `%`. The impression remains narrative.
 
