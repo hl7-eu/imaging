@@ -103,6 +103,8 @@ pages:
       title: Example semi structured report
     example-structured.md:
       title: Example structured report
+    example-hl7v2.md:
+      title: HL7 v2 imaging report examples
   xtehr-mapping.md:
     title: Mapping to EHDS Logical Model profiles
   patterns-and-guidelines.md:
