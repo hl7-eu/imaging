@@ -105,6 +105,8 @@ pages:
       title: Example structured report
     example-hl7v2.md:
       title: HL7 v2 imaging report examples
+    example-cda.md:
+      title: CDA imaging report examples
   xtehr-mapping.md:
     title: Mapping to EHDS Logical Model profiles
   patterns-and-guidelines.md:
@@ -181,6 +183,7 @@ menu:
     Imaging Report: StructureDefinition-BundleReportEuImaging.html
     Data formats: data-formats.html
     Imaging Report Examples: examples.html
+    CDA imaging report examples: example-cda.html
     Mapping to EHDS Logical Model profiles: xtehr-mapping.html
     Patterns and Guidelines: patterns-and-guidelines.html
     Handling missing data: missing-data.html

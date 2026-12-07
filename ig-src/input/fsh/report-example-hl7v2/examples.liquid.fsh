@@ -76,8 +76,10 @@ RuleSet: V2Composition(patient, order, reportid, procedure, display, accession, 
 * section[order].title = "Order"
 * section[order].code = $loinc#55115-0
 * section[order].entry[order] = Reference({order})
+// narrative:generated:begin section[order] (composition-narrative-check v2)
 * section[order].text.status = #generated
-* section[order].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>{display}; accession {accession}; placer order {placer}; filler order {filler}. Ordering provider: Alex Reader.</p></div>"
+* section[order].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Requested procedure: {display}.</p><p>Accession number: {accession}.</p><p>Placer order: {placer}.</p><p>Filler order: {filler}.</p><p>Ordering provider: Alex Reader.</p></div>"
+// narrative:generated:end section[order]
 * section[history].title = "History"
 * section[history].code = $loinc#11329-0
 * section[history].emptyReason = http://terminology.hl7.org/CodeSystem/list-empty-reason#unavailable
@@ -166,13 +168,17 @@ Instance: V2Composition001
 InstanceOf: CompositionEuImaging
 Usage: #inline
 * insert V2Composition(V2Patient001, V2Order001, RPT-2026-0001, CTABD, CT abdomen and pelvis, ACC-2026-0001, ORD-0001, FILL-0001)
+// narrative:generated:begin text (composition-narrative-check v2)
 * text.status = #generated
-* text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>CT abdomen and pelvis report</b></p><p>Patient: EXAMPLE PATIENT (PAT-0001). Report: RPT-2026-0001, final, issued 2026-12-04 11:30 +0100. Author: Alex Reader, Example Radiology.</p><p>Order: CT abdomen and pelvis; accession ACC-2026-0001; placer ORD-0001; filler FILL-0001. Ordering provider: Alex Reader.</p><p>History and procedure details: unavailable.</p><p>Findings: No bowel obstruction or free intraperitoneal air. Impression: No acute abdominal abnormality.</p></div>"
+* text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>CT abdomen and pelvis report</b></p><p>Patient: EXAMPLE PATIENT (PAT-0001).</p><p>Report identifier: RPT-2026-0001.</p><p>Status: final.</p><p>Issued: 2026-12-04 11:30 +0100.</p><p>Author: Alex Reader, Example Radiology.</p></div>"
+// narrative:generated:end text
 * section[report].title = "Report"
 * section[report].code = $sct#4201000179104 "Imaging report"
 * section[report].entry[narrative-report] = Reference(V2Narrative001)
+// narrative:generated:begin section[report] (composition-narrative-check v2)
 * section[report].text.status = #generated
-* section[report].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Findings: No bowel obstruction or free intraperitoneal air. Impression: No acute abdominal abnormality.</p></div>"
+* section[report].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Findings: No bowel obstruction or free intraperitoneal air.</p><p>Impression: No acute abdominal abnormality.</p></div>"
+// narrative:generated:end section[report]
 
 Instance: V2Report001
 InstanceOf: DiagnosticReportEuImaging
@@ -210,12 +216,21 @@ Usage: #inline
 * subject = Reference(V2Patient002)
 * valueString = "Cardiomediastinal silhouette is within normal limits. No focal airspace opacity or pleural effusion."
 
+Instance: V2NarrativeImpression002
+InstanceOf: ObservationNarrativeReport
+Usage: #inline
+* status = #final
+* subject = Reference(V2Patient002)
+* valueString = "No acute cardiopulmonary abnormality."
+
 Instance: V2Composition002
 InstanceOf: CompositionEuImaging
 Usage: #inline
 * insert V2Composition(V2Patient002, V2Order002, RPT-2026-0002, XRCHST, Chest radiograph, ACC-2026-0002, ORD-0002, FILL-0002)
+// narrative:generated:begin text (composition-narrative-check v2)
 * text.status = #generated
-* text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Chest radiograph report</b></p><p>Patient: EXAMPLE PATIENT (PAT-0002). Report: RPT-2026-0002, final, issued 2026-12-04 11:30 +0100. Author: Alex Reader, Example Radiology.</p><p>Order: Chest radiograph; accession ACC-2026-0002; placer ORD-0002; filler FILL-0002. Ordering provider: Alex Reader.</p><p>History and procedure details: unavailable.</p><p>Findings: Cardiomediastinal silhouette is within normal limits. No focal airspace opacity or pleural effusion.</p><p>Impression: No acute cardiopulmonary abnormality.</p></div>"
+* text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Chest radiograph report</b></p><p>Patient: EXAMPLE PATIENT (PAT-0002).</p><p>Report identifier: RPT-2026-0002.</p><p>Status: final.</p><p>Issued: 2026-12-04 11:30 +0100.</p><p>Author: Alex Reader, Example Radiology.</p></div>"
+// narrative:generated:end text
 * section[findings].title = "Findings"
 * section[findings].code = $loinc#59776-5
 * section[findings].entry[finding] = Reference(V2Narrative002)
@@ -230,7 +245,8 @@ Instance: V2Report002
 InstanceOf: DiagnosticReportEuImaging
 Usage: #inline
 * insert V2Report(V2Patient002, V2Order002, V2Study002, V2Composition002, ACC-2026-0002, RPT-2026-0002, XRCHST, Chest radiograph)
-* result = Reference(V2Narrative002)
+* result[+] = Reference(V2Narrative002)
+* result[+] = Reference(V2NarrativeImpression002)
 * conclusion = "No acute cardiopulmonary abnormality."
 
 Instance: V2Bundle002
@@ -240,6 +256,9 @@ Usage: #example
 * entry[+]
   * fullUrl = "http://example.org/fhir/Observation/V2Narrative002"
   * resource = V2Narrative002
+* entry[+]
+  * fullUrl = "http://example.org/fhir/Observation/V2NarrativeImpression002"
+  * resource = V2NarrativeImpression002
 
 Instance: V2Patient003
 InstanceOf: $EuPatient
@@ -272,18 +291,29 @@ Usage: #inline
 * code = http://example.org/fhir/CodeSystem/imaging-v2#LVEF "Left ventricular ejection fraction"
 * valueQuantity = 61 '%' "%"
 
+Instance: V2NarrativeImpression003
+InstanceOf: ObservationNarrativeReport
+Usage: #inline
+* status = #final
+* subject = Reference(V2Patient003)
+* valueString = "Left ventricular systolic function is preserved."
+
 Instance: V2Composition003
 InstanceOf: CompositionEuImaging
 Usage: #inline
 * insert V2Composition(V2Patient003, V2Order003, RPT-2026-0003, ECHO, Echocardiography, ACC-2026-0003, ORD-0003, FILL-0003)
+// narrative:generated:begin text (composition-narrative-check v2)
 * text.status = #generated
-* text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Echocardiography report</b></p><p>Patient: EXAMPLE PATIENT (PAT-0003). Report: RPT-2026-0003, final, issued 2026-12-04 11:30 +0100. Author: Alex Reader, Example Radiology.</p><p>Order: Echocardiography; accession ACC-2026-0003; placer ORD-0003; filler FILL-0003. Ordering provider: Alex Reader.</p><p>History and procedure details: unavailable.</p><p>Findings: LV end-diastolic diameter: 49 mm. Left ventricular ejection fraction: 61%.</p><p>Impression: Left ventricular systolic function is preserved.</p></div>"
+* text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Echocardiography report</b></p><p>Patient: EXAMPLE PATIENT (PAT-0003).</p><p>Report identifier: RPT-2026-0003.</p><p>Status: final.</p><p>Issued: 2026-12-04 11:30 +0100.</p><p>Author: Alex Reader, Example Radiology.</p></div>"
+// narrative:generated:end text
 * section[findings].title = "Findings"
 * section[findings].code = $loinc#59776-5
 * section[findings].entry[finding][+] = Reference(V2FindingLVEDD)
 * section[findings].entry[finding][+] = Reference(V2FindingLVEF)
+// narrative:generated:begin section[findings] (composition-narrative-check v2)
 * section[findings].text.status = #generated
-* section[findings].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>LV end-diastolic diameter: 49 mm. Left ventricular ejection fraction: 61%.</p></div>"
+* section[findings].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>LV end-diastolic diameter: 49 mm.</p><p>Left ventricular ejection fraction: 61%.</p></div>"
+// narrative:generated:end section[findings]
 * section[impression].code = $loinc#19005-8
 * section[impression].title = "Impression"
 * section[impression].text.status = #generated
@@ -295,6 +325,7 @@ Usage: #inline
 * insert V2Report(V2Patient003, V2Order003, V2Study003, V2Composition003, ACC-2026-0003, RPT-2026-0003, ECHO, Echocardiography)
 * result[+] = Reference(V2FindingLVEDD)
 * result[+] = Reference(V2FindingLVEF)
+* result[+] = Reference(V2NarrativeImpression003)
 * conclusion = "Left ventricular systolic function is preserved."
 
 Instance: V2Bundle003
@@ -307,3 +338,6 @@ Usage: #example
 * entry[+]
   * fullUrl = "http://example.org/fhir/Observation/V2FindingLVEF"
   * resource = V2FindingLVEF
+* entry[+]
+  * fullUrl = "http://example.org/fhir/Observation/V2NarrativeImpression003"
+  * resource = V2NarrativeImpression003

@@ -1,0 +1,27 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+
+package "V2Bundle001: clinical context and participants" {
+    class "Composition\nV2Composition001" as Composition
+    class "DiagnosticReport\nV2Report001" as Report
+    class "Patient\nV2Patient001" as Patient
+    class "ServiceRequest\nV2Order001" as Order
+    class "ImagingStudy\nV2Study001" as Study
+    class "PractitionerRole\nV2PractitionerRole" as Role
+    class "Practitioner\nV2Practitioner" as Practitioner
+    class "Organization\nV2Organization" as Organization
+
+    Composition --> Role : author[author]
+    Composition --> Organization : author[organization]
+    Composition --> Order : section[order].entry
+    Report --> Order : basedOn
+    Report --> Study : imagingStudy (R4) / study (R5)
+    Report --> Role : resultsInterpreter[author]
+    Report --> Organization : performer[organization]
+    Order --> Role : requester
+    Study --> Order : basedOn
+    Role --> Practitioner : practitioner
+    Role --> Organization : organization
+}
+@enduml

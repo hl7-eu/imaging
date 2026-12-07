@@ -1,6 +1,4 @@
-### HL7 v2 imaging report examples
-
-These fictional HL7 v2.5.1 ORU^R01 messages illustrate three ways to represent imaging report content. The FHIR examples are illustrative mappings, not a normative HL7 v2 mapping or an IHE conformance claim.
+These fictional HL7 v2.5.1 ORU^R01 messages illustrate three ways to represent imaging report content. The FHIR examples are illustrative mappings, not a normative HL7 v2 mapping or an IHE conformance claim. Following [FHIR-56725](https://jira.hl7.org/browse/FHIR-56725), source narrative text is retained in Composition section text and represented by `ObservationNarrativeReport` resources referenced from `DiagnosticReport.result`.
 
 In these examples, `OBR-18`, `OBR-20` and `OBR-21` carry the accession number, report identifier and reporting organization by **local agreement**. `OBR-2` and `OBR-3` are order identifiers; `MSH-10` is a message identifier. The local `L` codes are mapped to `http://example.org/fhir/CodeSystem/imaging-v2`. `ZDS-1` is a locally agreed study UID, not a base HL7 v2 segment. The full messages have not been validated against an IHE or local conformance profile.
 
@@ -14,7 +12,12 @@ The FHIR resources use illustrative `http://example.org/ids/` identifier systems
 
 <figure class="diagram">
   {% include hl7v2-bundle-001.svg %}
-  <figcaption>Resources in document Bundle V2Bundle001. Arrows show references; element names that differ between R4 and R5 are identified.</figcaption>
+  <figcaption>Report content in document Bundle V2Bundle001. Arrows show references; the DiagnosticReport-to-Composition element differs between R4 and R5.</figcaption>
+</figure>
+
+<figure class="diagram">
+  {% include hl7v2-bundle-001-context.svg %}
+  <figcaption>Clinical context and participants in V2Bundle001. Subject arrows are omitted for clarity: the Composition, DiagnosticReport, ServiceRequest, ImagingStudy and Observation refer to V2Patient001.</figcaption>
 </figure>
 
 The complete narrative is retained in `ObservationNarrativeReport` and the Composition report section. No discrete findings are inferred.
@@ -35,10 +38,15 @@ OBX|1|TX|REPORT^Imaging report narrative^L|1|Findings: No bowel obstruction or f
 
 <figure class="diagram">
   {% include hl7v2-bundle-002.svg %}
-  <figcaption>Resources in document Bundle V2Bundle002. Arrows show references; element names that differ between R4 and R5 are identified.</figcaption>
+  <figcaption>Report content in document Bundle V2Bundle002. Arrows show references; the DiagnosticReport-to-Composition element differs between R4 and R5.</figcaption>
 </figure>
 
-The local `FIND` observation maps to a narrative finding; `IMP` maps to `DiagnosticReport.conclusion` and the Composition impression narrative.
+<figure class="diagram">
+  {% include hl7v2-bundle-002-context.svg %}
+  <figcaption>Clinical context and participants in V2Bundle002. Subject arrows are omitted for clarity: the Composition, DiagnosticReport, ServiceRequest, ImagingStudy and Observations refer to V2Patient002.</figcaption>
+</figure>
+
+The local `FIND` and `IMP` segments map to narrative finding and impression content. Both source texts are represented in `ObservationNarrativeReport` resources referenced from `DiagnosticReport.result`; the impression is also retained in `DiagnosticReport.conclusion` and the Composition impression narrative.
 
 ```text
 MSH|^~\&|SYNTH_RIS|EXAMPLE_RAD|SYNTH_EHR|EXAMPLE|20261204120000+0100||ORU^R01^ORU_R01|MSG-0002|T|2.5.1
@@ -57,10 +65,15 @@ OBX|2|TX|IMP^Impression^L|1|No acute cardiopulmonary abnormality.||||||F
 
 <figure class="diagram">
   {% include hl7v2-bundle-003.svg %}
-  <figcaption>Resources in document Bundle V2Bundle003. Arrows show references; element names that differ between R4 and R5 are identified.</figcaption>
+  <figcaption>Report content in document Bundle V2Bundle003. Arrows show references; the DiagnosticReport-to-Composition element differs between R4 and R5.</figcaption>
 </figure>
 
-The local `LVEDD` and `LVEF` observations map to two imaging findings with UCUM units `mm` and `%`. The impression remains narrative.
+<figure class="diagram">
+  {% include hl7v2-bundle-003-context.svg %}
+  <figcaption>Clinical context and participants in V2Bundle003. Subject arrows are omitted for clarity: the Composition, DiagnosticReport, ServiceRequest, ImagingStudy and Observations refer to V2Patient003.</figcaption>
+</figure>
+
+The local `LVEDD` and `LVEF` observations map to two imaging findings with UCUM units `mm` and `%`. The source impression remains narrative in the Composition and is represented by an `ObservationNarrativeReport` referenced from `DiagnosticReport.result`.
 
 ```text
 MSH|^~\&|SYNTH_RIS|EXAMPLE_RAD|SYNTH_EHR|EXAMPLE|20261204120000+0100||ORU^R01^ORU_R01|MSG-0003|T|2.5.1

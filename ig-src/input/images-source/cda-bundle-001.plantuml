@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+skinparam shadowing false
+
+package "CdaBundle001: report content" {
+    class "Composition\nCdaComposition001" as Composition
+    class "DiagnosticReport\nCdaDiagnosticReport001" as Report
+    class "Observation\nCdaNarrativeFinding001" as Finding
+    class "Observation\nCdaNarrativeIndication001" as Indication
+    class "Observation\nCdaNarrativeImpression001" as Impression
+
+    Report --> Composition : extension[DiagnosticReportCompositionR5] (R4)\ncomposition (R5)
+    Report --> Finding : result
+    Report --> Indication : result
+    Report --> Impression : result
+    Composition --> Finding : section[findings].entry
+}
+@enduml

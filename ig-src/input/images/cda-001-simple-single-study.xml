@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3">
+  <realmCode code="NL"/>
+  <typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+  <id root="2.16.528.1.1007.3.1" extension="RAD-REPORT-0001"/>
+  <code code="18748-4" codeSystem="2.16.840.1.113883.6.1" displayName="Diagnostic imaging study"/>
+  <title>Chest radiograph report</title>
+  <effectiveTime value="20261204143000+0100"/>
+  <confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25"/>
+  <languageCode code="en-GB"/>
+  <setId root="2.16.528.1.1007.3.2" extension="RAD-REPORT-SERIES-0001"/>
+  <versionNumber value="1"/>
+  <recordTarget><patientRole>
+    <id root="2.16.528.1.1007.3.3" extension="SYNTH-PAT-001"/>
+    <patient><name><given>Alex</given><family>Example</family></name><administrativeGenderCode code="O"/><birthTime value="19800101"/></patient>
+  </patientRole></recordTarget>
+  <author><time value="20261204142500+0100"/><assignedAuthor>
+    <id root="2.16.528.1.1007.3.4" extension="RAD-001"/>
+    <assignedPerson><name><prefix>Dr</prefix><given>Robin</given><family>Radiologist</family></name></assignedPerson>
+    <representedOrganization><id root="2.16.528.1.1007.3.5" extension="SYNTH-RAD-DEPT"/><name>Example University Hospital Radiology</name></representedOrganization>
+  </assignedAuthor></author>
+  <custodian><assignedCustodian><representedCustodianOrganization><id root="2.16.528.1.1007.3.5" extension="SYNTH-HOSPITAL"/><name>Example University Hospital</name></representedCustodianOrganization></assignedCustodian></custodian>
+  <legalAuthenticator><time value="20261204143000+0100"/><signatureCode code="S"/><assignedEntity><id root="2.16.528.1.1007.3.4" extension="RAD-001"/><assignedPerson><name><prefix>Dr</prefix><given>Robin</given><family>Radiologist</family></name></assignedPerson><representedOrganization><id root="2.16.528.1.1007.3.5" extension="SYNTH-RAD-DEPT"/><name>Example University Hospital Radiology</name></representedOrganization></assignedEntity></legalAuthenticator>
+  <documentationOf><serviceEvent classCode="ACT" moodCode="EVN"><code code="36643-5" codeSystem="2.16.840.1.113883.6.1" displayName="Chest X-ray"/><effectiveTime><low value="20261204140000+0100"/><high value="20261204140500+0100"/></effectiveTime></serviceEvent></documentationOf>
+  <component><structuredBody>
+    <component><section><code code="29299-5" codeSystem="2.16.840.1.113883.6.1" displayName="Reason for study"/><title>Indication</title><text><paragraph ID="ind1">Cough and fever for three days. Exclude pneumonia.</paragraph></text></section></component>
+    <component><section><code code="18782-3" codeSystem="2.16.840.1.113883.6.1" displayName="Radiology study observation"/><title>Findings</title><text><paragraph ID="find1">Heart size is normal. No focal air-space opacity, pleural effusion, or pneumothorax.</paragraph></text>
+      <entry><observation classCode="OBS" moodCode="EVN"><id root="1.2.826.0.1.3680043.10.1000.11"/><code code="121070" codeSystem="1.2.840.10008.2.16.4" displayName="Findings"/><text><reference value="#find1"/></text><statusCode code="completed"/>
+        <entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><id root="1.2.840.113619.2.55.3.604688654.20261204.1"/><code code="113014" codeSystem="1.2.840.10008.2.16.4" displayName="Imaging Study"/><statusCode code="completed"/></observation></entryRelationship>
+        <entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><id root="2.16.528.1.1007.3.6" extension="ACC-IMAGING-0001"/><code code="121022" codeSystem="1.2.840.10008.2.16.4" displayName="Accession Number"/><statusCode code="completed"/></observation></entryRelationship>
+      </observation></entry>
+    </section></component>
+    <component><section><code code="19005-8" codeSystem="2.16.840.1.113883.6.1" displayName="Radiology imaging study impression"/><title>Impression</title><text><paragraph ID="imp1">No acute cardiopulmonary abnormality.</paragraph></text></section></component>
+  </structuredBody></component>
+</ClinicalDocument>

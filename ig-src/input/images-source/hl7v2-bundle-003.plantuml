@@ -1,51 +1,19 @@
 @startuml
-top to bottom direction
-skinparam linetype ortho
+left to right direction
 skinparam shadowing false
 
-package "Document Bundle V2Bundle003 (10 entries)" {
-    package "Report" {
-        class "Composition\nV2Composition003" as Composition
-        class "DiagnosticReport\nV2Report003" as Report
-        class "Observation\nV2FindingLVEDD" as LVEDD
-        class "Observation\nV2FindingLVEF" as LVEF
-    }
+package "V2Bundle003: report content" {
+    class "Composition\nV2Composition003" as Composition
+    class "DiagnosticReport\nV2Report003" as Report
+    class "Observation\nV2FindingLVEDD" as LVEDD
+    class "Observation\nV2FindingLVEF" as LVEF
+    class "Observation\nV2NarrativeImpression003" as Impression
 
-    package "Clinical context" {
-        class "Patient\nV2Patient003" as Patient
-        class "ServiceRequest\nV2Order003" as Order
-        class "ImagingStudy\nV2Study003" as Study
-    }
-
-    package "Report participants" {
-        class "PractitionerRole\nV2PractitionerRole" as Role
-        class "Practitioner\nV2Practitioner" as Practitioner
-        class "Organization\nV2Organization" as Organization
-    }
-
-    Composition --> Patient : subject
-    Composition --> Role : author[author]
-    Composition --> Organization : author[organization]
-    Composition --> Order : section[order].entry
-    Composition --> LVEDD : section[findings].entry
-    Composition --> LVEF : section[findings].entry
-
-    Report --> Patient : subject
-    Report --> Order : basedOn
-    Report --> Study : imagingStudy (R4) / study (R5)
-    Report --> Composition : composition (R4 extension / R5 element)
-    Report --> Role : resultsInterpreter[author]
-    Report --> Organization : performer[organization]
+    Report --> Composition : extension[DiagnosticReportCompositionR5] (R4)\ncomposition (R5)
     Report --> LVEDD : result
     Report --> LVEF : result
-
-    Order --> Patient : subject
-    Order --> Role : requester
-    Study --> Patient : subject
-    Study --> Order : basedOn
-    Role --> Practitioner : practitioner
-    Role --> Organization : organization
-    LVEDD --> Patient : subject
-    LVEF --> Patient : subject
+    Report --> Impression : result
+    Composition --> LVEDD : section[findings].entry
+    Composition --> LVEF : section[findings].entry
 }
 @enduml

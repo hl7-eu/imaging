@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+skinparam shadowing false
+
+package "CdaBundle001: clinical context and participants" {
+    class "Composition\nCdaComposition001" as Composition
+    class "DiagnosticReport\nCdaDiagnosticReport001" as Report
+    class "Patient\nCdaPatient001" as Patient
+    class "ServiceRequest\nCdaServiceRequest001" as Order
+    class "ImagingStudy\nCdaImagingStudy001" as Study
+    class "Procedure\nCdaProcedure001" as Procedure
+    class "PractitionerRole\nCdaPractitionerRole001" as Role
+    class "Practitioner\nCdaPractitioner001" as Practitioner
+    class "Organization\nCdaReportingOrganization" as ReportingOrganization
+    class "Organization\nCdaCustodianOrganization" as Custodian
+
+    Composition --> Order : section[order].entry
+    Composition --> Study : section[imagingstudy].entry
+    Composition --> Procedure : section[procedure].entry
+    Composition --> Role : author[author],\nattester[legalAuthenticator].party
+    Composition --> ReportingOrganization : author[organization]
+    Composition --> Custodian : custodian
+    Report --> Order : basedOn
+    Report --> Study : imagingStudy (R4) / study (R5)
+    Report --> Role : resultsInterpreter[author]
+    Report --> ReportingOrganization : performer[organization]
+    Study --> Order : basedOn
+    Role --> Practitioner : practitioner
+    Role --> ReportingOrganization : organization
+}
+@enduml

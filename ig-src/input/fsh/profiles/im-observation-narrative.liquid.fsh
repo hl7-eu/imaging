@@ -1,7 +1,7 @@
 Profile: ObservationNarrativeReport
 Parent: $EuObservation
 Title: "Observation: Narrative Report"
-Description: "Unstructured narrative text in an imaging report."
+Description: "Carries source narrative text from an imaging-report section or full report. It complements the Composition's human-readable text and is referenced from DiagnosticReportEuImaging.result."
 
 * insert SetFmmAndStatusRule( 1, draft )
 

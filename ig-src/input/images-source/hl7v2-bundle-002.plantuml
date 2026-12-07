@@ -1,47 +1,16 @@
 @startuml
-top to bottom direction
-skinparam linetype ortho
+left to right direction
 skinparam shadowing false
 
-package "Document Bundle V2Bundle002 (9 entries)" {
-    package "Report" {
-        class "Composition\nV2Composition002" as Composition
-        class "DiagnosticReport\nV2Report002" as Report
-        class "Observation\nV2Narrative002" as Narrative
-    }
+package "V2Bundle002: report content" {
+    class "Composition\nV2Composition002" as Composition
+    class "DiagnosticReport\nV2Report002" as Report
+    class "Observation\nV2Narrative002" as Narrative
+    class "Observation\nV2NarrativeImpression002" as Impression
 
-    package "Clinical context" {
-        class "Patient\nV2Patient002" as Patient
-        class "ServiceRequest\nV2Order002" as Order
-        class "ImagingStudy\nV2Study002" as Study
-    }
-
-    package "Report participants" {
-        class "PractitionerRole\nV2PractitionerRole" as Role
-        class "Practitioner\nV2Practitioner" as Practitioner
-        class "Organization\nV2Organization" as Organization
-    }
-
-    Composition --> Patient : subject
-    Composition --> Role : author[author]
-    Composition --> Organization : author[organization]
-    Composition --> Order : section[order].entry
-    Composition --> Narrative : section[findings].entry
-
-    Report --> Patient : subject
-    Report --> Order : basedOn
-    Report --> Study : imagingStudy (R4) / study (R5)
-    Report --> Composition : composition (R4 extension / R5 element)
-    Report --> Role : resultsInterpreter[author]
-    Report --> Organization : performer[organization]
+    Report --> Composition : extension[DiagnosticReportCompositionR5] (R4)\ncomposition (R5)
     Report --> Narrative : result
-
-    Order --> Patient : subject
-    Order --> Role : requester
-    Study --> Patient : subject
-    Study --> Order : basedOn
-    Role --> Practitioner : practitioner
-    Role --> Organization : organization
-    Narrative --> Patient : subject
+    Report --> Impression : result
+    Composition --> Narrative : section[findings].entry
 }
 @enduml
