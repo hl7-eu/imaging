@@ -1,0 +1,22 @@
+{
+  "resourceType": "Procedure",
+  "id": "procedure-loinc-only",
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "26241-0",
+        "display": "MR Foot - bilateral"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/PatientSemiStructuredReport"
+  },
+{% if isR4 %}
+  "performedDateTime": "2025-04-29T09:15:00+02:00"
+{% else %}
+  "occurrenceDateTime": "2025-04-29T09:15:00+02:00"
+{% endif %}
+}

@@ -1,0 +1,55 @@
+{
+  "profiles": [
+    {
+      "url": "{% if isR4 %}http://hl7.eu/fhir/imaging/StructureDefinition/ProcedureEuImaging{% else %}http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging{% endif %}",
+      "tests": [
+        {
+          "source": "procedure-generic-imaging.json",
+          "description": "A Procedure with the generic SNOMED CT Imaging code is valid.",
+          "valid": true
+        },
+        {
+          "source": "procedure-loinc-only.json",
+          "description": "A Procedure with only a LOINC coding is valid.",
+          "valid": true
+        },
+        {
+          "source": "procedure-loinc-outside-valueset.json",
+          "description": "A LOINC coding outside the imaging procedure ValueSet does not satisfy the required binding.",
+          "valid": false
+        },
+        {
+          "source": "procedure-outside-valueset-additional-coding.json",
+          "description": "A coding in the allowed ValueSet satisfies the required binding while an additional LOINC coding outside it is permitted.",
+          "valid": true
+        },
+        {
+          "source": "procedure-no-coded-value.json",
+          "description": "A Procedure without a coding from the allowed SNOMED CT or LOINC ValueSets is invalid.",
+          "valid": false
+        },
+        {
+          "source": "procedure-unknown-loinc.json",
+          "description": "A Procedure with a qualifying generic SNOMED CT code and an invented LOINC code is invalid.",
+          "valid": false,
+          "outcome": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "code-invalid",
+                "expression": ["Procedure.code.coding[1].code"],
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                    "valueCode": "Unknown_Code_in_Version"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

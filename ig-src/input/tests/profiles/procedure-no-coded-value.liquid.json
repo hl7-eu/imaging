@@ -1,0 +1,16 @@
+{
+  "resourceType": "Procedure",
+  "id": "procedure-no-coded-value",
+  "status": "completed",
+  "code": {
+    "text": "Imaging procedure without a coded type"
+  },
+  "subject": {
+    "reference": "Patient/PatientSemiStructuredReport"
+  },
+{% if isR4 %}
+  "performedDateTime": "2025-04-29T09:15:00+02:00"
+{% else %}
+  "occurrenceDateTime": "2025-04-29T09:15:00+02:00"
+{% endif %}
+}
