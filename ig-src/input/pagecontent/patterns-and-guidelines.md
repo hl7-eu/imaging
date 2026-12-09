@@ -12,6 +12,8 @@ The `Composition` carries narrative at two levels, which serve different purpose
 
 For a full explanation of what to place where, and how the attested narrative relates to the structured entries, see the FHIR guidance on [Document presentation](https://hl7.org/fhir/R4/documents.html#presentation). Worked examples are available in the [structured](Composition-CompositionStructured.html) and [semi-structured](Composition-CompositionSemiStructured.html) Imaging Report examples.
 
+When a Composition is derived from a source PDF, record this relationship in `Composition.relatesTo` using the `transforms` relationship and a stable identifier for the source PDF (`code` and `targetIdentifier` in R4; `type` and `resourceReference.identifier` in R5). Do not use `DiagnosticReport.presentedForm` for the source PDF. `DiagnosticReport.presentedForm` may contain a PDF only when it is an equivalent rendering of the Composition.
+
 ### Inclusion of tables
 
 The annotations are entered as markdown which allows inclusion of tables
@@ -148,7 +150,11 @@ Yes, there can be multiple reports referring the same study. A study can refer t
 
 ### Inclusion of images/drawings that are not stored in DICOM objects
 
-These can be included as {%if isR4 %}`Media`{%else%}`DocumentReference`{%endif%} and are referred from the `Composition.section[finding]` and `DiagnosticReport.media`. It is RECOMMENDED to:
+These can be included as {%if isR4 %}`Media`{%else%}`DocumentReference`{%endif%} and are referred from the `Composition.section[finding]` and `DiagnosticReport.media`.
+
+For supplementary media or documents referenced from `DiagnosticReport.media.link`, the R4 base target is `Media`. If an R4 use case needs to reference a `DocumentReference` instead, use the [alternate-reference extension](https://hl7.org/fhir/extensions/StructureDefinition-alternate-reference.html) on the `Reference`; this does not change the R4 base target. In R5, `DiagnosticReport.media.link` directly references `DocumentReference`. This guidance is separate from the source PDF and equivalent-rendering guidance in [Presentation format of the document](#presentation-format-of-the-document).
+
+It is RECOMMENDED to:
 
 * Use {%if isR4 %}`Media`{%else%}`DocumentReference`{%endif%} when the information is not present in the PACS (e.g. screenshots, photos, ...)
 * Use {%if isR4 %}[`Basic-ImagingSelection`](StructureDefinition-SrInstanceImagingSelectionEuImaging.html){%else%}`ImagingSelection`{%endif%} to refer to information in the PACS.
