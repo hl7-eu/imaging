@@ -6,6 +6,8 @@ The Observation code is required from the [Gestational Age (LOINC) ValueSet](Val
 
 For both R4 and R5, the profile also declares a maximum binding to the FHIR `all-time-units` value set. The profile does not specify how the gestational age is determined or its source.
 
+{% include worknote.html text="The maximum unit binding currently rejects gestational age expressed in weeks in both R4 and R5. This binding issue needs to be resolved under <a href='https://jira.hl7.org/browse/FHIR-59663'>FHIR-59663</a> so that clinically appropriate units such as weeks and days are accepted." %}
+
 This profile is aligned with the equivalent European Patient Summary (EPS) profile. See the current build version of the EPS profile: [Observation: Pregnancy - Gestational Age (EPS)](https://build.fhir.org/ig/hl7-eu/eps/branches/master/StructureDefinition-observation-pregnancy-gestationalAge-eu-eps.html).
 
 {% include worknote.html text="Tracked by <a href='https://jira.hl7.org/browse/FHIR-56316'>FHIR-56316</a>: once this ticket is resolved, this profile must be aligned with the EU core profile. If the overlap is complete, it will be removed from this specification and the specification will refer to the EU core definition instead." %}

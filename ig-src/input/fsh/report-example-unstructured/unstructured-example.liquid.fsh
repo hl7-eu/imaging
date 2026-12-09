@@ -45,9 +45,26 @@ Usage: #example
 * entry[Patient]
   * fullUrl = "urn:uuid:1d3c5b7a-9e0f-4a2b-8c6d-5e4f3a2b1c0d"
   * resource = PatientUnstructuredReport
+* entry[ImagingStudy]
+  * fullUrl = "urn:uuid:2e4d6c8b-0f1a-4b3c-9d7e-6f5a4b3c2d1e"
+  * resource = ImagingStudyMinimalMetadata
 {{R5}}* entry[+]
 {{R5}}  * fullUrl = "urn:uuid:a66ff79c-d233-424c-b3c4-1f1520fbea40"
 {{R5}}  * resource = OrganizationUnstructuredReport
+
+Instance: ImagingStudyMinimalMetadata
+InstanceOf: ImagingStudyEuImaging
+Title: "ImagingStudy: unstructured minimal metadata"
+Description: "Imaging study associated with the unstructured report."
+Usage: #example
+* identifier[studyInstanceUid]
+  * type = http://dicom.nema.org/resources/ontology/DCM#110180 "Study Instance UID"
+  * system = "urn:dicom:uid"
+  * value = "urn:oid:1.2.840.113619.2.55.3.604688123.783.1704067200.1"
+* status = #available
+* modality = http://dicom.nema.org/resources/ontology/DCM#CT "Computed Tomography"
+* subject.reference = "urn:uuid:1d3c5b7a-9e0f-4a2b-8c6d-5e4f3a2b1c0d"
+* started = "2024-01-01"
 
 Instance: DiagnosticReportMinimalMetadata
 InstanceOf: DiagnosticReportEuImagingMinimalMetadata
@@ -72,7 +89,7 @@ Usage: #example
 {{R4}}* imagingStudy[study-identifier].identifier
 {{R5}}* study[study-identifier].identifier
 {{R }}  * system = "urn:dicom:uid"
-{{R }}  * value = "1.2.840.113619.2.55.3.604688123.783.1704067200.1"
+{{R }}  * value = "urn:oid:1.2.840.113619.2.55.3.604688123.783.1704067200.1"
 {{R }}  * type = http://dicom.nema.org/resources/ontology/DCM#110180 "Study Instance UID"
 
 * presentedForm[+]
