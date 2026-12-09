@@ -52,6 +52,11 @@ E.g. based on information from [DICOM part 16](https://dicom.nema.org/medical/di
 * valueString ^short = "Dose Summary text."
 * valueString ^comment = "Textual representation of the dose summary based computed by the Dose Management system. Based on a locally defined template, definition of which is out of scope of this IG."
 
+// Detailed radiation-dose quantities and irradiation-event data belong to the
+// imaging study or linked DICOM Radiation Dose SR, not this report summary.
+// This information is not commonly reported and is intentionally not required
+// as structured fields in the imaging report.
+
 // Performing irradiation device
 * device 
 * device only Reference(DeviceEuImaging)
