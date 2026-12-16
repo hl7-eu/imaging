@@ -1,0 +1,1 @@
+{% include worknote.html text="The API-category <code>Medical-Imaging</code> code on <code>category[imaging]</code> has been pre-applied for review; formal acceptance is pending. This choice needs to be re-addressed once the EU Health Access API has determined the codes used for imaging reports." %}

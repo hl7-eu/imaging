@@ -31,7 +31,7 @@ Usage: #example
 * status = #final
 * type = $loinc#18748-4 "Diagnostic imaging study"
 * category[imaging-report] = $loinc#85430-7
-* category[imaging] = http://hl7.eu/fhir/{% if isR5 %}eu-{% endif %}health-data-api/CodeSystem/eehrxf-document-priority-category-cs#Medical-Imaging
+* category[imaging] = http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api#Medical-Imaging
 * subject = Reference(PatientStructuredReport)
 * date = "2026-07-27T10:00:00Z"
 * author[organization] = Reference(OrganizationStructuredReport)
@@ -101,7 +101,7 @@ Usage: #example
 * status = #entered-in-error
 * type = $loinc#18748-4 "Diagnostic imaging study"
 * category[imaging-report] = $loinc#85430-7
-* category[imaging] = http://hl7.eu/fhir/{% if isR5 %}eu-{% endif %}health-data-api/CodeSystem/eehrxf-document-priority-category-cs#Medical-Imaging
+* category[imaging] = http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api#Medical-Imaging
 * subject = Reference(PatientStructuredReport)
 * date = "2026-07-27T11:00:00Z"
 * author[organization] = Reference(OrganizationStructuredReport)

@@ -71,6 +71,8 @@ The `text` field of each section SHALL contain a textual representation of all l
 * category[diagnostic-service] from $diagnostic-service-sections (required)
 * category[imaging-report] = $loinc#85430-7 //Diagnostic imaging report
   * ^definition = "Defines the category of the report, Diagnostic imaging report."
+* category[imaging] = http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api#Medical-Imaging //Imaging Report
+  * ^definition = "Defines the category of the report as defined by the API spec."
 
 
 * status 
