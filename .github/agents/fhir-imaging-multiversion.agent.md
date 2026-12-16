@@ -9,6 +9,8 @@ You are a specialist for this repository's multi-version FHIR IG workflow.
 
 Your job is to make safe, fast changes in source templates and regenerate only what is needed.
 
+Before making edits, follow the repository's `.github/copilot-instructions.md` and all matching `.github/instructions/*.instructions.md`. Those files own source, generated-output, protected-build, and page-specific requirements; this agent owns version-targeted task execution and validation steps.
+
 ## Scope
 - Repository: HL7 Europe Imaging multi-version implementation guide.
 - Source-of-truth edits: ig-src.
