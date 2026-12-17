@@ -1,0 +1,27 @@
+{
+  "resourceType": "Procedure",
+  "id": "procedure-unknown-loinc",
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "363679005",
+        "display": "Imaging"
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "99999999-9",
+        "display": "Invented example imaging procedure"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/PatientSemiStructuredReport"
+  },
+{% if isR4 %}
+  "performedDateTime": "2025-04-29T09:15:00+02:00"
+{% else %}
+  "occurrenceDateTime": "2025-04-29T09:15:00+02:00"
+{% endif %}
+}

@@ -1,0 +1,22 @@
+{
+  "resourceType": "Procedure",
+  "id": "procedure-loinc-outside-valueset",
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "718-7",
+        "display": "Hemoglobin [Mass/volume] in Blood"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/PatientSemiStructuredReport"
+  },
+{% if isR4 %}
+  "performedDateTime": "2025-04-29T09:15:00+02:00"
+{% else %}
+  "occurrenceDateTime": "2025-04-29T09:15:00+02:00"
+{% endif %}
+}

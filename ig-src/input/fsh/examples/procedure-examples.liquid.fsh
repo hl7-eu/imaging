@@ -38,6 +38,32 @@ Usage: #example
 {{R4}}* performedDateTime = "2025-04-29T09:15:00+02:00"
 {{R5}}* occurrenceDateTime = "2025-04-29T09:15:00+02:00"
 
+Instance: ProcedureMrFootLoincExample
+InstanceOf: ProcedureEuImaging
+Title: "Procedure: MR imaging of both feet, LOINC-coded"
+Description: "Example imaging Procedure represented with its LOINC radiology orderable code."
+Usage: #example
+* status = #completed
+* code.coding[loinc] = $loinc#26241-0 "MR Foot - bilateral"
+* subject = Reference(PatientSemiStructuredReport)
+{{R4}}* performedDateTime = "2025-04-29T09:15:00+02:00"
+{{R5}}* occurrenceDateTime = "2025-04-29T09:15:00+02:00"
+
+Instance: ProcedureMrFootDualCodingExample
+InstanceOf: ProcedureEuImaging
+Title: "Procedure: MR imaging of both feet, SNOMED and LOINC coded"
+Description: """
+The SNOMED CT magnetic-resonance-imaging code and the more specific LOINC code
+for bilateral MR foot imaging are both included for the same procedure.
+"""
+Usage: #example
+* status = #completed
+* code = $sct#113091000 "Magnetic resonance imaging"
+* code.coding[loinc] = $loinc#26241-0 "MR Foot - bilateral"
+* subject = Reference(PatientSemiStructuredReport)
+{{R4}}* performedDateTime = "2025-04-29T09:15:00+02:00"
+{{R5}}* occurrenceDateTime = "2025-04-29T09:15:00+02:00"
+
 // function is a pattern, not a fixed value: the required SNOMED coding must be present,
 // but additional codings are permitted and their order is not significant.
 * performer[performer]
@@ -52,6 +78,25 @@ Usage: #example
     * coding[+] = $sct#314789007 "Diagnostic imaging equipment"
     * text = "MR scanner that acquired the images"
   * actor = Reference(MrScannerExample)
+
+Instance: ProcedureCtChestCountryCodingExample
+InstanceOf: ProcedureEuImaging
+Title: "Procedure: CT chest without contrast with a French national code"
+Description: """
+Example CT of the chest without contrast, including a French CCAM procedure code,
+a LOINC radiology code and two SNOMED CT procedure codes of differing specificity.
+The relationship between CCAM and LOINC is illustrative, not an official mapping.
+"""
+Usage: #example
+* status = #completed
+* code.coding[snomed][0] = $sct#169069000 "CT of chest"
+* code.coding[snomed][1] = $sct#395081000119108 "CT of chest without contrast"
+* code.coding[loinc] = $loinc#29252-4 "CT Chest WO contrast"
+* code.coding[+] = https://smt.esante.gouv.fr/terminologie-ccam#ZBQK001 "Scanographie du thorax, sans injection intraveineuse de produit de contraste"
+* code.text = "CT chest without contrast"
+* subject = Reference(PatientSemiStructuredReport)
+{{R4}}* performedDateTime = "2025-04-29T09:15:00+02:00"
+{{R5}}* occurrenceDateTime = "2025-04-29T09:15:00+02:00"
 
 
 Instance: AllergyGadoliniumExample

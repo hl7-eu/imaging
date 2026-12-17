@@ -150,7 +150,11 @@ Yes, there can be multiple reports referring the same study. A study can refer t
 
 ### Inclusion of images/drawings that are not stored in DICOM objects
 
-These can be included as {%if isR4 %}`Media`{%else%}`DocumentReference`{%endif%} and are referred from the `Composition.section[finding]` and `DiagnosticReport.media`. It is RECOMMENDED to:
+These can be included as {%if isR4 %}`Media`{%else%}`DocumentReference`{%endif%} and are referred from the `Composition.section[finding]` and `DiagnosticReport.media`.
+
+For supplementary media or documents referenced from `DiagnosticReport.media.link`, the R4 base target is `Media`. If an R4 use case needs to reference a `DocumentReference` instead, use the [alternate-reference extension](https://hl7.org/fhir/extensions/StructureDefinition-alternate-reference.html) on the `Reference`; this does not change the R4 base target. In R5, `DiagnosticReport.media.link` directly references `DocumentReference`. This guidance is separate from the source PDF and equivalent-rendering guidance in [Presentation format of the document](#presentation-format-of-the-document).
+
+It is RECOMMENDED to:
 
 * Use {%if isR4 %}`Media`{%else%}`DocumentReference`{%endif%} when the information is not present in the PACS (e.g. screenshots, photos, ...)
 * Use {%if isR4 %}[`Basic-ImagingSelection`](StructureDefinition-SrInstanceImagingSelectionEuImaging.html){%else%}`ImagingSelection`{%endif%} to refer to information in the PACS.

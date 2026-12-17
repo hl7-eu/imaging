@@ -165,7 +165,7 @@ The `text` field of each section SHALL contain a textual representation of all l
   * ^definition = "This section holds information related to the (performed) procedure(s) the generated the imaging study."
   * code = $loinc#55111-9 // "Current imaging procedure descriptions Document"
   * entry 
-    * insert SliceElement( #profile, $this )
+    * insert SliceElement( #profile, [[resolve()]] )
   * entry contains 
       procedure 0..* and adverse-event 0..* and radiation-dose 0..*
   * entry[procedure] only Reference(ProcedureEuImaging)
@@ -216,7 +216,7 @@ The `text` field of each section SHALL contain a textual representation of all l
   * ^short = "Impressions"
   * code = $loinc#19005-8 // "Radiology Imaging study [Impression] (narrative)"
   * entry
-    * insert SliceElement( #profile, $this )
+    * insert SliceElement( #profile, [[resolve()]] )
   * entry contains 
       impressions 0..* and
       keyimage 0..*
@@ -260,9 +260,9 @@ Description: 	"Attester of type Device who validated the document"
 * value[x] only Reference(Device)
 
 Invariant: eu-imaging-composition-1
-Description: "When a section is empty, the emptyReason extension SHALL be present."
+Description: "When a section is empty, the emptyReason element SHALL be present."
 Severity: #error 
-Expression: "entry.empty().not() or emptyReason.exists() or section.exists() or extension('http://hl7.org/fhir/StructureDefinition/note').value.text.exists()"
+Expression: "text.exists() or entry.empty().not() or emptyReason.exists() or section.exists() or extension('http://hl7.org/fhir/StructureDefinition/note').value.text.exists()"
 
 Invariant: eu-imaging-composition-2
 Description: "A section must contain at least one of text, entries, sub-sections, or an emptyReason."

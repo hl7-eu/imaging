@@ -1,7 +1,11 @@
 {% include variable-definitions.md %}
 ### Related specifications
 
+This page describes how this specification relates to other relevant imaging specifications, including the IHE Imaging Diagnostic Report ({{iheIDR}}), the Imaging Manifest ({{iheMADO}}), and the {{EuridiceHealthDataAPI}}.
+
 #### EU Health Access API for Imaging Reports (R4)
+
+This specification is designed to be compatible with the {{EuridiceHealthDataAPI}}, which defines generic document- and resource-level access actors and capability statements for exchanging health data in the European context.
 
 The {{imagingApiR4}} guide specifies FHIR R4 document-based and resource-based access for imaging reports through the European Health Access API. It builds on actors and exchange patterns defined by {{EuridiceHealthDataAPI}}. This Imaging Report guide defines the report content and clinical resources; the API guide defines how those reports are exposed and accessed.
 
@@ -16,6 +20,8 @@ This guide adopts the suggested Composition section division from IHE-IDR. A con
 #### Imaging Manifest ({{iheMADO}})
  
 The European imaging specifications consist of the imaging manifest and the imaging report. The report represents the report as written by the clinician. The manifest ({{iheMADO}}) provides a summary of the data available in the DICOM study. It is represented as a FHIR Bundle simultaneously to the imaging report. This allows it to be distributed in the same ({{iheMHD}}) infrastructure as is defined by {{euridiceAPI}}.
+
+The separation between report and manifest is intentional: the report communicates the clinician-authored interpretation and supporting clinical content, while the manifest communicates imaging-study inventory and retrieval context for DICOM access. Keeping them separate preserves clinical traceability and avoids coupling report content to potentially changing image-location endpoints. Report workflows (RIS/EHR-centric) and image-storage workflows (PACS-centric) have historically evolved in different technical stacks, so the two artifacts remain distinct while linked and usable together.
 
 Structured imaging reports are accessed through their `DiagnosticReport`; the `Composition` provides the document representation and is linked from the `DiagnosticReport` through its native `composition` element in R5 or the `DiagnosticReportCompositionR5` extension in R4. The `DiagnosticReport` also references an `ImagingStudy` when study information is known. These resources are entrypoints for report and study information, while the manifest separately describes available DICOM study data and its retrieval endpoints.
 
