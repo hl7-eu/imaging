@@ -1,4 +1,5 @@
 {% include variable-definitions.md %}
+{% include worknote.html text="This example still uses a collection Bundle for a report relying on PDF rendering. Update it once the Structured Documents workgroup and/or the EU IG Management Group has agreed on the preferred way to represent such reports." %}
 
 ### Renderable format with minimal metadata
 
