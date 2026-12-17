@@ -169,7 +169,7 @@ using standardized anatomic, pathologic, and radiologic terminology whenever pos
 {{R5}}* study ^definition = "Study subject to this report. Note: Any associated study (e.g. comparison studies) used during reporting should be tracked in the associatedStudy extension."
 
 
-* extension contains HL7IDRComparisonStudiesExt named comparison 0..* MS
+* extension contains HL7IDRComparisonStudiesExt named comparison 0..*
 * extension[comparison] ^short = "Comparison studies"
 * extension[comparison] ^definition = """
 Studies used for comparison in part of diagnostic reporting.
@@ -177,32 +177,32 @@ A comparison study MAY refer to content that is not stored in the same PACS or h
 and the receiver MAY be prepared to fall back to national or cross-national searches to locate the referred study.
 """
 
-* extension contains HL7IDRPatientHistoryExt named patientHistory 0..* MS
+* extension contains HL7IDRPatientHistoryExt named patientHistory 0..*
 * extension[patientHistory] ^short = "Patient history items selected by radiologist"
 * extension[patientHistory] ^definition = """
 May have originally been extracted from the medical record by imaging staff,
 automated tools, or by the radiologists themselves.
 """
 
-* extension contains HL7IDRImagingProcedureExt named procedure 0..* MS
+* extension contains HL7IDRImagingProcedureExt named procedure 0..*
 * extension[procedure] ^short = "Imaging procedure"
 * extension[procedure] ^definition = """
 Imaging procedure used to acquire the study.
 """
 
-* extension contains HL7IDRImpressionExt named impression 0..* MS
+* extension contains HL7IDRImpressionExt named impression 0..*
 * extension[impression] ^short = "Impression"
 * extension[impression] ^definition = """
 Impression in the imaging report.
 """
 
-* extension contains HL7IDRRecommendationExt named recommendation 0..* MS
+* extension contains HL7IDRRecommendationExt named recommendation 0..*
 * extension[recommendation] ^short = "Recommendations"
 * extension[recommendation] ^definition = """
 Recommendations a radiologist provides in the report for possible follow up actions.
 """
 
-* extension contains HL7IDRCommunicationExt named communication 0..* MS
+* extension contains HL7IDRCommunicationExt named communication 0..*
 * extension[communication] ^short = "Communications with other care providers"
 * extension[communication] ^definition = """
 Communications captures what communications have been made with other care providers.
