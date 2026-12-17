@@ -7,7 +7,7 @@ Parent: MedicationAdministrationEuImaging
 Id: medication-administration-obligation-eu-imaging
 Title: "MedicationAdministration: Obligations"
 Description: "Obligations for MedicationAdministration"
-* partOf only Reference(Procedure)
+* partOf only Reference(ProcedureEuImaging)
   * ^requirements = "EHDSImagingReport.body.examinationReport.medicationAdministration"
   * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][+].extension[code].valueCode = #SHALL:able-to-populate
   * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][=].extension[actor].valueCanonical = Canonical(EuImagingReportProducer)

@@ -21,9 +21,9 @@ referred as the 'Performed Procedure Step' (PPS). This profile is used to captur
 * code.coding ^slicing.discriminator.path = "system"
 * code.coding ^slicing.rules = #open
 * code.coding contains snomed 0..* and loinc 0..*
-* code.coding[snomed].system = $sct (exactly)
+* code.coding[snomed].system = $sct
 * code.coding[snomed].code from ProcedureEuImagingTypeSnomed (preferred)
-* code.coding[loinc].system = $loinc (exactly)
+* code.coding[loinc].system = $loinc
 * code.coding[loinc].code from ProcedureEuImagingTypeLoinc (preferred)
 
 * performer 0..*
