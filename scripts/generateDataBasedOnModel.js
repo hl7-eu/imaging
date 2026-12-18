@@ -39,6 +39,13 @@ const indices = {
 
 const XtEHRBaseUrl = "https://www.xt-ehr.eu/fhir/models/1.0.0/StructureDefinition-";
 
+const CONFORMANCE_LINKS = {
+    'EHDSImagingReport.body.orderInformation.clinicalQuestion': {
+        anchor: 'xtehr-clinical-question',
+        href: './StructureDefinition-BundleReportEuImaging.html#clinical-question-requirement'
+    }
+};
+
 // Configuration: Define which models are considered "core" for this IG
 const CORE_MODELS = [
     'EHDSImagingReport',
@@ -188,6 +195,18 @@ function renderTargetResourceCell(tgtResource) {
         return `        <td><a href="./StructureDefinition-${tgtResource}.html">${tgtResource}</a></td>\n`;
     }
     return `        <td>${tgtResource}</td>\n`;
+}
+
+function renderConformanceLink(srcResource, srcField, seen) {
+    const key = `${srcResource}.${srcField}`;
+    const link = CONFORMANCE_LINKS[key];
+    if (!link) return { anchor: '', note: '' };
+    const anchor = seen.has(key) ? '' : `<a id="${link.anchor}"></a>`;
+    seen.add(key);
+    return {
+        anchor,
+        note: ` <a href="${link.href}">Imaging Report conformance statement</a>`
+    };
 }
 
 // Generate XML mapping table for a single resource
@@ -394,6 +413,7 @@ function generateStyledMarkdownTable(parsedData, srcResource) {
     writable.write(`    <tbody>\n`);
     
     // R4 Data rows
+    const seenR4ConformanceLinks = new Set();
     rows.forEach(row => {
         let srcField = escapeXml(row[indices.srcField].trim());
         if ( srcField.endsWith('[x]') ) {
@@ -417,14 +437,15 @@ function generateStyledMarkdownTable(parsedData, srcResource) {
         const tgtResource = escapeXml(row[indices.tgtResourceR4] ? row[indices.tgtResourceR4].trim() : '');
         const tgtElement = escapeXml(row[indices.tgtElementR4] ? row[indices.tgtElementR4].trim() : '');
         const notes = escapeXml(row[indices.tgtModeling] ? row[indices.tgtModeling].trim() : '');
+        const traceability = renderConformanceLink(srcResource, row[indices.srcField].trim(), seenR4ConformanceLinks);
         
         writable.write(`      <tr>\n`);
-        writable.write(`        <td>${srcField}</td>\n`);
+        writable.write(`        <td>${traceability.anchor}${srcField}</td>\n`);
         // writable.write(`        <td>${srcDescription}</td>\n`);
         writable.write(`        <td>${equivalence}</td>\n`);
         writable.write(renderTargetResourceCell(tgtResource));
         writable.write(`        <td>${tgtElement}</td>\n`);
-        writable.write(`        <td>${notes}</td>\n`);
+        writable.write(`        <td>${notes}${traceability.note}</td>\n`);
         writable.write(`      </tr>\n`);
     });
     
@@ -456,6 +477,7 @@ function generateStyledMarkdownTable(parsedData, srcResource) {
     writable.write(`    <tbody>\n`);
     
     // R5 Data rows
+    const seenR5ConformanceLinks = new Set();
     rows.forEach(row => {
         let srcField = escapeXml(row[indices.srcField].trim());
         if ( srcField.endsWith('[x]') ) {
@@ -478,14 +500,15 @@ function generateStyledMarkdownTable(parsedData, srcResource) {
         const tgtResource = escapeXml(row[indices.tgtResource] ? row[indices.tgtResource].trim() : '');
         const tgtElement = escapeXml(row[indices.tgtElement] ? row[indices.tgtElement].trim() : '');
         const notes = escapeXml(row[indices.tgtModeling] ? row[indices.tgtModeling].trim() : '');
+        const traceability = renderConformanceLink(srcResource, row[indices.srcField].trim(), seenR5ConformanceLinks);
         
         writable.write(`      <tr>\n`);
-        writable.write(`        <td>${srcField}</td>\n`);
+        writable.write(`        <td>${traceability.anchor}${srcField}</td>\n`);
         // writable.write(`        <td>${srcDescription}</td>\n`);
         writable.write(`        <td>${equivalence}</td>\n`);
         writable.write(renderTargetResourceCell(tgtResource));
         writable.write(`        <td>${tgtElement}</td>\n`);
-        writable.write(`        <td>${notes}</td>\n`);
+        writable.write(`        <td>${notes}${traceability.note}</td>\n`);
         writable.write(`      </tr>\n`);
     });
     

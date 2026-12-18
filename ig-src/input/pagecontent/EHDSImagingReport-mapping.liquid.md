@@ -408,11 +408,25 @@ The following table shows the mapping from EHDSImagingReport logical model eleme
         <td></td>
       </tr>
       <tr>
+        <td>body.orderInformation.orderDateAndTime</td>
+        <td>equivalent</td>
+        <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
+        <td>authoredOn</td>
+        <td>Alternative when a single request represents both roles.</td>
+      </tr>
+      <tr>
         <td>body.orderInformation.orderPlacer[<a href="http://www.xt-ehr.eu/fhir/models/StructureDefinition/EHDSHealthProfessional">EHDSHealthProfessional</a>]</td>
         <td>equivalent</td>
         <td><a href="./StructureDefinition-ServiceRequestPlacerOrderEuImaging.html">ServiceRequestPlacerOrderEuImaging</a></td>
         <td>requester</td>
         <td></td>
+      </tr>
+      <tr>
+        <td>body.orderInformation.orderPlacer[<a href="http://www.xt-ehr.eu/fhir/models/StructureDefinition/EHDSHealthProfessional">EHDSHealthProfessional</a>]</td>
+        <td>equivalent</td>
+        <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
+        <td>requester</td>
+        <td>Alternative when a single request represents both roles.</td>
       </tr>
       <tr>
         <td>body.orderInformation.orderReason[CodeableConcept]</td>
@@ -450,11 +464,18 @@ The following table shows the mapping from EHDSImagingReport logical model eleme
         <td></td>
       </tr>
       <tr>
-        <td>body.orderInformation.clinicalQuestion</td>
+        <td><a id="xtehr-clinical-question"></a>body.orderInformation.clinicalQuestion</td>
         <td>source-is-narrower-than-target</td>
         <td><a href="./StructureDefinition-ServiceRequestPlacerOrderEuImaging.html">ServiceRequestPlacerOrderEuImaging</a></td>
         <td>extension[reason].extension[concept].valueCodeableConcept</td>
-        <td>Order reason and clinical question map to the same element by design choice</td>
+        <td>Order reason and clinical question share this element; producers SHALL support the clinical question on at least one order profile. <a href="./StructureDefinition-BundleReportEuImaging.html#clinical-question-requirement">Imaging Report conformance statement</a></td>
+      </tr>
+      <tr>
+        <td>body.orderInformation.clinicalQuestion</td>
+        <td>source-is-narrower-than-target</td>
+        <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
+        <td>extension[reason].extension[concept].valueCodeableConcept</td>
+        <td>Alternative location; producers SHALL support the clinical question on at least one order profile. <a href="./StructureDefinition-BundleReportEuImaging.html#clinical-question-requirement">Imaging Report conformance statement</a></td>
       </tr>
       <tr>
         <td>body.supportingInformation</td>
@@ -1162,11 +1183,25 @@ The following table shows the mapping from EHDSImagingReport logical model eleme
         <td></td>
       </tr>
       <tr>
+        <td>body.orderInformation.orderDateAndTime</td>
+        <td>equivalent</td>
+        <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
+        <td>authoredOn</td>
+        <td>Alternative when a single request represents both roles.</td>
+      </tr>
+      <tr>
         <td>body.orderInformation.orderPlacer[<a href="http://www.xt-ehr.eu/fhir/models/StructureDefinition/EHDSHealthProfessional">EHDSHealthProfessional</a>]</td>
         <td>equivalent</td>
         <td><a href="./StructureDefinition-ServiceRequestPlacerOrderEuImaging.html">ServiceRequestPlacerOrderEuImaging</a></td>
         <td>requester</td>
         <td></td>
+      </tr>
+      <tr>
+        <td>body.orderInformation.orderPlacer[<a href="http://www.xt-ehr.eu/fhir/models/StructureDefinition/EHDSHealthProfessional">EHDSHealthProfessional</a>]</td>
+        <td>equivalent</td>
+        <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
+        <td>requester</td>
+        <td>Alternative when a single request represents both roles.</td>
       </tr>
       <tr>
         <td>body.orderInformation.orderReason[CodeableConcept]</td>
@@ -1204,11 +1239,18 @@ The following table shows the mapping from EHDSImagingReport logical model eleme
         <td></td>
       </tr>
       <tr>
-        <td>body.orderInformation.clinicalQuestion</td>
+        <td><a id="xtehr-clinical-question"></a>body.orderInformation.clinicalQuestion</td>
         <td>source-is-narrower-than-target</td>
         <td><a href="./StructureDefinition-ServiceRequestPlacerOrderEuImaging.html">ServiceRequestPlacerOrderEuImaging</a></td>
         <td>reason.concept</td>
-        <td>Order reason and clinical question map to the same element by design choice</td>
+        <td>Order reason and clinical question share this element; producers SHALL support the clinical question on at least one order profile. <a href="./StructureDefinition-BundleReportEuImaging.html#clinical-question-requirement">Imaging Report conformance statement</a></td>
+      </tr>
+      <tr>
+        <td>body.orderInformation.clinicalQuestion</td>
+        <td>source-is-narrower-than-target</td>
+        <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
+        <td>reason.concept</td>
+        <td>Alternative location; producers SHALL support the clinical question on at least one order profile. <a href="./StructureDefinition-BundleReportEuImaging.html#clinical-question-requirement">Imaging Report conformance statement</a></td>
       </tr>
       <tr>
         <td>body.supportingInformation</td>

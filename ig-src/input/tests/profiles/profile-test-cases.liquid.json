@@ -52,6 +52,31 @@
       ]
     },
     {
+      "url": "{% if isR4 %}http://hl7.eu/fhir/imaging/StructureDefinition/ImagingServiceRequestEuImaging{% else %}http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging{% endif %}",
+      "tests": [
+        {
+          "source": "imaging-request-matching-placer-identifiers.json",
+          "description": "A direct PLAC identifier and matching identifier-only basedOn reference are valid.",
+          "valid": true
+        },
+        {
+          "source": "imaging-request-single-order.json",
+          "description": "A single request representing both roles does not need a basedOn reference.",
+          "valid": true
+        },
+        {
+          "source": "imaging-request-placer-reference-wrong-type.json",
+          "description": "An identifier-only basedOn reference cannot use a FILL identifier.",
+          "valid": false
+        },
+        {
+          "source": "imaging-request-placer-reference-no-system.json",
+          "description": "An identifier-only basedOn reference requires an identifier system.",
+          "valid": false
+        }
+      ]
+    },
+    {
       "url": "{% if isR4 %}http://hl7.eu/fhir/imaging/StructureDefinition/CompositionEuImaging{% else %}http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging{% endif %}",
       "tests": [
         {

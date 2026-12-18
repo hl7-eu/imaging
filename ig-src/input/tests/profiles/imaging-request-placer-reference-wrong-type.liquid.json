@@ -1,0 +1,11 @@
+{
+  "resourceType": "ServiceRequest",
+  "id": "imaging-request-placer-reference-wrong-type",
+  "status": "active",
+  "intent": "filler-order",
+  "category": [{"coding":[{"system":"http://snomed.info/sct","code":"363679005"}]}],
+  "identifier": [{"type":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v2-0203","code":"ACSN"}]},"system":"http://example.org/accessions","value":"A1"}],
+  "basedOn": [{"type":"ServiceRequest","identifier":{"type":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v2-0203","code":"FILL"}]},"system":"http://example.org/orders","value":"P1"}}],
+  "subject": {"type":"Patient","identifier":{"system":"http://example.org/patients","value":"1"}},
+  "code": {% if isR4 %}{"text":"Imaging procedure"}{% else %}{"concept":{"text":"Imaging procedure"}}{% endif %}
+}

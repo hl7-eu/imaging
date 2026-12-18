@@ -63,7 +63,7 @@ Usage: #example
   * title = "Order"
   * code = $loinc#55115-0 "Requested imaging studies information Document"
   * text.status = #generated
-  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"de-DE\" lang=\"de-DE\">Bildgebungsauftrag, Akzessionsnummer: 123456789</div>"
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"de-DE\" lang=\"de-DE\">Bildgebungsauftrag vom 22.04.2025, anfordernde Person: überweisende ärztliche Fachkraft; klinische Frage: Abklärung anhaltender beidseitiger Fußschmerzen; Akzessionsnummer: 123456789</div>"
   * entry[imagingServiceRequest] = Reference(ImagingServiceRequestSingleOrder)
 
 ///////////////////////////////////////////////////////////////////////
