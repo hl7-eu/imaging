@@ -2,7 +2,7 @@ Profile: ObservationFindingEuImaging
 Parent: $EuObservation
 Title: "Observation: Imaging Finding"
 Description: """
-Finding during imaging procedure.
+This profile represents discrete, structured findings from an imaging procedure. A finding may be included in both the findings and impression sections of an imaging report when it is a significant result. It does not represent the complete report narrative.
 
 When the accession number is known, it SHALL be included as the identifier on the reference to the imaging order. The accession number is optional when it is not available on the referenced order.
 """
