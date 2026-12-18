@@ -678,7 +678,7 @@ function generateMappingIndex(generatedFiles, nonCoreWithR, resourcesWithoutR, p
 
     // Orientation reference to the upstream Xt-EHR model (FHIR-56779: moved here from the
     // top-level "Functional > Xt-EHR model" menu entry, which was an off-site dead-end).
-    writable.write('For orientation, the upstream Xt-EHR logical models for medical imaging are described in the [Xt-EHR common IG model overview](https://build.fhir.org/ig/Xt-EHR/xt-ehr-common/overview-medicalimages.html).\n\n');
+    writable.write('For orientation, the upstream Xt-EHR logical models for medical imaging are described in the {{ XtEhrImaging }}.\n\n');
 
     // Ongoing alignment callout (applies to all Xt-EHR mappings)
     writable.write(`<div class="model-map-block">\n`);
@@ -865,7 +865,8 @@ function generateObligationFiles(parsedData) {
     const EXCLUDED_OBLIGATION_SOURCE_RESOURCES = new Set(['EHDSImagingStudy']);
     const RESOURCE_TITLES = {
         CompositionEuImaging: 'Composition: Imaging Report',
-        ServiceRequestOrderEuImaging: 'ServiceRequest: Imaging Order',
+        ServiceRequestPlacerOrderEuImaging: 'ServiceRequest: Imaging Placer Order',
+        ImagingServiceRequestEuImaging: 'ServiceRequest: Imaging Service Request',
         ImagingStudyEuImaging: 'ImagingStudy: Reported Study',
         DiagnosticReportEuImaging: 'DiagnosticReport: Imaging Report',
         ObservationFindingEuImaging: 'Observation: Imaging Finding',

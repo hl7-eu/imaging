@@ -22,7 +22,7 @@ In order to ensure uniqueness **across** Hospital Information Systems, accession
   * coding[dcm] = http://dicom.nema.org/resources/ontology/DCM#121022 "Accession Number"
 
 RuleSet: BasedOnServiceRequestOrderEuImagingReference( slicename )
-* basedOn[{slicename}] only Reference( ServiceRequestOrderEuImaging )
+* basedOn[{slicename}] only Reference( ImagingServiceRequestEuImaging )
   * identifier 0..1
   * identifier only AccessionNumberIdentifierEuImaging
 

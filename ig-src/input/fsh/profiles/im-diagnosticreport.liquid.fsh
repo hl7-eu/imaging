@@ -52,10 +52,11 @@ This profile shares all common imaging report modeling with DiagnosticReportEuIm
 * basedOn contains
     order-resource 0..* and
     order-identifier 0..*
-* basedOn[order-resource] only Reference(ServiceRequestOrderEuImaging)
+* basedOn[order-resource] only Reference(ImagingServiceRequestEuImaging)
 * basedOn[order-resource].reference 1..1
 * basedOn[order-resource].identifier 0..0
 * basedOn[order-identifier].reference 0..0
+* basedOn[order-identifier] only Reference(ImagingServiceRequestEuImaging)
 * basedOn[order-identifier].identifier 1..1
 * basedOn[order-identifier].identifier only AccessionNumberIdentifierEuImaging
 

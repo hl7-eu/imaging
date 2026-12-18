@@ -1,0 +1,30 @@
+{
+  "resourceType": "Composition",
+  "id": "composition-order-mixed-duplicate-placer",
+  "contained": [{
+    "resourceType": "ServiceRequest",
+    "id": "placer",
+    "meta": {"profile":["{% if isR4 %}http://hl7.eu/fhir/imaging{% else %}http://hl7.eu/fhir/imaging-r5{% endif %}/StructureDefinition/ServiceRequestPlacerOrderEuImaging"]},
+    "identifier": [{"type":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v2-0203","code":"PLAC"}]},"system":"http://example.org/orders","value":"P1"}],
+    "status": "active",
+    "intent": "order",
+    "category": [{"coding":[{"system":"http://snomed.info/sct","code":"363679005"}]}],
+    "subject": {"type":"Patient","identifier":{"system":"http://example.org/patients","value":"1"}}
+  }],
+  "identifier": {% if isR4 %}{"system":"http://example.org/reports","value":"6"}{% else %}[{"system":"http://example.org/reports","value":"6"}]{% endif %},
+  "status": "final",
+  "type": {"coding":[{"system":"http://loinc.org","code":"18748-4"}]},
+  "category": [{"coding":[{"system":"http://loinc.org","code":"85430-7"}]},{"coding":[{"system":"http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api","code":"Medical-Imaging"}]}],
+  "subject": {% if isR4 %}{"type":"Patient","identifier":{"system":"http://example.org/patients","value":"1"}}{% else %}[{"type":"Patient","identifier":{"system":"http://example.org/patients","value":"1"}}]{% endif %},
+  "date": "2026-01-01T10:00:00Z",
+  "author": [{"type":"Practitioner","identifier":{"system":"http://example.org/practitioners","value":"1"}}],
+  "title": "Imaging report",
+  "section": [
+    {"title":"Order","code":{"coding":[{"system":"http://loinc.org","code":"55115-0"}]},"text":{"status":"generated","div":"<div xmlns=\"http://www.w3.org/1999/xhtml\">Orders</div>"},"entry":[
+      {"reference":"#placer"},
+      {"type":"ServiceRequest","identifier":{"type":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v2-0203","code":"PLAC"}]},"system":"http://example.org/orders","value":"P2"}}
+    ]},
+    {"title":"History","code":{"coding":[{"system":"http://loinc.org","code":"11329-0"}]},"text":{"status":"generated","div":"<div xmlns=\"http://www.w3.org/1999/xhtml\">History</div>"}},
+    {"title":"Procedure","code":{"coding":[{"system":"http://loinc.org","code":"55111-9"}]},"text":{"status":"generated","div":"<div xmlns=\"http://www.w3.org/1999/xhtml\">Procedure</div>"}}
+  ]
+}

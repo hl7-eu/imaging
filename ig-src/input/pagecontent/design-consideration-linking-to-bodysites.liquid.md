@@ -6,11 +6,12 @@ The {% raw %}{{ehnImagingGuidelines}}{% endraw %} requires that information is a
 - laterality
 
 In FHIR body locations can be represented in two ways: as a coded value or as a reference to a `BodyStructure` resource. The coded value is used when a code is sufficient. The `BodyStructure` is used when more information is needed such as laterality or to indicate morphology. Additionally, as is specified in {% raw %}{{dicomSr2fhir}}{% endraw %} the information such as the DICOM tracking id (see [DICOM-SR-2-FHIR body structure](https://hl7.org/fhir/uv/dicom-sr/2024Sep/StructureDefinition-dicom-sr-tracking-identifiers.html)). The DICOM tracking id is used to track similar features across DICOM studies and reports.
+References to a body site may be used in `ServiceRequestPlacerOrderEuImaging` (the requested site), `ImagingServiceRequestEuImaging` (the protocolled site), `ProcedureEuImaging` (the site where the procedure is performed) and `ImagingStudy.series` (the site being imaged). Either order may carry its own known body site; the two orders need not duplicate it or use identical values.
 {% if isR5 %}
-References to a body site are used in `ServiceRequestOrderEuImaging` (what part of the body is to be studied), `ProcedureEuImaging` (the body site the procedure is performed on) and `ImagingStudy.series` (the body site the series is imaging). In FHIR R5 both `ServiceRequestOrderEuImaging` and `ImagingStudy` allow references to `BodyStructure`. `Procedure` only supports a coded value.
+In FHIR R5 both order profiles and `ImagingStudy` allow references to `BodyStructure`. `Procedure` only supports a coded value.
 {% endif %}
 {% if isR4 %}
-References to a body site are used in `ServiceRequestOrderEuImaging` (what part of the body is to be studied), `ProcedureEuImaging` (the body site the procedure is performed on) and `ImagingStudy.series` (the body site the series is imaging). In FHIR R4 all three `ServiceRequestOrderEuImaging`, `ImagingStudy`, and `Procedure` resources support only coded values, and not a reference to a BodyStructure.
+In FHIR R4 both order profiles, `ImagingStudy`, and `Procedure` support only coded values, and not a reference to `BodyStructure`.
 {% endif %}
 In the specification there are different approaches that can be taken towards representing body sites:
 

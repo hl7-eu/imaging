@@ -7,7 +7,8 @@
 {% assign MediaKeyImageEuImaging                 = "[`MediaKeyImageEuImaging`](StructureDefinition-MediaKeyImageEuImaging.html)" %}
 {% assign DocumentReferenceKeyImageEuImaging     = "[`DocumentReferenceKeyImageEuImaging`](StructureDefinition-DocumentReferenceKeyImageEuImaging.html)" %}
 {% assign ImagingSelectionKeyImageEuImaging      = "[`ImagingSelectionKeyImageEuImaging`](StructureDefinition-ImagingSelectionKeyImageEuImaging.html)" %}
-{% assign ServiceRequestOrderEuImaging           = "[`ServiceRequestOrderEuImaging`](StructureDefinition-ServiceRequestOrderEuImaging.html)" %}
+{% assign ServiceRequestPlacerOrderEuImaging     = "[`ServiceRequestPlacerOrderEuImaging`](StructureDefinition-ServiceRequestPlacerOrderEuImaging.html)" %}
+{% assign ImagingServiceRequestEuImaging         = "[`ImagingServiceRequestEuImaging`](StructureDefinition-ImagingServiceRequestEuImaging.html)" %}
 {% assign ProcedureEuImaging                     = "[`ProcedureEuImaging`](StructureDefinition-ProcedureEuImaging.html)" %}
 {% assign ImagingStudyEuImaging                  = "[`ImagingStudyEuImaging`](StructureDefinition-ImagingStudyEuImaging.html)" %}
 {% assign ProducerActor                          = "[`Producer`](ActorDefinition-EuImagingReportProducer.html)" %}

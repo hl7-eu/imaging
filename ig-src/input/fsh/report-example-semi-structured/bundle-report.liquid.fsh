@@ -39,6 +39,6 @@ Usage: #example
 {{R5}}* entry[findings]
 {{R5}}  * fullUrl = "http://hl7.eu/fhir/imaging-r5/Observation/ObservationNarrative"
 {{R5}}  * resource = ObservationNarrative
-// * entry[order]
-//   * fullUrl = "http://hl7.eu/fhir/imaging-r5/ServiceRequest/ServiceRequestSemiStructured"
-//   * resource = ServiceRequestSemiStructured
+* entry[imaging-service-request][+]
+  * fullUrl = "http://hl7.eu/fhir/imaging-r5/ServiceRequest/ImagingServiceRequestSingleOrder"
+  * resource = ImagingServiceRequestSingleOrder

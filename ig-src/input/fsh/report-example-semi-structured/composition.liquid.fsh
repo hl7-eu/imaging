@@ -62,9 +62,9 @@ Usage: #example
 * section[order]
   * title = "Order"
   * code = $loinc#55115-0 "Requested imaging studies information Document"
-  * emptyReason = http://terminology.hl7.org/CodeSystem/list-empty-reason#nilknown "Nil Known"
   * text.status = #generated
-  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"de-DE\" lang=\"de-DE\">Nil known</div>"
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"de-DE\" lang=\"de-DE\">Bildgebungsauftrag, Akzessionsnummer: 123456789</div>"
+  * entry[imagingServiceRequest] = Reference(ImagingServiceRequestSingleOrder)
 
 ///////////////////////////////////////////////////////////////////////
 * section[history]

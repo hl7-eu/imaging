@@ -133,15 +133,19 @@ The `text` field of each section SHALL contain a textual representation of all l
   * ^short = "Order"
   * ^definition = "This section holds information related to the order for the imaging study."
   * code = $loinc#55115-0 // "Requested imaging studies information Document"
-  * entry
-    * insert SliceElement( #profile, $this )
+  * obeys eu-imaging-order-id-type and eu-imaging-order-placer-count and eu-imaging-order-imaging-count
+  * entry 0..2
+    * ^definition = "At most one Placer Order and one Imaging Service Request may be referenced."
+    * insert SliceElement( #profile, [[$this.resolve()]] )
+  * entry only Reference(ServiceRequestPlacerOrderEuImaging or ImagingServiceRequestEuImaging)
   * entry contains 
-      order 0..*
+      placerOrder 0..1 and
+      imagingServiceRequest 0..1
 
-  * entry[order]
-    * ^short = "Order reference"
-    * ^definition = "This entry holds a reference to the order for the Imaging Study and report."
-  * entry[order] only Reference(ServiceRequestOrderEuImaging)  
+  * entry[placerOrder] only Reference(ServiceRequestPlacerOrderEuImaging)
+    * ^short = "Placer Order reference"
+  * entry[imagingServiceRequest] only Reference(ImagingServiceRequestEuImaging)
+    * ^short = "Imaging Service Request reference"
 
 // // ///////////////////////////////// HISTORY SECTION ///////////////////////////////////////
 * section[history]
@@ -258,6 +262,21 @@ Description: 	"Attester of type Device who validated the document"
 * ^context[+].type = #element
 * ^context[=].expression = "Composition.attester.party"
 * value[x] only Reference(Device)
+
+Invariant: eu-imaging-order-id-type
+Description: "An identifier-only Order reference SHALL identify a Placer Order (PLAC) or Imaging Service Request (ACSN)."
+Severity: #error
+Expression: "entry.where(reference.empty()).all(identifier.type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and (code = 'PLAC' or code = 'ACSN')).count() = 1)"
+
+Invariant: eu-imaging-order-placer-count
+Description: "The Order section SHALL reference at most one Placer Order."
+Severity: #error
+Expression: "entry.where((resolve().ofType(ServiceRequest).exists() and resolve().ofType(ServiceRequest).identifier.where(type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'ACSN').exists()).empty()) or (resolve().ofType(ServiceRequest).empty() and identifier.type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'PLAC').exists())).count() <= 1"
+
+Invariant: eu-imaging-order-imaging-count
+Description: "The Order section SHALL reference at most one Imaging Service Request."
+Severity: #error
+Expression: "entry.where((resolve().ofType(ServiceRequest).identifier.where(type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'ACSN').exists()).exists()) or (resolve().ofType(ServiceRequest).empty() and identifier.type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'ACSN').exists())).count() <= 1"
 
 Invariant: eu-imaging-composition-1
 Description: "When a section is empty, the emptyReason element SHALL be present."

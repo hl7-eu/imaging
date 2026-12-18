@@ -50,6 +50,136 @@
           }
         }
       ]
+    },
+    {
+      "url": "{% if isR4 %}http://hl7.eu/fhir/imaging/StructureDefinition/CompositionEuImaging{% else %}http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging{% endif %}",
+      "tests": [
+        {
+          "source": "composition-order-typed-identifiers.json",
+          "description": "One PLAC and one ACSN identifier-only Order reference are permitted.",
+          "valid": true
+        },
+        {
+          "source": "composition-order-mixed-valid.json",
+          "description": "A resolved Placer Order and an identifier-only Imaging Service Request are permitted.",
+          "valid": true
+        },
+        {
+          "source": "composition-order-mixed-duplicate-placer.json",
+          "description": "A resolved and an identifier-only Placer Order exceed the per-type limit.",
+          "valid": false,
+          "outcome": {
+            "resourceType": "OperationOutcome",
+            "issue": [{
+              "severity": "error",
+              "code": "invariant",
+              "expression": ["Composition.section[0]"],
+              "extension": [{
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueCode": "{% if isR4 %}http://hl7.eu/fhir/imaging/StructureDefinition/CompositionEuImaging{% else %}http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging{% endif %}#eu-imaging-order-placer-count"
+              }]
+            }]
+          }
+        },
+        {
+          "source": "composition-order-mixed-duplicate-imaging.json",
+          "description": "A resolved and an identifier-only Imaging Service Request exceed the per-type limit.",
+          "valid": false,
+          "outcome": {
+            "resourceType": "OperationOutcome",
+            "issue": [{
+              "severity": "error",
+              "code": "invariant",
+              "expression": ["Composition.section[0]"],
+              "extension": [{
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueCode": "{% if isR4 %}http://hl7.eu/fhir/imaging/StructureDefinition/CompositionEuImaging{% else %}http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging{% endif %}#eu-imaging-order-imaging-count"
+              }]
+            }]
+          }
+        },
+        {
+          "source": "composition-order-duplicate-placer.json",
+          "description": "Two identifier-only Placer Order references are invalid.",
+          "valid": false,
+          "outcome": {
+            "resourceType": "OperationOutcome",
+            "issue": [{
+              "severity": "error",
+              "code": "invariant",
+              "expression": ["Composition.section[0]"],
+              "extension": [{
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueCode": "{% if isR4 %}http://hl7.eu/fhir/imaging/StructureDefinition/CompositionEuImaging{% else %}http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging{% endif %}#eu-imaging-order-placer-count"
+              }]
+            }]
+          }
+        },
+        {
+          "source": "composition-order-duplicate-imaging.json",
+          "description": "Two identifier-only Imaging Service Request references are invalid.",
+          "valid": false,
+          "outcome": {
+            "resourceType": "OperationOutcome",
+            "issue": [{
+              "severity": "error",
+              "code": "invariant",
+              "expression": ["Composition.section[0]"],
+              "extension": [{
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueCode": "{% if isR4 %}http://hl7.eu/fhir/imaging/StructureDefinition/CompositionEuImaging{% else %}http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging{% endif %}#eu-imaging-order-imaging-count"
+              }]
+            }]
+          }
+        },
+        {
+          "source": "composition-order-untyped-identifier.json",
+          "description": "An identifier-only Order reference without PLAC or ACSN type is invalid.",
+          "valid": false,
+          "outcome": {
+            "resourceType": "OperationOutcome",
+            "issue": [{
+              "severity": "error",
+              "code": "invariant",
+              "expression": ["Composition.section[0]"],
+              "extension": [{
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueCode": "{% if isR4 %}http://hl7.eu/fhir/imaging/StructureDefinition/CompositionEuImaging{% else %}http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging{% endif %}#eu-imaging-order-id-type"
+              }]
+            }]
+          }
+        },
+        {
+          "source": "composition-order-wrong-identifier-type.json",
+          "description": "An identifier-only Order reference with a FILL type is invalid.",
+          "valid": false,
+          "outcome": {
+            "resourceType": "OperationOutcome",
+            "issue": [{
+              "severity": "error",
+              "code": "invariant",
+              "expression": ["Composition.section[0]"],
+              "extension": [{
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueCode": "{% if isR4 %}http://hl7.eu/fhir/imaging/StructureDefinition/CompositionEuImaging{% else %}http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging{% endif %}#eu-imaging-order-id-type"
+              }]
+            }]
+          }
+        },
+        {
+          "source": "composition-order-inaccessible-reference.json",
+          "description": "An inaccessible literal Order reference cannot be validated against a profile.",
+          "valid": false,
+          "outcome": {
+            "resourceType": "OperationOutcome",
+            "issue": [{
+              "severity": "error",
+              "code": "structure",
+              "expression": ["Composition.section[0].entry[0]"]
+            }]
+          }
+        }
+      ]
     }
   ]
 }

@@ -21,6 +21,15 @@ Usage: #example
 * entry[ImagingStudy][+]
   * fullUrl = "http://hl7.eu/fhir/imaging-r5/ImagingStudy/ImagingStudyStructuredReport"
   * resource = ImagingStudyStructuredReport
+* entry[placer-order][+]
+  * fullUrl = "http://hl7.eu/fhir/imaging-r5/ServiceRequest/PlacerOrderStructured1"
+  * resource = PlacerOrderStructured1
+* entry[placer-order][+]
+  * fullUrl = "http://hl7.eu/fhir/imaging-r5/ServiceRequest/PlacerOrderStructured2"
+  * resource = PlacerOrderStructured2
+* entry[imaging-service-request][+]
+  * fullUrl = "http://hl7.eu/fhir/imaging-r5/ServiceRequest/ImagingServiceRequestStructured"
+  * resource = ImagingServiceRequestStructured
 * entry[+]
   * fullUrl = "http://hl7.eu/fhir/imaging-r5/PractitionerRole/PractitionerRoleStructuredReportAuthor"
   * resource = PractitionerRoleStructuredReportAuthor

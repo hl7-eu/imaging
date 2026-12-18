@@ -57,11 +57,20 @@ For a detailed description of the possible use cases and how to represent the im
 
 ##### Order
 
-The order section contains information on the orders that resulted in the studies and this report. It includes information such as one or many `AccessionNumbers`, the identity of the referring physician or organization, the indication for examination, and, ideally, additional patient context and specific clinical questions provided by the referring physician. Clinical questions are sometimes of the form “Follow-up X”, where X is an existing known finding (perhaps from a previous exam), or “Rule out X”, where X is a condition for which imaging input is requested on whether or not it is present. Indications are also, hopefully, provided to provide important clinical context to the imaging clinician, and to support assessment of the appropriateness of the order and/or billing. If indications are not present, they are sometimes sought out by imaging staff.
+The order section contains information on the orders that resulted in the studies and this report. It includes information such as the Accession Number, the identity of the referring physician or organization, the indication for examination, and, ideally, additional patient context and specific clinical questions provided by the referring physician. Clinical questions are sometimes of the form “Follow-up X”, where X is an existing known finding (perhaps from a previous exam), or “Rule out X”, where X is a condition for which imaging input is requested on whether or not it is present. Indications are also, hopefully, provided to provide important clinical context to the imaging clinician, and to support assessment of the appropriateness of the order and/or billing. If indications are not present, they are sometimes sought out by imaging staff.
 
 > Note: “Rule out X”, while somewhat helpful for the imaging clinician, can be problematic for billing since the symptoms that suggest the possible presence of the condition and establish the medical necessity of the imaging exam are implied, but not captured. Site practices increasingly deprecate such wording.
 
-In this specification, the order is represented by the [[[ServiceRequestOrderEuImaging]]] profile.
+The requester and the imaging department may represent different stages of the workflow:
+
+- The [[[ServiceRequestPlacerOrderEuImaging]]] represents the requester's Placer Order, including the clinical question or reason, requester, order date and requested orderable, which may be generic. It may carry a Placer Order ID (`PLAC`) and a Filler Order ID (`FILL`), but not an Accession Number.
+- The [[[ImagingServiceRequestEuImaging]]] represents the department's Imaging Service Request, including the protocolled requested procedure and Accession Number (`ACSN`). It may also carry a Filler Order ID and Placer Order IDs.
+
+The Placer Order ID, Filler Order ID and Accession Number are distinct identifiers. An Imaging Service Request SHALL reference each distinct Placer Order it fulfils using `basedOn`; multiple orders may be related in either direction. A Placer Order ID may be carried in `basedOn.identifier` and/or directly on the Imaging Service Request. If both identify the same order, they must agree; a direct identifier does not replace `basedOn`.
+
+The Order section MAY reference at most one Placer Order and one Imaging Service Request. Further related Placer Orders can be followed through the Imaging Service Request's `basedOn` references when those resources are available; they are not necessarily included in the report. An identifier-only Order reference uses identifier type `PLAC` for a Placer Order or `ACSN` for an Imaging Service Request. Accession-number-based references from other resources target the Imaging Service Request.
+
+If a department does not distinguish the two orders, one ServiceRequest conforming to [[[ImagingServiceRequestEuImaging]]] MAY represent both roles; it does not reference itself. The performed procedure is described separately in the Procedure section and can be more specific than the original requested orderable.
 
 ##### History
 

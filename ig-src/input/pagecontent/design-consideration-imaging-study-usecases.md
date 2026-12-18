@@ -13,3 +13,5 @@ The table below details how to represent the imaging study information depending
 | Accession + metadata known, StudyInstanceUID not known | No | Yes | Yes/No | Yes/No | Yes/No | Yes/No | Use `ImagingStudy` resource with no `identifier`; populate `.basedOn` + metadata per current model |
 | Only metadata known | No | No | Yes/No | Yes/No | Yes/No | Yes/No | Use `ImagingStudy` resource with no `identifier` and no accession; populate metadata per current model |
 | Nothing known | No | No | No | No | No | No | Do not create an `ImagingStudy` resource; include an empty `section[imagingstudy]` with `section.emptyReason` conveying why |
+
+An accession-number-based `ImagingStudy.basedOn` reference identifies an Imaging Service Request, not a Placer Order. See [Order](StructureDefinition-BundleReportEuImaging.html#order) for the distinction.

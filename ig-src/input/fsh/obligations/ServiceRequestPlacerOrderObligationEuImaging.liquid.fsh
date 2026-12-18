@@ -2,16 +2,11 @@
 ////////////////////////////////////////////////////
 // Generated file. Do not edit.
 ////////////////////////////////////////////////////
-Profile: ServiceRequestOrderObligationEuImaging
-Parent: ServiceRequestOrderEuImaging
-Id: service-request-order-obligation-eu-imaging
-Title: "ServiceRequest: Imaging Order: Obligations"
-Description: "Obligations for ServiceRequest: Imaging Order"
-* identifier[accessionNumber]
-  * ^requirements = "EHDSImagingReport.header.accessionNumber"
-  * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][+].extension[code].valueCode = #SHALL:able-to-populate
-  * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][=].extension[actor].valueCanonical = Canonical(EuImagingReportProducer)
-  * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][=].extension[documentation].valueMarkdown = "EHDSImagingReport.header.accessionNumber"
+Profile: ServiceRequestPlacerOrderObligationEuImaging
+Parent: ServiceRequestPlacerOrderEuImaging
+Id: service-request-placer-order-obligation-eu-imaging
+Title: "ServiceRequest: Imaging Placer Order: Obligations"
+Description: "Obligations for ServiceRequest: Imaging Placer Order"
 * authoredOn
   * ^requirements = "EHDSImagingReport.body.orderInformation.orderDateAndTime"
   * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][+].extension[code].valueCode = #MAY:able-to-populate
@@ -37,16 +32,11 @@ Description: "Obligations for ServiceRequest: Imaging Order"
 ////////////////////////////////////////////////////
 // Generated file. Do not edit.
 ////////////////////////////////////////////////////
-Profile: ServiceRequestOrderObligationEuImaging
-Parent: ServiceRequestOrderEuImaging
-Id: service-request-order-obligation-eu-imaging
-Title: "ServiceRequest: Imaging Order: Obligations"
-Description: "Obligations for ServiceRequest: Imaging Order"
-* identifier[accessionNumber]
-  * ^requirements = "EHDSImagingReport.header.accessionNumber"
-  * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][+].extension[code].valueCode = #SHALL:able-to-populate
-  * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][=].extension[actor].valueCanonical = Canonical(EuImagingReportProducer)
-  * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][=].extension[documentation].valueMarkdown = "EHDSImagingReport.header.accessionNumber"
+Profile: ServiceRequestPlacerOrderObligationEuImaging
+Parent: ServiceRequestPlacerOrderEuImaging
+Id: service-request-placer-order-obligation-eu-imaging
+Title: "ServiceRequest: Imaging Placer Order: Obligations"
+Description: "Obligations for ServiceRequest: Imaging Placer Order"
 * authoredOn
   * ^requirements = "EHDSImagingReport.body.orderInformation.orderDateAndTime"
   * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][+].extension[code].valueCode = #MAY:able-to-populate
@@ -62,5 +52,9 @@ Description: "Obligations for ServiceRequest: Imaging Order"
   * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][+].extension[code].valueCode = #SHALL:able-to-populate
   * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][=].extension[actor].valueCanonical = Canonical(EuImagingReportProducer)
   * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][=].extension[documentation].valueMarkdown = "EHDSImagingReport.body.orderInformation.orderReason[x], EHDSImagingReport.body.orderInformation.clinicalQuestion"
+* code
+  * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][+].extension[code].valueCode = #SHALL:able-to-populate
+  * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][=].extension[actor].valueCanonical = Canonical(EuImagingReportProducer)
+  * ^extension[http://hl7.org/fhir/StructureDefinition/obligation][=].extension[documentation].valueMarkdown = "-"
 {% endif %}
 
