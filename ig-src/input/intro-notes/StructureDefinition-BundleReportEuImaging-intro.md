@@ -72,9 +72,6 @@ The Order section MAY reference at most one Placer Order and one Imaging Service
 
 If a department does not distinguish the two orders, one ServiceRequest conforming to [[[ImagingServiceRequestEuImaging]]] MAY represent both roles; it does not reference itself. The performed procedure is described separately in the Procedure section and can be more specific than the original requested orderable.
 
-<a id="clinical-question-requirement"></a>
-§clinical-question-capability:An imaging report producer SHALL be able to populate the clinical question on at least one of the two order profiles.§ §clinical-question-both:An imaging report producer SHOULD be able to populate the clinical question on both order profiles.§ For a producer supporting only the single-order workflow, the Imaging Service Request is the applicable profile. These are capabilities; they do not require the clinical question to be populated in every instance. See the [Xt-EHR clinical question](https://www.xt-ehr.eu/fhir/models/1.0.0/en/StructureDefinition-EHDSImagingReport-definitions.html#EHDSImagingReport.body.orderInformation.clinicalQuestion) and its [mapping](xtehr-mapping.html#xtehr-clinical-question).
-
 ##### History
 
 This section includes patient history and other prior clinical details deemed relevant to the imaging study by the imaging clinician (e.g. pregnancy status, presence of metal implants, medication given prior imaging, etc.). Some information may be provided by the referring physician in the order, and more is extracted from the medical record by imaging staff, automated tools, or by the radiologist themselves. This information provides background for the imaging clinician, context for the contents of the report, and is sometimes relevant to billing and clinical guidelines. Potential sources include impressions or summaries of the clinical notes from the encounter where the imaging order was placed.

@@ -105,8 +105,6 @@ pages:
       title: Example structured report
   xtehr-mapping.md:
     title: Mapping to EHDS Logical Model profiles
-  conformance-statements.md:
-    title: Conformance statements
   patterns-and-guidelines.md:
     title: Patterns and Guidelines
   missing-data.md:
@@ -183,7 +181,6 @@ menu:
     Data formats: data-formats.html
     Imaging Report Examples: examples.html
     Mapping to EHDS Logical Model profiles: xtehr-mapping.html
-    Conformance statements: conformance-statements.html
     Patterns and Guidelines: patterns-and-guidelines.html
     Handling missing data: missing-data.html
     Design considerations: design-considerations.html

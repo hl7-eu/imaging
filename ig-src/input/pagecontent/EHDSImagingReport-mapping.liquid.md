@@ -464,18 +464,18 @@ The following table shows the mapping from EHDSImagingReport logical model eleme
         <td></td>
       </tr>
       <tr>
-        <td><a id="xtehr-clinical-question"></a>body.orderInformation.clinicalQuestion</td>
+        <td>body.orderInformation.clinicalQuestion</td>
         <td>source-is-narrower-than-target</td>
         <td><a href="./StructureDefinition-ServiceRequestPlacerOrderEuImaging.html">ServiceRequestPlacerOrderEuImaging</a></td>
         <td>extension[reason].extension[concept].valueCodeableConcept</td>
-        <td>Order reason and clinical question share this element; producers SHALL support the clinical question on at least one order profile. <a href="./StructureDefinition-BundleReportEuImaging.html#clinical-question-requirement">Imaging Report conformance statement</a></td>
+        <td>Order reason and clinical question share this element.</td>
       </tr>
       <tr>
         <td>body.orderInformation.clinicalQuestion</td>
         <td>source-is-narrower-than-target</td>
         <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
         <td>extension[reason].extension[concept].valueCodeableConcept</td>
-        <td>Alternative location; producers SHALL support the clinical question on at least one order profile. <a href="./StructureDefinition-BundleReportEuImaging.html#clinical-question-requirement">Imaging Report conformance statement</a></td>
+        <td>Clinical question may also be recorded on the Imaging Service Request.</td>
       </tr>
       <tr>
         <td>body.supportingInformation</td>
@@ -1239,18 +1239,18 @@ The following table shows the mapping from EHDSImagingReport logical model eleme
         <td></td>
       </tr>
       <tr>
-        <td><a id="xtehr-clinical-question"></a>body.orderInformation.clinicalQuestion</td>
+        <td>body.orderInformation.clinicalQuestion</td>
         <td>source-is-narrower-than-target</td>
         <td><a href="./StructureDefinition-ServiceRequestPlacerOrderEuImaging.html">ServiceRequestPlacerOrderEuImaging</a></td>
         <td>reason.concept</td>
-        <td>Order reason and clinical question share this element; producers SHALL support the clinical question on at least one order profile. <a href="./StructureDefinition-BundleReportEuImaging.html#clinical-question-requirement">Imaging Report conformance statement</a></td>
+        <td>Order reason and clinical question share this element.</td>
       </tr>
       <tr>
         <td>body.orderInformation.clinicalQuestion</td>
         <td>source-is-narrower-than-target</td>
         <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
         <td>reason.concept</td>
-        <td>Alternative location; producers SHALL support the clinical question on at least one order profile. <a href="./StructureDefinition-BundleReportEuImaging.html#clinical-question-requirement">Imaging Report conformance statement</a></td>
+        <td>Clinical question may also be recorded on the Imaging Service Request.</td>
       </tr>
       <tr>
         <td>body.supportingInformation</td>
