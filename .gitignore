@@ -51,3 +51,7 @@ jira/node_modules/**
 
 # Downloaded Xt-EHR logical model definitions (regenerable, not source)
 scripts/XtEHR-models/**
+
+# Reviewed seasonal example deliverables are source artifacts, not build output.
+!examples/seasonal-greetings/output/
+!examples/seasonal-greetings/output/**

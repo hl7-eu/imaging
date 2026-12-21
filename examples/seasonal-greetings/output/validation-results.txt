@@ -1,0 +1,21 @@
+Seasonal Imaging Report validation
+FHIR version: R4 (4.0.1)
+
+Build
+- Preprocessing: ./_preprocessMultiVersion.sh 4.0.1 — completed successfully.
+- SUSHI 3.21.1 — 0 errors, 3 warnings.
+- IG Publisher _genonce.sh — process exited successfully.
+- Publisher QA snapshot: 12 errors, 112 warnings, 32 info, 5 broken links across the complete Imaging R4 guide. These totals match the recorded pre-existing baseline; no Publisher errors were reported for the seasonal Composition, ImagingStudy, Procedure, Findings, or Impression resources.
+
+Seasonal example checks
+- All 7 Bundle entry resources have narrative.div content.
+- Composition section references resolve to the ImagingStudy, Procedure, and both Observation resources included in the Bundle.
+- Findings and Impression Observations declare the ObservationFindingEuImaging profile.
+- ImagingStudy series thumbnail extensions resolve to two contained Binary resources: 150 x 100 chest artwork and 150 x 150 connectivity-map artwork.
+- Publisher output contains the banner and both thumbnail PNGs; Composition and ImagingStudy narratives render them using relative image paths.
+- Protected Publisher helper hashes were unchanged by the build.
+
+Composition narrative checker
+- 0 errors, 3 warnings, 11 info.
+- Warnings: one repeated-metadata heuristic between Composition and Imaging Study narratives; two entry-recognition warnings for section references to ImagingStudy and contained Binary resources. The XHTML and the referenced resources are present in the generated Bundle.
+- Report: session archive `archive/20261218T171000Z/composition-narrative-gap-report.md`.

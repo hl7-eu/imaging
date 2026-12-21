@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Heart. A Connected Europe.</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #17283a;
+      background: #f4f7fa;
+      line-height: 1.55;
+    }
+    body {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 2rem;
+      background: #fff;
+    }
+    header {
+      border-bottom: 0.25rem solid #f1a33c;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+    }
+    h1, h2 { color: #12355b; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; }
+    h2 { margin-top: 1.75rem; }
+    .notice {
+      border: 2px solid #9a4a00;
+      background: #fff6e8;
+      color: #542900;
+      font-weight: 700;
+      padding: 0.8rem 1rem;
+    }
+    .meta { color: #42566b; }
+    figure { margin: 1.5rem 0; text-align: center; }
+    .banner { margin: 0 0 1.5rem; }
+    .banner img { display: block; width: 100%; height: 140px; object-fit: cover; object-position: center; }
+    img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    .thumbnail img { width: 9rem; }
+    figcaption { color: #42566b; font-size: 0.95rem; margin-top: 0.5rem; }
+    .nonconformance {
+      border-left: 0.3rem solid #9a4a00;
+      padding-left: 1rem;
+      color: #542900;
+    }
+    footer { border-top: 1px solid #9aa8b5; margin-top: 2rem; padding-top: 1rem; }
+    @page { size: A4; margin: 18mm; }
+    @media print {
+      :root { background: #fff; }
+      body { max-width: none; padding: 0; }
+      h2, figure { break-after: avoid; }
+      img { max-height: 220mm; object-fit: contain; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <figure class="banner">
+      <img src="../../../ig-src/input/binaries/seasonal-greetings-banner.png"
+           alt="Seasonal report banner: One Heart. A Connected Europe. HL7 Europe, IHE Europe, and Euridice logos appear as part of the supplied artwork; no endorsement is implied.">
+    </figure>
+    <p class="meta">Seasonal Imaging Report · December 2026 · Outlook for 2027</p>
+    <h1>One Heart. A Connected Europe.</h1>
+    <p class="notice">Synthetic seasonal demonstration — not for clinical use.</p>
+    <p class="meta"><strong>Fictional subject:</strong> Seasonal Demonstration Subject</p>
+    <p class="meta"><strong>Record:</strong> Synthetic illustration set; no clinical examination</p>
+    <p class="meta"><strong>Author:</strong> Seasonal greeting from Bas van den Heuvel; not an official HL7, IHE Europe or Philips statement.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="imaging-study">
+      <h2 id="imaging-study">Imaging Study</h2>
+      <p>The FHIR R4 ImagingStudy resource is a synthetic placeholder for this seasonal illustration set (status: available; modality: Other; started: 18 December 2026). It carries a generated Study Instance UID, one series, and two placeholder instance identifiers. The series thumbnail extension references two reduced-resolution Binary previews contained in the ImagingStudy. These identifiers and images describe the example only; the artwork is not DICOM data and no clinical acquisition took place. Small previews are shown here; the full-size artwork is in Study details.</p>
+      <figure class="thumbnail">
+        <img src="../../../ig-src/input/binaries/seasonal-greetings-chest-xray.png"
+             alt="Thumbnail: synthetic chest illustration with a glowing amber and blue connectivity network over the heart; conceptual artwork, not a radiograph.">
+        <figcaption>Synthetic chest illustration thumbnail.</figcaption>
+      </figure>
+      <figure class="thumbnail">
+        <img src="../../../ig-src/input/binaries/seasonal-greetings-connectivity-map.png"
+             alt="Thumbnail: conceptual illustration of Europe at night with glowing network connections; not an authoritative political map.">
+        <figcaption>Conceptual connectivity map thumbnail.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="order">
+      <h2 id="order">Order</h2>
+      <p><strong>Project request:</strong> keep the interoperability work moving. In 2025, the team opened an R5 ballot, worked on an R4 counterpart, and developed use cases and examples—with plenty of collaboration along the way.</p>
+      <p>No clinical imaging order was placed; this is a festive project recap, not a request for patient care.</p>
+    </section>
+
+    <section aria-labelledby="history">
+      <h2 id="history">History</h2>
+      <p><strong>Clinical history:</strong> none. Project history, 2025: the group agreed to align the Imaging Report work with IHE while keeping European priorities in view. Snapshot 1 was published in September, and the R4/R5 work and XtEHR mapping kept the review list lively through year-end.</p>
+      <p>In short: a year of steady progress, thoughtful feedback, and enough open tabs to decorate a small Christmas tree.</p>
+    </section>
+
+    <section aria-labelledby="procedure">
+      <h2 id="procedure">Procedure</h2>
+      <p><strong>Project procedure:</strong> compare use cases, test examples, refine the R4/R5 mapping, and work through ballot and stakeholder feedback. The year also brought manifest discussions, including KOS-to-FHIR mapping and how to represent key images.</p>
+      <p>The completed FHIR Procedure resource represents the fictional seasonal image-generation workflow, not a clinical acquisition. No person was scanned and no diagnostic acquisition took place. Suggested recovery: cocoa, collaboration, and one more careful review.</p>
+    </section>
+
+    <section aria-labelledby="comparison">
+      <h2 id="comparison">Comparison</h2>
+      <p><strong>Clinical comparison:</strong> none. Project comparison: useful perspectives also came from HL7 Europe Lab and EU Core work, alongside XtEHR mapping and IHE-RAD discussions on imaging manifests and MADO. The aim was to align shared approaches where it made sense and keep Europe’s imaging needs in view—no prior patient scans required.</p>
+      <p>In short: compare notes, keep the good ideas, and leave the patient charts out of this project review.</p>
+    </section>
+
+    <section aria-labelledby="findings">
+      <h2 id="findings">Findings</h2>
+      <p>The heart illustration represents a shared commitment to healthcare. A conceptual network spans European communities; information exchange is developing while fragmentation remains. These pictures are synthetic artwork, not diagnostic evidence.</p>
+    </section>
+
+    <section aria-labelledby="impression">
+      <h2 id="impression">Impression</h2>
+      <p><strong>One Heart. A Connected Europe.</strong> A resilient community with strong connections and favorable prospects for greater interoperability.</p>
+    </section>
+
+    <section aria-labelledby="recommendations">
+      <h2 id="recommendations">Recommendations</h2>
+      <ul>
+        <li>Keep communication open and strengthen cross-border collaboration.</li>
+        <li>Reduce unnecessary complexity and continue developing and implementing shared standards.</li>
+        <li>Take time to rest and recharge during the holiday season.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="communication">
+      <h2 id="communication">Communication</h2>
+      <p>Thank you for the collaboration, ideas and dedication throughout 2026. Wishing you and your loved ones a wonderful holiday season and a healthy, happy and connected 2027!</p>
+      <p>— Bas van den Heuvel</p>
+    </section>
+
+    <section aria-labelledby="study-details">
+      <h2 id="study-details">Study details</h2>
+      <p>Here are the full-size versions of the illustrations. In the FHIR Composition, each is carried as a contained Binary resource and referenced from this section.</p>
+      <figure>
+        <img src="../../../ig-src/input/binaries/seasonal-greetings-chest-xray.png"
+             alt="Full-size synthetic chest illustration with a glowing amber and blue connectivity network over the heart; conceptual artwork, not a radiograph.">
+        <figcaption>Full-size synthetic chest illustration. This is artwork, not diagnostic evidence or a real X-ray.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../../ig-src/input/binaries/seasonal-greetings-connectivity-map.png"
+             alt="Full-size conceptual illustration of Europe at night with glowing network connections; not an authoritative political map.">
+        <figcaption>Full-size conceptual connectivity illustration. It is artwork, not an authoritative political map or a statement of EU membership.</figcaption>
+      </figure>
+      <p>These images are non-DICOM artwork, not diagnostic evidence or images produced by an imaging device.</p>
+    </section>
+
+    <p class="nonconformance"><strong>FHIR note:</strong> The Patient and ImagingStudy are fictional placeholders. The pictures are non-DICOM artwork, not outputs of a real imaging study. This is not a clinical report or an HL7 Europe Imaging Report profile-conformance example and must not be used for care.</p>
+  </main>
+
+  <footer>
+    <p>Visual in this file was generated with Microsoft Copilot.</p>
+    <p>This seasonal demonstration is fictional and does not imply endorsement by HL7, IHE Europe or Philips.</p>
+  </footer>
+</body>
+</html>

@@ -36,6 +36,7 @@ The regions SHALL overlap with the bodysite references from `ImagingStudy.series
 // * insert EndpointTypes 
 
 * series
+  * extension contains ImagingStudySeriesThumbnail named thumbnail 0..*
   * performer.function from ImagingStudyEuImagingPerformerTypeVS (extensible)
   * performer
     * insert SliceElement( #value, function )
@@ -71,6 +72,15 @@ Description: "A description of the instance in an ImagingStudy."
 Context: ImagingStudy.series.instance
 * insert SetFmmAndStatusRule( 1, draft )
 * value[x] only string
+
+Extension: ImagingStudySeriesThumbnail
+Id: imagingstudy-series-thumbnail
+Title: "Extension: ImagingStudy Series Thumbnail"
+Description: "A thumbnail image for an ImagingStudy series, referenced as a contained Binary resource."
+Context: ImagingStudy.series
+* insert SetFmmAndStatusRule( 1, draft )
+* value[x] 1..1
+* value[x] only Reference(Binary)
 
 Extension: NumberOfFrames
 Title: "Extension: Number of Frames"
