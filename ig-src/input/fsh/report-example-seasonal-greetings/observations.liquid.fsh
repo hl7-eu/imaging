@@ -34,6 +34,6 @@
 {{R4}}* basedOn[ServiceRequestOrderEuImagingaccession].identifier.system = "https://example.org/fhir/seasonal-imaging-report/accessions"
 {{R4}}* basedOn[ServiceRequestOrderEuImagingaccession].identifier.value = "SEASONAL-2026-001"
 {{R4}}* code = $loinc#18782-3 "Radiology Study observation (narrative)"
-{{R4}}* valueString = "Season's Greetings: Connected in Care. A warm and hopeful message to a European community united by collaboration, shared knowledge and a commitment to better-connected healthcare. This is a metaphorical conclusion, not a clinical impression."
+{{R4}}* valueString = "One Heart. A Connected Europe. A warm and hopeful message to a European community united by collaboration, shared knowledge and a commitment to better-connected healthcare. This is a metaphorical conclusion, not a clinical impression."
 {{R4}}* text.status = #generated
-{{R4}}* text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-GB\">Season's Greetings: Connected in Care. A warm and hopeful message to a European community united by collaboration, shared knowledge and a commitment to better-connected healthcare. This is a metaphorical conclusion, not a clinical impression.</div>"
+{{R4}}* text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-GB\">One Heart. A Connected Europe. A warm and hopeful message to a European community united by collaboration, shared knowledge and a commitment to better-connected healthcare. This is a metaphorical conclusion, not a clinical impression.</div>"

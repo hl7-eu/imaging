@@ -44,3 +44,27 @@
 
 {{R4}}* entry[+].fullUrl = "https://example.org/fhir/DocumentReference/seasonal-comparison-ihe-rad"
 {{R4}}* entry[=].resource = SeasonalComparisonIHERAD
+
+{{R4}}* entry[+].fullUrl = "https://example.org/fhir/DocumentReference/seasonal-comparison-hdr"
+{{R4}}* entry[=].resource = SeasonalComparisonHDR
+
+{{R4}}* entry[+].fullUrl = "https://example.org/fhir/DocumentReference/seasonal-comparison-eps"
+{{R4}}* entry[=].resource = SeasonalComparisonEPS
+
+{{R4}}* entry[+].fullUrl = "https://example.org/fhir/DocumentReference/seasonal-comparison-medication"
+{{R4}}* entry[=].resource = SeasonalComparisonMedication
+
+{{R4}}* entry[+].fullUrl = "https://example.org/fhir/DocumentReference/seasonal-comparison-health-data-api"
+{{R4}}* entry[=].resource = SeasonalComparisonHealthDataAPI
+
+{{R4}}* entry[+].fullUrl = "https://example.org/fhir/DocumentReference/seasonal-comparison-imaging-api"
+{{R4}}* entry[=].resource = SeasonalComparisonImagingAPI
+
+{{R4}}* entry[+].fullUrl = "https://example.org/fhir/DocumentReference/seasonal-comparison-imaging-manifest"
+{{R4}}* entry[=].resource = SeasonalComparisonImagingManifest
+
+{{R4}}* entry[+].fullUrl = "https://example.org/fhir/DocumentReference/seasonal-comparison-ihe-idr"
+{{R4}}* entry[=].resource = SeasonalComparisonIHEIDR
+
+{{R4}}* entry[+].fullUrl = "https://example.org/fhir/DocumentReference/seasonal-comparison-extensions"
+{{R4}}* entry[=].resource = SeasonalComparisonExtensions
